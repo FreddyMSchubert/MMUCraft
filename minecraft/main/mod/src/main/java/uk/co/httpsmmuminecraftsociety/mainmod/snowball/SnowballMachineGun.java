@@ -27,7 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class SnowballMachineGun {
-    private static final int CAPACITY = 128;
+    private static final int CAPACITY = 64;
     private static final int SHOTS_PER_SNOWBALL = 4;
     private static final String SHOTS_KEY = "mainmod_snowball_shots";
 

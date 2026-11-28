@@ -39,18 +39,18 @@ public final class SnowballMachineGunCheck {
                 .copyTag().getIntOr("mainmod_snowball_shots", 0) == 28;
         for (int i = 0; i < 3; i++) {
             SnowballMachineGun.spendShot(firing);
-            assert firing.get(DataComponents.LORE).lines().getFirst().getString().equals("Snowballs: 7/128");
+            assert firing.get(DataComponents.LORE).lines().getFirst().getString().equals("Snowballs: 7/64");
         }
         SnowballMachineGun.spendShot(firing);
-        assert firing.get(DataComponents.LORE).lines().getFirst().getString().equals("Snowballs: 6/128");
-        for (int i = 0; i < 7; i++)
+        assert firing.get(DataComponents.LORE).lines().getFirst().getString().equals("Snowballs: 6/64");
+        for (int i = 0; i < 3; i++)
             assert SnowballMachineGun.loadFromOffhand(gun, new ItemStack(Items.SNOWBALL, 16)) == 16;
 
         ItemStack last = new ItemStack(Items.SNOWBALL, 16);
         assert SnowballMachineGun.loadFromOffhand(gun, last) == 9;
         assert last.getCount() == 7;
         assert gun.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
-                .copyTag().getIntOr("mainmod_snowball_shots", 0) == 512;
+                .copyTag().getIntOr("mainmod_snowball_shots", 0) == 256;
         assert SnowballMachineGun.loadFromOffhand(gun, last) == 0;
         assert Boolean.TRUE.equals(gun.get(DataComponents.CUSTOM_MODEL_DATA).getBoolean(1));
         SnowballMachineGun.release(gun, null, null, 0);

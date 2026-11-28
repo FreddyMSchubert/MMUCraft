@@ -6,7 +6,7 @@
 	"maxStackSize": 1,
 	"baseItemOverride": "minecraft:repeating_command_block",
 	"tooltips": [
-		"Snowballs: 0/128",
+		"Snowballs: 0/64",
 		"Hold right-click to load from offhand snowballs; right-click without them to fire"
 	],
 	"craftable": {

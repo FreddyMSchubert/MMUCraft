@@ -66,13 +66,15 @@ export class ShopUnlocksService {
 		}
 
 		const source = sourceInput.trim() || `${unlockType}_book`;
+		const latestDropId =
+			unlockType === 'cosmetic' ? this.featureToggles.latestEnabledDropId() : null;
 		for (let attempt = 0; attempt < 5; attempt++) {
 			const picked = this.database.connection.transaction((transaction) => {
 				const unlockedIds = this.unlockedItemIdsForUser(user.id, unlockType);
 				const remaining = candidates.filter((item) => !unlockedIds.has(item.id));
 				if (!remaining.length) return 'all-unlocked' as const;
 
-				const chosen = pickWeightedRandomItem(remaining);
+				const chosen = pickFashionBookItem(remaining, latestDropId);
 				const inserted = transaction
 					.insert(shopUnlocks)
 					.values({
@@ -193,6 +195,16 @@ function pickWeightedRandomItem(items: CatalogItem[]): CatalogItem {
 	const fallback = items.at(-1);
 	if (!fallback) throw new Error('Cannot select from an empty shop catalog.');
 	return fallback;
+}
+
+function pickFashionBookItem(items: CatalogItem[], latestDropId: string | null): CatalogItem {
+	if (!latestDropId) return pickWeightedRandomItem(items);
+	const latest = items.filter((item) => item.drop === latestDropId);
+	const other = items.filter((item) => item.drop !== latestDropId);
+	const latestWeight = latest.reduce((total, item) => total + item.unlockWeight, 0);
+	const otherWeight = other.reduce((total, item) => total + item.unlockWeight, 0);
+	if (!latestWeight || latestWeight >= otherWeight) return pickWeightedRandomItem(items);
+	return pickWeightedRandomItem(randomInt(2) === 0 ? latest : other);
 }
 
 function noUnlock(message: string): ShopUnlockResponse {

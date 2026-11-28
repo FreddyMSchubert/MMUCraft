@@ -24,5 +24,3 @@ Advent Calendar Plan
 - 22 - buncha fashion / magic / knowledge books, bookshelves, books, book miniblocks
 - 23 - Pym Disks recipe knowledge, 2 Streak Increase
 - 24 - Bundle of Cookies & Milk
-
-TODO come up with 3 more good ideas

@@ -8,6 +8,7 @@ import {
 import { asc, eq } from 'drizzle-orm';
 import { DatabaseService, featureToggles } from '../database/database.service';
 import { MinecraftGrpcClientService } from '../grpc/minecraft-grpc-client.service';
+import { loadDrops } from '../gameplay/drop-catalog';
 
 const SYNC_RETRY_MS = 5_000;
 
@@ -49,6 +50,15 @@ export class FeatureTogglesService implements OnModuleDestroy {
 				.where(eq(featureToggles.enabled, 1))
 				.all()
 				.map((toggle) => toggle.key),
+		);
+	}
+
+	latestEnabledDropId(): string | null {
+		const enabled = this.enabledKeys();
+		return (
+			loadDrops()
+				.filter((drop) => enabled.has(drop.id))
+				.at(-1)?.id ?? null
 		);
 	}
 

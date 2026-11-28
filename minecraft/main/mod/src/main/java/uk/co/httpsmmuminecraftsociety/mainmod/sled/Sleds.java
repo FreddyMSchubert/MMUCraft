@@ -51,7 +51,9 @@ public final class Sleds {
     private static final Map<Display.ItemDisplay, Integer> ORPHAN_TICKS = new HashMap<>();
     private static final Map<UUID, MotionState> MOTION = new HashMap<>();
     private static final double WALK_SPEED = 0.215D;
-    private static final double MAX_SPEED = 0.75D;
+    private static final double TRAVEL_SPEED = 0.65D;
+    private static final double MAX_SPEED = 2.2D;
+    private static final int TRAVEL_TICKS = 400;
     private static final int SNOW_EDGE_TICKS = 6;
 
     private static final class MotionState {
@@ -60,12 +62,18 @@ public final class Sleds {
         double speed = WALK_SPEED;
         double rampRise;
         double rampRun;
+        double launchVertical;
+        double recentDrop;
+        int rampSteps;
         float lastYaw;
         boolean snowFlight;
         int snowEdgeTicks;
         int rampAge;
         int launchCooldown;
         int stepCooldown;
+        int dropGap;
+        int dropChain;
+        int travelTicks;
     }
 
     private Sleds() {}
@@ -95,6 +103,7 @@ public final class Sleds {
         if (boat == null) return InteractionResult.FAIL;
         boat.setInitialPos(pos.x, pos.y, pos.z);
         boat.setYRot(player.getYRot());
+        boat.setInvisible(true);
         if (!level.noCollision(boat, boat.getBoundingBox())) return InteractionResult.FAIL;
         boat.addTag(BOAT_TAG);
         if (!level.addFreshEntity(boat)) return InteractionResult.FAIL;
@@ -117,7 +126,10 @@ public final class Sleds {
     }
 
     public static void onEntityLoad(Entity entity, ServerLevel level) {
-        if (isSled(entity)) BOATS.add((Boat) entity);
+        if (isSled(entity)) {
+            entity.setInvisible(true);
+            BOATS.add((Boat) entity);
+        }
         if (entity instanceof Display.ItemDisplay display && display.entityTags().contains(DISPLAY_TAG))
             DISPLAYS.add(display);
     }
@@ -162,6 +174,9 @@ public final class Sleds {
             boolean recentlyStepped = state.stepCooldown > 0;
             if (recentlyStepped) state.stepCooldown--;
             if (state.launchCooldown > 0) state.launchCooldown--;
+            if (state.dropGap > 0) state.dropGap--;
+            if (state.travelTicks > 0) state.travelTicks--;
+            if (boat.onGround()) state.launchVertical = 0.0D;
             boolean snow = onSnow(level, boat);
             if (snow) {
                 state.snowFlight = true;
@@ -176,18 +191,28 @@ public final class Sleds {
             Vec3 horizontal = new Vec3(movement.x, 0.0D, movement.z);
             double rise = Math.max(0.0D, movement.y);
             double drop = Math.max(0.0D, -movement.y);
-            if (drop > 0.04D && state.snowFlight)
-                state.speed = Math.min(MAX_SPEED, state.speed + drop * 0.09D);
+            if (drop > 0.04D && state.snowFlight) {
+                state.dropChain = state.dropGap > 0 ? Math.min(6, state.dropChain + 1) : 1;
+                state.dropGap = 16;
+                state.speed = Math.min(MAX_SPEED, state.speed + dropGain(drop, state.dropChain));
+                state.recentDrop += drop;
+                if (state.recentDrop >= 0.4D) state.travelTicks = TRAVEL_TICKS;
+            }
+            state.recentDrop = Math.max(0.0D, state.recentDrop - 0.02D);
             if (rise > 0.04D && snow && !recentlyStepped) {
                 state.speed = Math.max(WALK_SPEED, state.speed - climbCost(rise));
                 state.rampRise += rise;
+                state.rampSteps++;
                 state.rampAge = 0;
-            } else if ((state.rampRise > 0.0D && ++state.rampAge > 12) || drop > 0.35D) {
+            } else if ((state.rampRise > 0.0D && ++state.rampAge > 16)
+                    || (drop > 0.35D && state.snowEdgeTicks == 0)) {
                 state.rampRise = 0.0D;
                 state.rampRun = 0.0D;
+                state.rampSteps = 0;
             }
             if (state.rampRise > 0.0D) state.rampRun += horizontal.length();
-            state.speed = Math.max(WALK_SPEED, state.speed - 0.003D);
+            double target = state.travelTicks > 0 ? TRAVEL_SPEED : WALK_SPEED;
+            state.speed = approachSpeed(state.speed, target);
 
             if (!(boat.getControllingPassenger() instanceof ServerPlayer rider)) continue;
             boolean forwardInput = boat.getPaddleState(0) && boat.getPaddleState(1);
@@ -210,24 +235,31 @@ public final class Sleds {
             double launchVelocity = Double.NaN;
             double grade = state.rampRise / Math.max(state.rampRun, 0.01D);
             if (airborne && !snow && drop > 0.02D && state.snowEdgeTicks > 0
-                    && state.launchCooldown == 0 && !recentlyStepped && !stepped && state.speed > 0.38D
-                    && state.rampRise >= 1.8D && state.rampRun >= 3.0D && grade <= 0.8D) {
-                launchVelocity = Math.min(0.42D, 0.12D + state.speed * grade * 0.65D);
+                    && state.launchCooldown == 0 && !recentlyStepped && !stepped && forwardInput
+                    && horizontal.length() > 0.12D && state.rampSteps >= 2
+                    && state.rampRise >= 0.75D && state.rampRun >= 1.2D && grade <= 1.2D) {
+                launchVelocity = Math.min(0.55D, 0.32D + state.speed * grade * 0.18D);
+                state.launchVertical = launchVelocity;
                 state.speed = Math.max(WALK_SPEED, state.speed - 0.04D);
                 state.rampRise = 0.0D;
                 state.rampRun = 0.0D;
+                state.rampSteps = 0;
                 state.launchCooldown = 40;
             }
 
             double friction = airborne ? 0.9D : boat.getGroundFriction();
             if (!Double.isFinite(friction) || friction < 0.3D) friction = 0.6D;
-            double packetSpeed = Math.min(1.0D, (state.speed - (forwardInput ? 0.04D : 0.0D)) / friction);
+            double packetSpeed = Math.min(3.8D, (state.speed - (forwardInput ? 0.04D : 0.0D)) / friction);
             Vec3 velocity = horizontal.scale(0.1D).add(state.heading.scale(packetSpeed * 0.9D));
             if (stepped || airborne || Math.abs(turn) > 0.25D
                     || Math.abs(horizontal.length() - state.speed) > 0.015D
                     || horizontal.normalize().dot(state.heading) < 0.99D) {
                 double vertical = Double.isNaN(launchVelocity)
                         ? airborne ? movement.y : boat.getDeltaMovement().y : launchVelocity;
+                if (airborne && state.launchVertical > 0.0D) {
+                    vertical = Math.max(vertical, state.launchVertical);
+                    state.launchVertical = Math.max(0.0D, state.launchVertical - 0.07D);
+                }
                 if (stepped) vertical = Math.max(vertical, 0.14D);
                 boat.setDeltaMovement(velocity.x, vertical, velocity.z);
                 rider.connection.send(new ClientboundSetEntityMotionPacket(boat));
@@ -235,7 +267,17 @@ public final class Sleds {
         }
     }
 
-    private static double climbCost(double rise) {
+    static double approachSpeed(double speed, double target) {
+        return Math.min(MAX_SPEED, speed > target
+                ? Math.max(target, speed - 0.004D)
+                : Math.min(target, speed + 0.006D));
+    }
+
+    static double dropGain(double drop, int chain) {
+        return drop * (0.18D + 0.04D * chain);
+    }
+
+    static double climbCost(double rise) {
         return rise * (0.02D + 0.08D * Math.min(1.0D, rise / 1.2D));
     }
 
@@ -272,6 +314,7 @@ public final class Sleds {
                 state.lastPosition = boat.position();
                 state.speed = Math.max(WALK_SPEED, state.speed - climbCost(height));
                 state.rampRise += height;
+                state.rampSteps++;
                 state.rampAge = 0;
                 state.stepCooldown = 1;
                 rider.connection.send(ClientboundMoveVehiclePacket.fromEntity(boat));

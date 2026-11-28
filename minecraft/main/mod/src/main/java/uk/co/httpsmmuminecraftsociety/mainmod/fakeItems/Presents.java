@@ -6,6 +6,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -28,6 +29,7 @@ public final class Presents {
     private static final String LAST = "mainmod_present_last";
     private static final String NEXT_DROP = "mainmod_present_next_drop";
     private static final String EJECTED = "mainmod_present_ejected";
+    private static final String SOUND = "mainmod_present_sound";
     private static final String DEADLINE = "mainmod_present_deadline";
 
     private Presents() {}
@@ -61,6 +63,7 @@ public final class Presents {
         long start = (level.getGameTime() / 8 + 1) * 8;
         tag.putInt(PHASE, 0);
         tag.putLong(START, start);
+        tag.putInt(SOUND, level.getRandom().nextInt(4));
         save(frame, present, tag, 0);
         return InteractionResult.SUCCESS_SERVER;
     }
@@ -81,7 +84,7 @@ public final class Presents {
         } else if (phase == 2) {
             List<ItemStack> contents = readContents(tag);
             if (contents.isEmpty()) {
-                finish(frame);
+                finish(level, frame);
                 return;
             }
             if (now < tag.getLongOr(NEXT_DROP, 0)) return;
@@ -91,7 +94,7 @@ public final class Presents {
             ItemStack next = contents.getFirst();
             List<ItemStack> remaining = contents.subList(1, contents.size());
             writeContents(tag, remaining);
-            tag.putLong(NEXT_DROP, now + 8);
+            tag.putLong(NEXT_DROP, now + 18);
             if (remaining.isEmpty()) {
                 tag.putInt(PHASE, 3);
                 tag.putLong(DEADLINE, now + 25);
@@ -109,12 +112,12 @@ public final class Presents {
             tag.putString(LAST, item.getUUID().toString());
             save(frame, present, tag, 2);
             level.playSound(null, frame.getX(), frame.getY(), frame.getZ(),
-                    SoundEvents.DISPENSER_DISPENSE, SoundSource.BLOCKS, 0.7F, pitch);
+                    openingSound(tag.getIntOr(SOUND, 0)), SoundSource.BLOCKS, 0.7F, pitch);
             sparkle(level, frame);
         } else if (phase == 3) {
             Entity last = lastDropped(level, tag);
             if (last != null && last.getDeltaMovement().y <= 0 || now >= tag.getLongOr(DEADLINE, now)) {
-                finish(frame);
+                finish(level, frame);
             }
         }
     }
@@ -127,14 +130,25 @@ public final class Presents {
         tag.remove(LAST);
         tag.remove(NEXT_DROP);
         tag.remove(EJECTED);
+        tag.remove(SOUND);
         tag.remove(DEADLINE);
         present.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
         setModel(present, 0);
     }
 
-    private static void finish(ItemFrame frame) {
+    private static void finish(ServerLevel level, ItemFrame frame) {
+        sparkle(level, frame, 8);
         frame.setItem(ItemStack.EMPTY, false);
         frame.discard();
+    }
+
+    private static SoundEvent openingSound(int choice) {
+        return switch (choice) {
+            case 1 -> SoundEvents.NOTE_BLOCK_XYLOPHONE.value();
+            case 2 -> SoundEvents.NOTE_BLOCK_CHIME.value();
+            case 3 -> SoundEvents.BELL_BLOCK;
+            default -> SoundEvents.ITEM_PICKUP;
+        };
     }
 
     private static CompoundTag data(ItemStack present) {
@@ -186,9 +200,13 @@ public final class Presents {
     }
 
     private static void sparkle(ServerLevel level, ItemFrame frame) {
+        sparkle(level, frame, 4);
+    }
+
+    private static void sparkle(ServerLevel level, ItemFrame frame, int count) {
         double x = frame.getX(), y = frame.getY() + 0.65, z = frame.getZ();
-        level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, 4, 0.3, 0.2, 0.3, 0.05);
-        level.sendParticles(ParticleTypes.WAX_ON, x, y, z, 4, 0.3, 0.2, 0.3, 0.05);
-        level.sendParticles(ParticleTypes.WAX_OFF, x, y, z, 4, 0.3, 0.2, 0.3, 0.05);
+        level.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y, z, count, 0.3, 0.2, 0.3, 0.05);
+        level.sendParticles(ParticleTypes.WAX_ON, x, y, z, count, 0.3, 0.2, 0.3, 0.05);
+        level.sendParticles(ParticleTypes.WAX_OFF, x, y, z, count, 0.3, 0.2, 0.3, 0.05);
     }
 }

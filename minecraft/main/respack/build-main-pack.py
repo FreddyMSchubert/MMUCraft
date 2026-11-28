@@ -420,6 +420,22 @@ def sync_project_sounds_into_general_pack():
 					directory.rmdir()
 
 
+def validate_project_sounds(sounds_json: Path = PACKS / "general-pack" / "assets" / "minecraft" / "sounds.json", sounds_dir: Path = PROJECT_SOUNDS):
+	sounds = json.loads(sounds_json.read_text(encoding="utf-8"))
+	missing = sorted({
+		f"{name}.ogg"
+		for event in sounds.values()
+		for sound in event["sounds"]
+		if (name := sound if isinstance(sound, str) else sound["name"]).startswith("mainmod:")
+		if not (sounds_dir / f"{name.removeprefix('mainmod:')}.ogg").is_file()
+	})
+	if missing:
+		raise FileNotFoundError(
+			"Resource pack references missing project sounds: " + ", ".join(missing)
+			+ ". Check the assets submodule checkout and pin."
+		)
+
+
 def remove_pack_metadata():
 	removed = 0
 	for path in sorted(MERGED.rglob("*"), key=lambda p: len(p.parts), reverse=True):
@@ -465,6 +481,7 @@ def main():
 	parser.add_argument("--force", action="store_true", help="Rebuild the resource pack even when inputs are unchanged.")
 	args = parser.parse_args()
 	run(sys.executable, GENERATOR / "generate_recipes.py", "--source", ITEMS, "--output", GENERATED_RECIPES)
+	validate_project_sounds()
 
 	fingerprint = pack_input_fingerprint()
 	if not args.force and pack_outputs_are_reusable(fingerprint):
@@ -495,6 +512,7 @@ def main():
 		run("java", "-Djava.awt.headless=true", "-jar", str(jar), *map(str, inputs), str(MERGED))
 
 	add_present_model_cases(MERGED, GENERATED)
+	validate_project_sounds(MERGED / "assets/minecraft/sounds.json", MERGED / "assets/mainmod/sounds")
 	remove_pack_metadata()
 	shutil.copy2(GENERATED / "pack.mcmeta", MERGED / "pack.mcmeta")
 	print("==> Creating zip archive")

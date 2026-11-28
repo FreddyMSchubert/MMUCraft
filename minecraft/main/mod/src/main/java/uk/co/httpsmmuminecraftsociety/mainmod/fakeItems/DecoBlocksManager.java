@@ -122,6 +122,9 @@ public final class DecoBlocksManager {
         ItemFrame frame = new ItemFrame(level, placePos, face);
         frame.setInvisible(true);
         frame.addTag(DECO_BLOCK_FRAME_TAG);
+        if (Presents.isPresent(stack) && face == Direction.UP) {
+            frame.setRotation(player.getDirection().getOpposite().get2DDataValue() * 2);
+        }
         if (hasLight) {
             frame.addTag(DECO_BLOCK_LIGHT_TAG);
         }

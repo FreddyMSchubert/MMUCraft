@@ -26,8 +26,8 @@ final class MachineGunSnowball extends Snowball {
 
         DamageSource source = new DamageSource(serverLevel.registryAccess()
                 .lookupOrThrow(Registries.DAMAGE_TYPE).getOrThrow(DAMAGE_TYPE), this, getOwner());
-        target.hurtServer(serverLevel, source, 0.25F);
-        target.knockback(0.22D, getX() - target.getX(), getZ() - target.getZ(),
+        target.hurtServer(serverLevel, source, 0.5F);
+        target.knockback(0.3D, getX() - target.getX(), getZ() - target.getZ(),
                 source, 1.0F);
     }
 }

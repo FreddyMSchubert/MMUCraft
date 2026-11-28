@@ -28,7 +28,7 @@ import java.util.List;
 
 public final class SnowballMachineGun {
     private static final int CAPACITY = 128;
-    private static final int SHOTS_PER_SNOWBALL = 2;
+    private static final int SHOTS_PER_SNOWBALL = 4;
     private static final String SHOTS_KEY = "mainmod_snowball_shots";
 
     private SnowballMachineGun() {}
@@ -144,7 +144,7 @@ public final class SnowballMachineGun {
         int current = shots(stack);
         if (current <= 0) return;
         Projectile.spawnProjectileFromRotation(MachineGunSnowball::new, level, new ItemStack(Items.SNOWBALL),
-                player, 0.0F, 2.0F, 1.25F);
+                player, 0.0F, 2.0F, 1.75F);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.SNOWBALL_THROW, SoundSource.PLAYERS, 0.2F, 1.0F);
         spendShot(stack);

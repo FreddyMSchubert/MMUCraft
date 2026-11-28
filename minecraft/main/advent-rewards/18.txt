@@ -1,0 +1,5 @@
+# Silent night
+@fake disc-silent-nights 1
+{item:{id:"minecraft:fishing_rod",count:1}}
+{item:{id:"minecraft:golden_carrot",count:16}}
+@fake magic-dust 5

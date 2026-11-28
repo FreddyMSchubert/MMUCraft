@@ -1,0 +1,4 @@
+# Special bow
+# Replace these with the finished Infinity and Mending bow.
+{item:{id:"minecraft:bow",count:1}}
+{item:{id:"minecraft:enchanted_book",count:1}}

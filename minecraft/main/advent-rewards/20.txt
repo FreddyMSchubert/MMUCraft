@@ -1,0 +1,7 @@
+# Winter meal
+@fake wine-bottle 1
+@fake grapes 8
+@fake food-fish-and-chips 1
+@fake milkshake 1
+@fake magic-dust 2
+@fake coin-50 1

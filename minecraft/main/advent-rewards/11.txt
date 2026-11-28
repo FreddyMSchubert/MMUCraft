@@ -1,0 +1,4 @@
+# Secret prize hint
+# Replace the plain book with the finished written hint.
+{item:{id:"minecraft:book",count:1}}
+{item:{id:"minecraft:paper",count:8}}

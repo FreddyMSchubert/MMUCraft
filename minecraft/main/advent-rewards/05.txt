@@ -1,0 +1,4 @@
+# Christmas baking
+{item:{id:"minecraft:cookie",count:24}}
+{item:{id:"minecraft:pumpkin_pie",count:8}}
+@fake deco-cookie-jar 1

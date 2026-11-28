@@ -1,0 +1,5 @@
+# Saint Nicholas Day
+{item:{id:"minecraft:coal",count:1}}
+@fake coin-1 1
+{item:{id:"minecraft:cookie",count:12}}
+{item:{id:"minecraft:book",count:1}}

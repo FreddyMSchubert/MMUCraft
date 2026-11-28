@@ -1,0 +1,4 @@
+# First candle and fashion
+@fake charm-fashion-book 1
+@fake disc-christmas-just-a-week-away 1
+{item:{id:"minecraft:cookie",count:16}}

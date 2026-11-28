@@ -1,0 +1,4 @@
+# Amethyst
+{item:{id:"minecraft:budding_amethyst",count:10}}
+{item:{id:"minecraft:amethyst_shard",count:32}}
+{item:{id:"minecraft:amethyst_block",count:16}}

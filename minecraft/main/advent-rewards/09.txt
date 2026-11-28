@@ -1,0 +1,5 @@
+# Bundle puzzle
+# Replace with the finished nested bundle and written book.
+{item:{id:"minecraft:bundle",count:1}}
+{item:{id:"minecraft:beetroot",count:1}}
+{item:{id:"minecraft:book",count:1}}

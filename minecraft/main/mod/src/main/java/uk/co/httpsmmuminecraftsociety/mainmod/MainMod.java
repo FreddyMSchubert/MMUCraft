@@ -65,6 +65,7 @@ import uk.co.httpsmmuminecraftsociety.mainmod.enchantment.SoulboundEnchantment;
 import uk.co.httpsmmuminecraftsociety.mainmod.enchantment.GearEnchantmentSanitizer;
 import uk.co.httpsmmuminecraftsociety.mainmod.enchantment.vanilla.EnchantmentSettingsManager;
 import uk.co.httpsmmuminecraftsociety.mainmod.grpc.GrpcBridge;
+import uk.co.httpsmmuminecraftsociety.mainmod.grpc.AdventRewardFiles;
 import uk.co.httpsmmuminecraftsociety.mainmod.grpc.GameplayGrpcService;
 import uk.co.httpsmmuminecraftsociety.mainmod.grpc.PlayerStatsSync;
 import uk.co.httpsmmuminecraftsociety.mainmod.hopper.HopperFilter;
@@ -125,6 +126,7 @@ public class MainMod implements ModInitializer {
         LOGGER.info("Loaded {} mini block definitions", MiniBlockCatalog.definitions().size());
 
         FakeItemsCommand.init();
+        AdventRewardFiles.init();
         MagicFoodEffects.init();
         MiniBlockCommand.init();
         FeatureToggles.listen(FeatureToggles.WELCOMING, enabled -> {

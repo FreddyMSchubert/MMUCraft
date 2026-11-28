@@ -1,0 +1,3 @@
+# Book of wisdom
+@fake charm-book-of-wisdom 1
+{item:{id:"minecraft:bookshelf",count:8}}

@@ -1,0 +1,3 @@
+# Christmas tree
+@fake deco-christmas-tree 1
+@fake coin-50 1

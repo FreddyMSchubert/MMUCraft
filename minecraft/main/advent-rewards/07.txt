@@ -1,0 +1,4 @@
+# Sniffer day
+{item:{id:"minecraft:sniffer_egg",count:2}}
+{item:{id:"minecraft:moss_block",count:16}}
+{item:{id:"minecraft:torchflower_seeds",count:8}}

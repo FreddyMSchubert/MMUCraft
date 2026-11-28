@@ -236,6 +236,14 @@ tasks.register('checkPresents', JavaExec) {
     enableAssertions = true
 }
 
+tasks.register('checkAdventRewardFiles', JavaExec) {
+    group = 'verification'
+    classpath = sourceSets.minecraftCheck.runtimeClasspath
+    mainClass = 'uk.co.httpsmmuminecraftsociety.mainmod.grpc.AdventRewardFilesCheck'
+    enableAssertions = true
+    args file('../advent-rewards').absolutePath, file('../data/data/items').absolutePath
+}
+
 tasks.register('checkTeleportCompanions', JavaExec) {
     group = 'verification'
     classpath = sourceSets.minecraftCheck.runtimeClasspath
@@ -276,7 +284,7 @@ tasks.register('checkDailyCatalog', JavaExec) {
 }
 
 tasks.named('check') {
-    dependsOn 'checkMapResize', 'checkWisdomQuotes', 'checkThunderRitual', 'checkInsomniaPhantoms', 'checkFarmingBoots', 'checkSpiderPajamas', 'checkMasteryDropGates', 'checkGearEnchantments', 'checkSmithingArmor', 'checkHopperFilterIdentity', 'checkRailPowerClaims', 'checkPresents',
+    dependsOn 'checkMapResize', 'checkWisdomQuotes', 'checkThunderRitual', 'checkInsomniaPhantoms', 'checkFarmingBoots', 'checkSpiderPajamas', 'checkMasteryDropGates', 'checkGearEnchantments', 'checkSmithingArmor', 'checkHopperFilterIdentity', 'checkRailPowerClaims', 'checkPresents', 'checkAdventRewardFiles',
             'checkDailyCatalog', 'checkFishingBounces', 'checkFishingPlaques', 'checkFishRarity', 'checkMagicFoodEffects', 'checkTeleportCompanions', 'checkTickRate', 'checkExplosiveFire', 'checkSnowballMachineGun', 'checkSizeDiscs', 'checkSleighMotion'
 }
 

@@ -1,0 +1,3 @@
+# Experience
+{item:{id:"minecraft:experience_bottle",count:32}}
+{item:{id:"minecraft:glass_bottle",count:8}}

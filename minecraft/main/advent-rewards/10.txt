@@ -1,0 +1,7 @@
+# Golden feast
+{item:{id:"minecraft:gold_ingot",count:16}}
+{item:{id:"minecraft:raw_gold",count:16}}
+{item:{id:"minecraft:golden_apple",count:4}}
+{item:{id:"minecraft:golden_carrot",count:16}}
+{item:{id:"minecraft:enchanted_golden_apple",count:1}}
+@fake disc-carol-of-the-bells 1

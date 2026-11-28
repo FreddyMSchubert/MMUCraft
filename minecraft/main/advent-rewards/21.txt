@@ -1,0 +1,5 @@
+# Mistletoe and berries
+# Replace the vine with mistletoe if that item is added.
+{item:{id:"minecraft:vine",count:8}}
+{item:{id:"minecraft:sweet_berries",count:24}}
+{item:{id:"minecraft:cookie",count:16}}

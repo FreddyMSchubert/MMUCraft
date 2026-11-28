@@ -1,0 +1,4 @@
+# Magic day
+@fake magic-dust 5
+{item:{id:"minecraft:lapis_lazuli",count:32}}
+@fake charm-magic-book 1

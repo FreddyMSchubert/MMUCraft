@@ -1,0 +1,4 @@
+# Cookies and milk
+{item:{id:"minecraft:bundle",count:1}}
+{item:{id:"minecraft:cookie",count:24}}
+{item:{id:"minecraft:milk_bucket",count:2}}

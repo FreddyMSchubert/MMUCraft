@@ -1,0 +1,6 @@
+# Book collection
+@fake charm-fashion-book 1
+@fake charm-magic-book 1
+@fake charm-knowledge-book 1
+{item:{id:"minecraft:bookshelf",count:16}}
+{item:{id:"minecraft:book",count:16}}

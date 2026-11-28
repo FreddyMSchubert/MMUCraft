@@ -6,6 +6,7 @@ import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.Presents;
+import uk.co.httpsmmuminecraftsociety.mainmod.toggles.FeatureToggles;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,6 +14,7 @@ import java.util.List;
 public final class PresentRecipe extends CustomRecipe {
     @Override
     public boolean matches(CraftingInput input, Level level) {
+        if (!FeatureToggles.isEnabled("unreleased")) return false;
         if (input.ingredientCount() < 2) return false;
         return input.items().stream().anyMatch(Presents::isPaper);
     }

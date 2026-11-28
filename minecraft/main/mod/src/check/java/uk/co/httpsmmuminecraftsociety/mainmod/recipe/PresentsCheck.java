@@ -15,6 +15,9 @@ import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.crafting.CraftingInput;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.FakeItems;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.fakeItemDefs.FakeItem;
+import uk.co.httpsmmuminecraftsociety.mainmod.grpc.FeatureToggle;
+import uk.co.httpsmmuminecraftsociety.mainmod.grpc.FeatureTogglesSnapshot;
+import uk.co.httpsmmuminecraftsociety.mainmod.toggles.FeatureToggles;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,6 +48,9 @@ public final class PresentsCheck {
         for (int i = 0; i < 7; i++) grid.add(new ItemStack(Items.APPLE));
         PresentRecipe presentRecipe = new PresentRecipe();
         CraftingInput input = CraftingInput.of(3, 3, grid);
+        assert !presentRecipe.matches(input, null);
+        FeatureToggles.apply(FeatureTogglesSnapshot.newBuilder()
+                .addToggles(FeatureToggle.newBuilder().setKey("unreleased").setEnabled(true)).build());
         assert presentRecipe.matches(input, null);
         ItemStack gift = presentRecipe.assemble(input);
         assert FakeItems.isSpecificFakeItem(gift, present.id());

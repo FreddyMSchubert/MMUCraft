@@ -10,6 +10,7 @@
 			{
 				"id": "wrapping-paper/blue",
 				"type": "mainmod:fake_crafting_shapeless",
+				"gameplayToggle": "unreleased",
 				"ingredients": ["minecraft:paper", "minecraft:blue_dye"],
 				"result": {
 					"stack": "mainmod:wrapping-paper-blue",

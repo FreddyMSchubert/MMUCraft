@@ -10,6 +10,7 @@
 			{
 				"id": "wrapping-paper/black",
 				"type": "mainmod:fake_crafting_shapeless",
+				"gameplayToggle": "unreleased",
 				"ingredients": ["minecraft:paper", "minecraft:black_dye"],
 				"result": {
 					"stack": "mainmod:wrapping-paper-black",

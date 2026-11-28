@@ -14,6 +14,7 @@
 			{
 				"id": "snowball-machine-gun",
 				"type": "mainmod:fake_crafting_shapeless",
+				"gameplayToggle": "unreleased",
 				"ingredients": ["minecraft:crossbow", "minecraft:snow_block", "minecraft:redstone"],
 				"result": { "stack": "mainmod:snowball-machine-gun", "count": 1 }
 			}

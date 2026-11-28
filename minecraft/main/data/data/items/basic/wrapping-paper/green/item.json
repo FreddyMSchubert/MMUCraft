@@ -10,6 +10,7 @@
 			{
 				"id": "wrapping-paper/green",
 				"type": "mainmod:fake_crafting_shapeless",
+				"gameplayToggle": "unreleased",
 				"ingredients": ["minecraft:paper", "minecraft:green_dye"],
 				"result": {
 					"stack": "mainmod:wrapping-paper-green",

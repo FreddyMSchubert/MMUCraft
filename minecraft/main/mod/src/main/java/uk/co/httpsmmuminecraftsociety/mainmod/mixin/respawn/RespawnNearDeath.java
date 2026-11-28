@@ -20,6 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import uk.co.httpsmmuminecraftsociety.mainmod.MainMod;
 import uk.co.httpsmmuminecraftsociety.mainmod.bigboss.BigBossManager;
+import uk.co.httpsmmuminecraftsociety.mainmod.respawn.RespawnPositionFinder;
 
 
 @Mixin(ServerPlayer.class)

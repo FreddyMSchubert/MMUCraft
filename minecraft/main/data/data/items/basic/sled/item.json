@@ -10,6 +10,7 @@
 			{
 				"id": "sled",
 				"type": "mainmod:fake_crafting_shaped",
+				"gameplayToggle": "unreleased",
 				"pattern": ["L L", "PPP", "I I"],
 				"key": {
 					"L": "minecraft:leather",

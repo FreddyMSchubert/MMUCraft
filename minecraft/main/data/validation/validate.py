@@ -140,7 +140,7 @@ def main() -> int:
 	(root / DROP_ID_SCHEMA).write_text(json.dumps({
 		"$schema": "https://json-schema.org/draft/2020-12/schema",
 		"type": "string",
-		"enum": ["", *drop_ids],
+		"enum": ["", *sorted([*drop_ids, "unreleased"])],
 	}, indent=2) + "\n", encoding="utf-8")
 	item_jsons = discover_item_jsons(items_root)
 	registry = build_schema_registry(schema_root)

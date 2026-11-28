@@ -1,4 +1,4 @@
-package uk.co.httpsmmuminecraftsociety.mainmod.mixin.respawn;
+package uk.co.httpsmmuminecraftsociety.mainmod.respawn;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

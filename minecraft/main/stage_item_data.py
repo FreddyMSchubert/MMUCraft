@@ -28,7 +28,7 @@ def validate_gameplay_toggle_references(root: Path) -> None:
 	):
 		raise ValueError(f"Invalid drop catalog: {drops_path}")
 	drop_ids = {drop["id"] for drop in drops}
-	known = drop_ids
+	known = drop_ids | {"unreleased"}
 	migrations = "\n".join(
 		path.read_text(encoding="utf-8")
 		for path in sorted((root.parents[1] / "services" / "api" / "drizzle").glob("*.sql"))

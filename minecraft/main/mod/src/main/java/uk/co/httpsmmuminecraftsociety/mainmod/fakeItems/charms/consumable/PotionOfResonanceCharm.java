@@ -19,7 +19,7 @@ import uk.co.httpsmmuminecraftsociety.mainmod.utils.TeleportPotionUtils;
 import uk.co.httpsmmuminecraftsociety.mainmod.bigboss.BigBossManager;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.FakeItems;
 import uk.co.httpsmmuminecraftsociety.mainmod.grpc.GameplayGrpcService;
-import uk.co.httpsmmuminecraftsociety.mainmod.mixin.respawn.RespawnPositionFinder;
+import uk.co.httpsmmuminecraftsociety.mainmod.respawn.RespawnPositionFinder;
 import uk.co.httpsmmuminecraftsociety.mainmod.toggles.FeatureToggles;
 
 import java.util.List;

@@ -6,7 +6,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -29,7 +28,6 @@ public final class Presents {
     private static final String LAST = "mainmod_present_last";
     private static final String NEXT_DROP = "mainmod_present_next_drop";
     private static final String EJECTED = "mainmod_present_ejected";
-    private static final String SOUND = "mainmod_present_sound";
     private static final String DEADLINE = "mainmod_present_deadline";
 
     private Presents() {}
@@ -63,7 +61,6 @@ public final class Presents {
         long start = (level.getGameTime() / 8 + 1) * 8;
         tag.putInt(PHASE, 0);
         tag.putLong(START, start);
-        tag.putInt(SOUND, level.getRandom().nextInt(4));
         save(frame, present, tag, 0);
         return InteractionResult.SUCCESS_SERVER;
     }
@@ -84,17 +81,16 @@ public final class Presents {
         } else if (phase == 2) {
             List<ItemStack> contents = readContents(tag);
             if (contents.isEmpty()) {
-                finish(level, frame);
+                beginFinish(level, frame, present, tag, now);
                 return;
             }
-            if (now < tag.getLongOr(NEXT_DROP, 0)) return;
             Entity previous = lastDropped(level, tag);
-            if (previous instanceof ItemEntity item && !item.onGround()
-                    && now < tag.getLongOr(NEXT_DROP, 0) + 40) return;
+            if (now < tag.getLongOr(NEXT_DROP, 0)
+                    && !(previous instanceof ItemEntity item && item.getDeltaMovement().y <= 0)) return;
             ItemStack next = contents.getFirst();
             List<ItemStack> remaining = contents.subList(1, contents.size());
             writeContents(tag, remaining);
-            tag.putLong(NEXT_DROP, now + 18);
+            tag.putLong(NEXT_DROP, now + 20);
             if (remaining.isEmpty()) {
                 tag.putInt(PHASE, 3);
                 tag.putLong(DEADLINE, now + 25);
@@ -112,13 +108,16 @@ public final class Presents {
             tag.putString(LAST, item.getUUID().toString());
             save(frame, present, tag, 2);
             level.playSound(null, frame.getX(), frame.getY(), frame.getZ(),
-                    openingSound(tag.getIntOr(SOUND, 0)), SoundSource.BLOCKS, 0.7F, pitch);
+                    SoundEvents.NOTE_BLOCK_CHIME.value(), SoundSource.BLOCKS, 0.7F, pitch);
             sparkle(level, frame);
         } else if (phase == 3) {
             Entity last = lastDropped(level, tag);
-            if (last != null && last.getDeltaMovement().y <= 0 || now >= tag.getLongOr(DEADLINE, now)) {
-                finish(level, frame);
+            if (last != null && last.getDeltaMovement().y <= 0.18
+                    || now >= tag.getLongOr(DEADLINE, now)) {
+                beginFinish(level, frame, present, tag, now);
             }
+        } else if (phase == 4 && now >= tag.getLongOr(DEADLINE, now)) {
+            finish(frame);
         }
     }
 
@@ -130,25 +129,21 @@ public final class Presents {
         tag.remove(LAST);
         tag.remove(NEXT_DROP);
         tag.remove(EJECTED);
-        tag.remove(SOUND);
         tag.remove(DEADLINE);
         present.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
         setModel(present, 0);
     }
 
-    private static void finish(ServerLevel level, ItemFrame frame) {
+    private static void beginFinish(ServerLevel level, ItemFrame frame, ItemStack present, CompoundTag tag, long now) {
         sparkle(level, frame, 8);
-        frame.setItem(ItemStack.EMPTY, false);
-        frame.discard();
+        tag.putInt(PHASE, 4);
+        tag.putLong(DEADLINE, now + 4);
+        save(frame, present, tag, 2);
     }
 
-    private static SoundEvent openingSound(int choice) {
-        return switch (choice) {
-            case 1 -> SoundEvents.NOTE_BLOCK_XYLOPHONE.value();
-            case 2 -> SoundEvents.NOTE_BLOCK_CHIME.value();
-            case 3 -> SoundEvents.BELL_BLOCK;
-            default -> SoundEvents.ITEM_PICKUP;
-        };
+    private static void finish(ItemFrame frame) {
+        frame.setItem(ItemStack.EMPTY, false);
+        frame.discard();
     }
 
     private static CompoundTag data(ItemStack present) {

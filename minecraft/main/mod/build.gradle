@@ -169,6 +169,13 @@ tasks.register('checkTickRate', JavaExec) {
     enableAssertions = true
 }
 
+tasks.register('checkSparseStructures', JavaExec) {
+    group = 'verification'
+    classpath = sourceSets.minecraftCheck.runtimeClasspath
+    mainClass = 'uk.co.httpsmmuminecraftsociety.mainmod.worldgen.SparseStructuresCheck'
+    enableAssertions = true
+}
+
 tasks.register('checkExplosiveFire', JavaExec) {
     group = 'verification'
     classpath = sourceSets.minecraftCheck.runtimeClasspath

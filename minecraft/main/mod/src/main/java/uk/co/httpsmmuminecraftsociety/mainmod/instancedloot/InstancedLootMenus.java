@@ -21,6 +21,7 @@ import net.minecraft.world.entity.vehicle.minecart.AbstractMinecartContainer;
 import net.minecraft.world.entity.vehicle.minecart.MinecartChest;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.inventory.ShulkerBoxMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
@@ -29,6 +30,7 @@ import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.storage.loot.LootParams;
@@ -49,6 +51,11 @@ public final class InstancedLootMenus {
 
         if (blockEntity instanceof BarrelBlockEntity barrel) {
             return barrelMenu(barrel, syncId, inventory, player);
+        }
+
+        if (blockEntity instanceof ShulkerBoxBlockEntity shulker) {
+            PlayerLootContainer loot = openBlockContainer(shulker, player, shulker.getContainerSize(), List.of(shulker));
+            return loot == null ? null : new ShulkerBoxMenu(syncId, inventory, loot);
         }
 
         return null;
@@ -133,7 +140,9 @@ public final class InstancedLootMenus {
     }
 
     public static boolean isLootCandidate(RandomizableContainerBlockEntity blockEntity) {
-        return blockEntity instanceof InstancedLootData data && (data.pil$isInstancedLoot() || blockEntity.getLootTable() != null);
+        return (blockEntity instanceof ChestBlockEntity || blockEntity instanceof BarrelBlockEntity || blockEntity instanceof ShulkerBoxBlockEntity)
+                && blockEntity instanceof InstancedLootData data
+                && (data.pil$isInstancedLoot() || blockEntity.getLootTable() != null);
     }
 
     public static boolean isLootCandidate(AbstractMinecartContainer minecart) {

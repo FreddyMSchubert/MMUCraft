@@ -187,7 +187,9 @@
 		"instancedloot.ChestBlockMixin",
 		"instancedloot.ContainerEntityMixin",
 		"instancedloot.RandomizableContainerBlockEntityMixin",
-		"instancedloot.RandomizableContainerMixin"
+		"instancedloot.RandomizableContainerMixin",
+		"instancedloot.ShulkerBoxBlockMixin",
+		"instancedloot.ShulkerBoxBlockEntityMixin"
 	],
 	"client": ["size.EnderDragonRendererScaleMixin"],
 	"injectors": {

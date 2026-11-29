@@ -8,9 +8,9 @@
 	"shopPurchasable": {
 		"membersOnly": false,
 		"priceDabloons": 300,
-		"description": "Turns a chestplate into an armored elytra when combined.",
+		"description": "Upgrade with an elytra, then wear it alone or combine it with a chestplate for armored flight.",
 		"unlockWeight": 15,
-		"unlockMessage": "Unlocked charm: Wings Charm. Turn a chestplate into an elytra.",
+		"unlockMessage": "Unlocked charm: Wings Charm. Upgrade with an elytra to fly without a chestplate.",
 		"gameplayToggle": "efficient"
 	},
 	"charm": {
@@ -20,15 +20,15 @@
 		"levels": [
 			{
 				"level": 1,
-				"abilityStatusCurrent": "This chestplate works as an elytra.",
-				"abilityStatusRelative": "Makes this chestplate work as an elytra.",
+				"abilityStatusCurrent": "This item works as an elytra.",
+				"abilityStatusRelative": "Makes this item work as an elytra.",
 				"dabloons": 1000,
 				"upgradeIngredients": ["minecraft:elytra"]
 			},
 			{
 				"level": 2,
-				"abilityStatusCurrent": "This chestplate works as an elytra and catches glider updrafts, even in rain.",
-				"abilityStatusRelative": "Lets this chestplate catch glider updrafts, even in rain.",
+				"abilityStatusCurrent": "This item works as an elytra and catches glider updrafts, even in rain.",
+				"abilityStatusRelative": "Lets this item catch glider updrafts, even in rain.",
 				"dabloons": 500,
 				"upgradeIngredients": [
 					"mainmod:charm-glider",

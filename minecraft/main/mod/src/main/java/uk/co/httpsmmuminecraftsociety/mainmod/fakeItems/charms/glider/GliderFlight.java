@@ -71,9 +71,10 @@ public final class GliderFlight {
     private static void tick(ServerPlayer player) {
         var chest = player.getItemBySlot(EquipmentSlot.CHEST);
         boolean glider = GliderCharm.isGlider(chest);
+        boolean wings = WingsCharm.hasElytra(chest);
         boolean updraft = glider || WingsCharm.hasUpdraft(chest);
         if (!player.isAlive() || player.isSpectator() || player.getAbilities().flying
-                || (!chest.is(Items.ELYTRA) && !updraft) || !chest.has(DataComponents.GLIDER)) {
+                || (!chest.is(Items.ELYTRA) && !wings) || !chest.has(DataComponents.GLIDER)) {
             STATES.remove(player);
             return;
         }
@@ -121,10 +122,10 @@ public final class GliderFlight {
                 ? player.getDeltaMovement() : player.getKnownMovement();
         Vec3 previous = state.previousPosition == null ? position.subtract(velocity) : state.previousPosition;
         state.previousPosition = position;
-        state.speedLimit = decaySpeedLimit(state.speedLimit);
+        if (glider) state.speedLimit = decaySpeedLimit(state.speedLimit);
 
         Vec3 original = velocity;
-        Vec3 frameNormal = BoostFrames.crossedFrame(player.level(), previous, position);
+        Vec3 frameNormal = updraft ? BoostFrames.crossedFrame(player.level(), previous, position) : null;
         if (frameNormal != null) {
             if (glider) MasteryAdvancements.grant(player, "glider/amethyst_ring");
             double extra = BOOST_SPEED_BPS / 20.0 - velocity.dot(frameNormal);
@@ -145,7 +146,7 @@ public final class GliderFlight {
             if (glider) velocity = velocity.add(0, -extraGravity(state.distanceSinceUpdraft), 0);
         }
 
-        velocity = clampSpeed(velocity, glider ? state.speedLimit : ELYTRA_SPEED_BPS);
+        velocity = glider ? clampSpeed(velocity, state.speedLimit) : clampElytraSpeed(velocity);
         if (velocity.distanceToSqr(original) > 1.0E-10) {
             player.setDeltaMovement(velocity);
             player.connection.send(new ClientboundSetEntityMotionPacket(player));
@@ -183,5 +184,15 @@ public final class GliderFlight {
     public static Vec3 clampSpeed(Vec3 velocity, double speedBps) {
         double limit = speedBps / 20.0;
         return velocity.lengthSqr() > limit * limit ? velocity.normalize().scale(limit) : velocity;
+    }
+
+    static Vec3 clampElytraSpeed(Vec3 velocity) {
+        double limit = ELYTRA_SPEED_BPS / 20.0;
+        if (velocity.lengthSqr() <= limit * limit) return velocity;
+        double y = Math.clamp(velocity.y, -limit, limit);
+        double horizontal = Math.hypot(velocity.x, velocity.z);
+        double horizontalLimit = Math.sqrt(Math.max(0, limit * limit - y * y));
+        double scale = horizontal > 0 ? Math.min(1, horizontalLimit / horizontal) : 0;
+        return new Vec3(velocity.x * scale, y, velocity.z * scale);
     }
 }

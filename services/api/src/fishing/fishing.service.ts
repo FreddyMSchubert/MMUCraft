@@ -51,6 +51,20 @@ export class FishingService {
 			.map((row) => row.fishId);
 	}
 
+	hasFullCompendium(userId: number): boolean {
+		const fish = this.fishCatalog.definitions();
+		if (fish.length === 0) return false;
+		const caught = new Set(
+			this.database.connection
+				.select({ id: fishCatches.fish_id })
+				.from(fishCatches)
+				.where(eq(fishCatches.user_id, userId))
+				.all()
+				.map((row) => row.id),
+		);
+		return fish.every(({ id }) => caught.has(id));
+	}
+
 	recordCatch(input: RecordCatchInput) {
 		const visibleFish = this.visibleFish();
 		const definition = visibleFish.find((fish) => fish.id === input.fishId);

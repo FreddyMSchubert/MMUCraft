@@ -571,17 +571,31 @@ export class GameplayGrpcService implements OnModuleInit {
 		call: grpc.ServerUnaryCall<FishCatchRequest, FishCatchResponse>,
 		callback: UnaryCallback<FishCatchResponse>,
 	) {
-		callback(
-			null,
-			this.fishing.recordCatch({
-				minecraftUuid: call.request.minecraft_uuid ?? '',
-				minecraftUsername: call.request.minecraft_username ?? '',
-				fishId: call.request.fish_id ?? '',
-				lengthCm: call.request.length_cm ?? 0,
-				rarity: call.request.rarity ?? 'common',
-				caughtAtUnixMs: call.request.unix_ms ?? Date.now(),
-			}),
-		);
+		const response = this.fishing.recordCatch({
+			minecraftUuid: call.request.minecraft_uuid ?? '',
+			minecraftUsername: call.request.minecraft_username ?? '',
+			fishId: call.request.fish_id ?? '',
+			lengthCm: call.request.length_cm ?? 0,
+			rarity: call.request.rarity ?? 'common',
+			caughtAtUnixMs: call.request.unix_ms ?? Date.now(),
+		});
+		if (
+			!response.recorded ||
+			!response.mastery_advancement_paths.includes('fishing/full_compendium')
+		) {
+			callback(null, response);
+			return;
+		}
+		void this.ducks
+			.onFishCatch(call.request.minecraft_uuid ?? '', call.request.minecraft_username ?? '')
+			.then(
+				() => {
+					callback(null, response);
+				},
+				(error: unknown) => {
+					callback(error as grpc.ServiceError, response);
+				},
+			);
 	}
 
 	private getCaughtFishIds(

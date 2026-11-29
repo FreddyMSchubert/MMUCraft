@@ -15,6 +15,7 @@ import { MinecraftIdentityService } from '../database/minecraft-identity.service
 import { effectivePlayerColor } from '../players/player-color';
 import { normalizeStatsJson } from '../players/player-statistics';
 import { DiscordService } from '../discord/discord.service';
+import { FishingService } from '../fishing/fishing.service';
 import { ShopItemCatalogService } from '../gameplay/shop/shop-item-catalog.service';
 import { MinecraftGrpcClientService } from '../grpc/minecraft-grpc-client.service';
 import { FeatureTogglesService } from '../toggles/feature-toggles.service';
@@ -46,6 +47,7 @@ export class DucksService {
 		private readonly discord: DiscordService,
 		private readonly shopItems: ShopItemCatalogService,
 		private readonly featureToggles: FeatureTogglesService,
+		private readonly fishing: FishingService,
 	) {}
 
 	isOpen() {
@@ -211,6 +213,7 @@ export class DucksService {
 		const earned = [
 			...(isLogin ? [1, ...(user.is_member === 1 ? [2] : [])] : []),
 			...(playTimeTicks >= 168 * 60 * 60 * 20 ? [7] : []),
+			...(this.fishing.hasFullCompendium(user.id) ? [12] : []),
 		];
 		const fresh = [
 			...this.grant(user, earned),
@@ -235,7 +238,7 @@ export class DucksService {
 		eventUnixMs = 0,
 	) {
 		if (!this.isOpen()) return { accountLinked: false, count: 0, newAwards: [] };
-		// Ducks 6 and 12 wait for their full collections to exist.
+		// Collection ducks cannot be granted by arbitrary Minecraft events.
 		if (![4, 5, 7, 8, 9].includes(duckId))
 			throw new BadRequestException('Invalid automatic duck event.');
 		const user = this.identities.resolveAndRefresh(minecraftUuid, minecraftUsername);
@@ -250,6 +253,13 @@ export class DucksService {
 				: this.grant(user, [duckId]);
 		await this.notify(user, fresh);
 		return { accountLinked: true, count: this.awards(user.id).length, newAwards: fresh };
+	}
+
+	async onFishCatch(minecraftUuid: string, minecraftUsername: string) {
+		if (!this.isOpen()) return;
+		const user = this.identities.resolveAndRefresh(minecraftUuid, minecraftUsername);
+		if (!user || !this.fishing.hasFullCompendium(user.id)) return;
+		await this.notify(user, this.grant(user, [12]));
 	}
 
 	private recordCommitteeKill(

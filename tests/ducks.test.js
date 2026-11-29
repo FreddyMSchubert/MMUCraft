@@ -15,6 +15,7 @@ const {
 	MinecraftIdentityService,
 } = require('../services/api/dist/database/minecraft-identity.service');
 const { DucksService } = require('../services/api/dist/ducks/ducks.service');
+const { FishingService } = require('../services/api/dist/fishing/fishing.service');
 const { GameplayGrpcService } = require('../services/api/dist/gameplay/gameplay-grpc.service');
 const {
 	ShopItemCatalogService,
@@ -58,9 +59,17 @@ test('Discord join webhook completes before queued duck announcements', async ()
 
 test('Hellish toggle blocks duck access and awards before the drop', async () => {
 	let netherOpen = false;
-	const service = new DucksService(null, null, null, null, null, {
-		enabledKeys: () => new Set(netherOpen ? ['nether'] : []),
-	});
+	const service = new DucksService(
+		null,
+		null,
+		null,
+		null,
+		null,
+		{
+			enabledKeys: () => new Set(netherOpen ? ['nether'] : []),
+		},
+		null,
+	);
 	assert.equal(service.isOpen(), false);
 	assert.deepEqual(service.onPlayerSync('uuid', 'Player', 0, true, true), {
 		count: 0,
@@ -113,6 +122,7 @@ test('duck awards, delivery, revocation and final completion stay consistent', a
 		},
 		{ itemAsset: () => null, itemTitle: (id) => id },
 		{ enabledKeys: () => new Set(netherOpen ? ['nether'] : []) },
+		{ hasFullCompendium: () => false },
 	);
 	try {
 		assert.equal(service.isOpen(), false);
@@ -201,6 +211,79 @@ test('duck awards, delivery, revocation and final completion stay consistent', a
 	}
 });
 
+test('Fisher Duck requires every catalog fish and backfills on player sync', async () => {
+	const database = new DatabaseService();
+	const uuid = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+	database.connection
+		.insert(users)
+		.values({
+			email: 'fisher@example.test',
+			minecraft_uuid: uuid,
+			minecraft_username: 'Fisher',
+			whitelisted_at_unix_ms: 0,
+			rules_accepted_at_unix_ms: 0,
+			created_at_unix_ms: 0,
+		})
+		.run();
+	const player = database.connection.select().from(users).get();
+	const identities = new MinecraftIdentityService(database);
+	let voidOpen = false;
+	const toggles = { enabledKeys: () => new Set(voidOpen ? ['nether', 'void'] : ['nether']) };
+	const fish = [
+		{ id: 'minecraft:cod', rarity: 'common', tags: [] },
+		{ id: 'mainmod:void_fish', rarity: 'rare', tags: ['end'] },
+	];
+	const fishing = new FishingService(database, identities, { definitions: () => fish }, toggles);
+	const announcements = [];
+	const ducks = new DucksService(
+		database,
+		identities,
+		{ gameplay: async () => ({ applied: true }) },
+		{ publish: async (event) => announcements.push(event) },
+		{ itemAsset: () => null, itemTitle: (id) => id },
+		toggles,
+		fishing,
+	);
+	const catchFish = (fishId) =>
+		new Promise((resolve, reject) => {
+			GameplayGrpcService.prototype.recordFishCatch.call(
+				{ fishing, ducks },
+				{
+					request: {
+						minecraft_uuid: uuid,
+						minecraft_username: 'Fisher',
+						fish_id: fishId,
+						length_cm: 20,
+					},
+				},
+				(error, response) => (error ? reject(error) : resolve(response)),
+			);
+		});
+	try {
+		const first = await catchFish(fish[0].id);
+		assert.ok(first.mastery_advancement_paths.includes('fishing/full_compendium'));
+		assert.equal(fishing.hasFullCompendium(player.id), false);
+		assert.equal(ducks.getForUser(player.id).ducks[11].unlocked, false);
+
+		voidOpen = true;
+		await catchFish(fish[1].id);
+		assert.equal(fishing.hasFullCompendium(player.id), true);
+		assert.equal(ducks.getForUser(player.id).ducks[11].unlocked, true);
+		assert.equal(announcements.length, 1);
+		await catchFish(fish[1].id);
+		assert.equal(announcements.length, 1);
+
+		await ducks.setAward(player.id, 12, false);
+		const sync = ducks.onPlayerSync(uuid, 'Fisher', 0, false, false);
+		assert.deepEqual(
+			sync.newAwards.map((award) => award.duck_id),
+			[12],
+		);
+	} finally {
+		database.onModuleDestroy();
+	}
+});
+
 test('only Sunday committee kills count, including advancement backfill across Sundays', async () => {
 	const database = new DatabaseService();
 	const sunday = Date.parse('2026-07-04T23:30:00Z');
@@ -266,6 +349,7 @@ test('only Sunday committee kills count, including advancement backfill across S
 			itemTitle: (id) => id,
 		},
 		{ enabledKeys: () => new Set(['nether']) },
+		{ hasFullCompendium: () => false },
 	);
 	try {
 		const login = service.onPlayerSync(players[0].uuid, players[0].name, 0, true, false, [

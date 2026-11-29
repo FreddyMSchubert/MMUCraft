@@ -1,0 +1,34 @@
+{
+	"title": "Stocking",
+	"id": "deco-stocking",
+	"modelType": "basic-3d",
+	"rarity": "common",
+	"maxStackSize": 64,
+	"tooltips": ["A little something to hang above your fireplace"],
+	"decoBlock": {
+		"ground": true,
+		"wall": true,
+		"ceiling": false,
+		"lightLevel": 0
+	},
+	"dyeable": {
+		"tintColor": "#ff0000"
+	},
+	"craftable": {
+		"recipes": [
+			{
+				"id": "decoration/stocking",
+				"type": "mainmod:fake_crafting_shapeless",
+				"gameplayToggle": "christmas",
+				"ingredients": [
+					"minecraft:leather_boots",
+					"minecraft:cookie"
+				],
+				"result": {
+					"stack": "mainmod:deco-stocking",
+					"count": 1
+				}
+			}
+		]
+	}
+}

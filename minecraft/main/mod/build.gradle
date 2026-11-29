@@ -205,6 +205,13 @@ tasks.register('checkSmithingArmor', JavaExec) {
     enableAssertions = true
 }
 
+tasks.register('checkCharmForge', JavaExec) {
+    group = 'verification'
+    classpath = sourceSets.minecraftCheck.runtimeClasspath
+    mainClass = 'uk.co.httpsmmuminecraftsociety.mainmod.grpc.CharmForgeCheck'
+    enableAssertions = true
+}
+
 tasks.register('checkHopperFilterIdentity', JavaExec) {
     group = 'verification'
     classpath = sourceSets.minecraftCheck.runtimeClasspath

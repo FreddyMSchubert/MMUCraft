@@ -3,6 +3,7 @@ package uk.co.httpsmmuminecraftsociety.mainmod.grpc;
 import net.minecraft.core.NonNullList;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import uk.co.httpsmmuminecraftsociety.mainmod.dataget.stackDefs.StackDef;
 import uk.co.httpsmmuminecraftsociety.mainmod.dataget.stackDefs.TagStackDef;
@@ -26,8 +27,11 @@ import java.util.Map;
 final class GameplayCharmOperations {
     private GameplayCharmOperations() {}
 
-    private record OfferedStack(int slot, ItemStack stack) {}
     private record CountedIngredient(StackDef ingredient, int count) {}
+
+    static boolean isStandaloneCharm(ItemStack stack, FakeItem item) {
+        return stack.is(item.baseItem()) && FakeItems.isSpecificFakeItem(stack, item.id());
+    }
 
     static GetCharmInventoryResponse getCharmInventoryOnMainThread(GetCharmInventoryRequest request) {
         MinecraftServer server = GrpcBridge.minecraftServer();
@@ -51,7 +55,7 @@ final class GameplayCharmOperations {
         StoredCharmData stored = CharmStackData.getSingleStoredCharm(stack).orElse(null);
         FakeItem item = stored == null ? null : FakeItems.CHARM_ID_MAP.get(stored.charmId());
         CharmItemFeature feature = item == null ? null : item.getFeature(CharmItemFeature.class);
-        if (feature != null && !GliderCharm.isGlider(stack)) {
+        if (feature != null && isStandaloneCharm(stack, item) && !GliderCharm.isGlider(stack)) {
             response.addCharms(buildInventoryCharm(player, slot, stack, item, feature, stored.level()));
         } else {
             response.setMessage("Hold one charm in your main hand, then refresh the forge.");
@@ -136,6 +140,7 @@ final class GameplayCharmOperations {
         FakeItem item = stored == null ? null : FakeItems.CHARM_ID_MAP.get(stored.charmId());
         CharmItemFeature feature = item == null ? null : item.getFeature(CharmItemFeature.class);
         if (stored == null || item == null || feature == null
+                || !isStandaloneCharm(stack, item)
                 || !item.id().equals(request.getItemId())
                 || stored.level() != request.getExpectedLevel()) {
             return failedCharmUpgrade(player, "Your main-hand charm changed. Refresh the forge and try again.");
@@ -146,7 +151,7 @@ final class GameplayCharmOperations {
 
         int targetLevel = stored.level() + 1;
         CharmLevelDefinition target = feature.getLevelDefinition(targetLevel);
-        int[] consumeCounts = findIngredientAssignment(player, slot, target.upgradeIngredients());
+        int[] consumeCounts = findIngredientAssignment(player.getInventory(), slot, target.upgradeIngredients());
         if (consumeCounts == null) {
             return failedCharmUpgrade(player, "You no longer have all the required ingredients.");
         }
@@ -222,49 +227,23 @@ final class GameplayCharmOperations {
         player.containerMenu.broadcastChanges();
     }
 
-	private static int[] findIngredientAssignment(ServerPlayer player, int charmSlot, List<StackDef> ingredients) {
-        List<OfferedStack> offered = new ArrayList<>();
-        int[] remainingCounts = new int[player.getInventory().getContainerSize()];
-        for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
-            ItemStack stack = player.getInventory().getItem(slot);
-            if (slot == charmSlot || stack.isEmpty()) continue;
-            offered.add(new OfferedStack(slot, stack));
-            remainingCounts[slot] = stack.getCount();
-        }
-
-        int[] consumeCounts = new int[remainingCounts.length];
-        List<StackDef> ordered = ingredients.stream()
-                .sorted(Comparator.comparingInt(StackDef::specificity).reversed())
-                .toList();
-        return assignIngredients(ordered, 0, offered, remainingCounts, consumeCounts)
-                ? consumeCounts
-                : null;
-    }
-
-	private static boolean assignIngredients(
-            List<StackDef> ingredients,
-            int ingredientIndex,
-            List<OfferedStack> offered,
-            int[] remainingCounts,
-            int[] consumeCounts
-    ) {
-        if (ingredientIndex >= ingredients.size()) return true;
-        StackDef required = ingredients.get(ingredientIndex);
-
-        for (OfferedStack candidate : offered) {
-            int slot = candidate.slot();
-            if (remainingCounts[slot] <= 0 || !required.matches(candidate.stack())) continue;
-
-            remainingCounts[slot]--;
-            consumeCounts[slot]++;
-            if (assignIngredients(ingredients, ingredientIndex + 1, offered, remainingCounts, consumeCounts)) {
-                return true;
-            }
-            remainingCounts[slot]++;
-            consumeCounts[slot]--;
-        }
-        return false;
-    }
+	static int[] findIngredientAssignment(Container inventory, int charmSlot, List<StackDef> ingredients) {
+		int[] consumeCounts = new int[inventory.getContainerSize()];
+		for (StackDef required : ingredients.stream()
+				.sorted(Comparator.comparingInt(StackDef::specificity).reversed()).toList()) {
+			boolean found = false;
+			for (int slot = 0; slot < consumeCounts.length; slot++) {
+				ItemStack candidate = inventory.getItem(slot);
+				if (slot == charmSlot || candidate.getCount() <= consumeCounts[slot]
+						|| !required.matches(candidate)) continue;
+				consumeCounts[slot]++;
+				found = true;
+				break;
+			}
+			if (!found) return null;
+		}
+		return consumeCounts;
+	}
 
 	private static int countMatchingItems(ServerPlayer player, int excludedSlot, StackDef ingredient) {
         int count = 0;

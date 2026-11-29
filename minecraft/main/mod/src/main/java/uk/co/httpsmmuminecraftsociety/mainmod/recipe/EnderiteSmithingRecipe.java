@@ -1,7 +1,9 @@
 package uk.co.httpsmmuminecraftsociety.mainmod.recipe;
 
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
@@ -69,6 +71,11 @@ public final class EnderiteSmithingRecipe extends SimpleSmithingRecipe {
         result.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(
                 modelData.floats(), List.of(true), modelData.strings(), modelData.colors()
         ));
+
+        String itemId = BuiltInRegistries.ITEM.getKey(result.getItem()).getPath();
+        String gearType = itemId.substring("netherite_".length()).replace('_', ' ');
+        result.set(DataComponents.ITEM_NAME, Component.literal(
+                "Enderite " + Character.toUpperCase(gearType.charAt(0)) + gearType.substring(1)));
 
         Equippable equippable = result.get(DataComponents.EQUIPPABLE);
         if (equippable != null) {

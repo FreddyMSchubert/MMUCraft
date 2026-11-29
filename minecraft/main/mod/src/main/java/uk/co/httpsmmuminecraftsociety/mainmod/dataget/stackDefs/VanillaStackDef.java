@@ -9,6 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import uk.co.httpsmmuminecraftsociety.mainmod.MainMod;
+import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.CharmorManager;
 import uk.co.httpsmmuminecraftsociety.mainmod.utils.JsonUtils;
 
 import java.util.Optional;
@@ -42,6 +43,10 @@ public record VanillaStackDef(String raw, String itemId, String suffix, String d
     @Override
     public boolean matches(ItemStack stack) {
         if (stack.isEmpty()) {
+            return false;
+        }
+        if (itemId.startsWith("minecraft:netherite_") && suffix.isEmpty()
+                && CharmorManager.isEnderite(stack)) {
             return false;
         }
 

@@ -8,6 +8,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.registries.VanillaRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.tags.TagLoader;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -24,6 +25,7 @@ import net.minecraft.world.item.crafting.TransmuteRecipe;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import uk.co.httpsmmuminecraftsociety.mainmod.datagen.ModItemTagProvider;
+import uk.co.httpsmmuminecraftsociety.mainmod.dataget.stackDefs.VanillaStackDef;
 import uk.co.httpsmmuminecraftsociety.mainmod.enchantment.ModEnchantments;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.FakeItems;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.CharmStackData;
@@ -87,12 +89,18 @@ public final class SmithingArmorCheck {
                 .equals("heart_sleeve__netherite__minified");
         assert CharmorManager.armorMinified(upgraded);
 
+        upgraded.set(DataComponents.CUSTOM_NAME, Component.literal("Personal chestplate"));
+
         ItemStack template = fakeIngredient("enderite-upgrade-smithing-template");
         ItemStack ingot = fakeIngredient("enderite-ingot");
         ItemStack enderite = new EnderiteSmithingRecipe().assemble(
                 new SmithingRecipeInput(template, upgraded, ingot));
         assert enderite.getEnchantments().getLevel(boost) == 1;
         assert CharmorManager.isEnderite(enderite);
+        assert enderite.get(DataComponents.ITEM_NAME).getString().equals("Enderite Chestplate");
+        assert enderite.getCustomName().getString().equals("Personal chestplate");
+        assert !new VanillaStackDef("minecraft:netherite_chestplate", "minecraft:netherite_chestplate", "", "")
+                .matches(enderite);
         assert CharmorManager.armorMinified(enderite);
         assert CharmorManager.calcCharmSlotCount(enderite) == 6;
         assert enderite.get(DataComponents.LORE).lines().get(6).getString().equals("6: -");

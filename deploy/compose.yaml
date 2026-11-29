@@ -152,7 +152,8 @@ services:
                 datapack:qraftys-dappled-villages?
                 datapack:structory?
                 datapack:structory-towers?
-                datapack:nullscape?
+                datapack:nullscape
+                true-ending
                 datapack:geophilic?
             MODRINTH_DOWNLOAD_DEPENDENCIES: required
             VANILLATWEAKS_SHARECODE: 9BVPEY,vU2ltp

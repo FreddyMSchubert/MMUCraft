@@ -32,8 +32,6 @@ test('performance settings start at server defaults and push saved values', asyn
 			{
 				elytra_speed_bps: 20,
 				minecart_speed_bps: 20,
-				view_distance_chunks: 6,
-				simulation_distance_chunks: 4,
 			},
 		);
 		const result = await settings.set('elytra_speed_bps', 32.5);
@@ -46,28 +44,28 @@ test('performance settings start at server defaults and push saved values', asyn
 		assert.deepEqual(database.connection.select().from(performanceSettings).all(), [
 			{ key: 'elytra_speed_bps', value: 32.5 },
 		]);
-		await settings.set('simulation_distance_chunks', 8);
+		await settings.set('minecart_speed_bps', 30);
 		assert.equal(
 			pushes[1].snapshot.settings.find(({ key }) => key === 'elytra_speed_bps').value,
 			32.5,
 		);
 		assert.equal(
-			pushes[1].snapshot.settings.find(({ key }) => key === 'simulation_distance_chunks')
-				.value,
-			8,
+			pushes[1].snapshot.settings.find(({ key }) => key === 'minecart_speed_bps').value,
+			30,
 		);
 		await assert.rejects(settings.set('minecart_speed_bps', 12.5));
-		await assert.rejects(settings.set('view_distance_chunks', 33));
+		await assert.rejects(settings.set('view_distance_chunks', 10));
+		await assert.rejects(settings.set('simulation_distance_chunks', 6));
 		await assert.rejects(settings.set('elytra_speed_bps', 0));
 		await assert.rejects(settings.set('unknown', 10));
 		reachable = false;
-		assert.equal((await settings.set('view_distance_chunks', 10)).minecraftSynced, false);
+		assert.equal((await settings.set('minecart_speed_bps', 40)).minecraftSynced, false);
 		assert.equal(
-			settings.getSnapshot().settings.find(({ key }) => key === 'view_distance_chunks').value,
-			10,
+			settings.getSnapshot().settings.find(({ key }) => key === 'minecart_speed_bps').value,
+			40,
 		);
 		reachable = true;
-		assert.equal((await settings.set('view_distance_chunks', 12)).minecraftSynced, true);
+		assert.equal((await settings.set('minecart_speed_bps', 50)).minecraftSynced, true);
 	} finally {
 		settings.onModuleDestroy();
 		database.onModuleDestroy();

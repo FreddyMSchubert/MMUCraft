@@ -28,24 +28,6 @@ const definitions = {
 		max: 1000,
 		step: 1,
 	},
-	view_distance_chunks: {
-		label: 'View distance',
-		description: 'Chunks sent to players around their position.',
-		unit: 'chunks',
-		defaultValue: 6,
-		min: 2,
-		max: 32,
-		step: 1,
-	},
-	simulation_distance_chunks: {
-		label: 'Simulation distance',
-		description: 'Chunks around players that tick entities and blocks.',
-		unit: 'chunks',
-		defaultValue: 4,
-		min: 2,
-		max: 32,
-		step: 1,
-	},
 } as const;
 
 type SettingKey = keyof typeof definitions;

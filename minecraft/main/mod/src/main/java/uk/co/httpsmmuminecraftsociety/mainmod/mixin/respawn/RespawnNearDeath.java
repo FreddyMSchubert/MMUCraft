@@ -31,15 +31,24 @@ public class RespawnNearDeath {
     @Shadow
     public MinecraftServer server;
 
-    @Inject(method = "die", at = @At("HEAD"))
-    private void markVoidDeath(DamageSource damageSource, CallbackInfo ci) {
+    @Inject(method = "die", at = @At("HEAD"), cancellable = true)
+    private void rescueFromVoid(DamageSource damageSource, CallbackInfo ci) {
         ServerPlayer player = (ServerPlayer) (Object) this;
 
-        BigBossManager.killed(player, damageSource);
-
         if (damageSource.is(DamageTypes.FELL_OUT_OF_WORLD)) {
+            float health = player.getHealth();
+            player.setHealth(1.0F);
+            if (player.teleport(worldSpawnTransition(player, TeleportTransition.DO_NOTHING)) != null) {
+                player.setDeltaMovement(Vec3.ZERO);
+                player.resetFallDistance();
+                ci.cancel();
+                return;
+            }
+            player.setHealth(health);
             player.addTag(VOID_DEATH_KEEP_INVENTORY_TAG);
         }
+
+        BigBossManager.killed(player, damageSource);
     }
 
     @Redirect(method = "die", at = @At(value = "INVOKE",
@@ -47,6 +56,18 @@ public class RespawnNearDeath {
     private void announceBossDeath(PlayerList playerList, Component message, boolean overlay) {
         if (!BigBossManager.announceDeath((ServerPlayer) (Object) this, message))
             playerList.broadcastSystemMessage(message, overlay);
+    }
+
+    @Inject(method = "findRespawnPositionAndUseSpawnBlock", at = @At("HEAD"), cancellable = true)
+    private void useWorldSpawnAfterVoidDeath(
+            boolean consumeSpawnBlockCharge,
+            TeleportTransition.PostTeleportTransition postTeleportTransition,
+            CallbackInfoReturnable<TeleportTransition> cir
+    ) {
+        ServerPlayer player = (ServerPlayer) (Object) this;
+        if (consumeSpawnBlockCharge && hasVoidDeathTag(player)) {
+            cir.setReturnValue(worldSpawnTransition(player, postTeleportTransition));
+        }
     }
 
     @Inject(method = "findRespawnPositionAndUseSpawnBlock", at = @At("RETURN"), cancellable = true)
@@ -68,54 +89,50 @@ public class RespawnNearDeath {
             player.setRespawnPosition(null, false);
         }
 
-        if (!hasVoidDeathTag(player)) {
-            ServerLevel level = player.level();
-            BlockPos spawnPos = RespawnPositionFinder.find(player, level, player.blockPosition());
-            if (spawnPos == null) {
-                MainMod.LOGGER.info("Could not locate a respawn position within {} tries; using world spawn", MAX_SEARCHES);
-                return;
-            }
-
-            cir.setReturnValue(new TeleportTransition(
-                    level,
-                    new Vec3(spawnPos.getX() + 0.5, spawnPos.getY() + 0.1, spawnPos.getZ() + 0.5),
-                    Vec3.ZERO,
-                    0.0F,
-                    0.0F,
-                    postTeleportTransition
-            ));
+        ServerLevel level = player.level();
+        BlockPos spawnPos = RespawnPositionFinder.find(player, level, player.blockPosition());
+        if (spawnPos == null) {
+            MainMod.LOGGER.info("Could not locate a respawn position within {} tries; using world spawn", MAX_SEARCHES);
             return;
         }
 
+        cir.setReturnValue(new TeleportTransition(
+                level,
+                new Vec3(spawnPos.getX() + 0.5, spawnPos.getY() + 0.1, spawnPos.getZ() + 0.5),
+                Vec3.ZERO,
+                0.0F,
+                0.0F,
+                postTeleportTransition
+        ));
+    }
+
+    private TeleportTransition worldSpawnTransition(
+            ServerPlayer player, TeleportTransition.PostTeleportTransition postTeleportTransition
+    ) {
         ServerLevel overworld = this.server.overworld();
         LevelData.RespawnData respawnData = overworld.getRespawnData();
         Vec3 spawnPos = Vec3.atBottomCenterOf(player.adjustSpawnLocation(overworld, respawnData.pos()));
 
-        cir.setReturnValue(new TeleportTransition(
+        return new TeleportTransition(
                 overworld,
                 spawnPos,
                 Vec3.ZERO,
                 respawnData.yaw(),
                 respawnData.pitch(),
                 postTeleportTransition
-        ));
+        );
     }
 
     @Inject(method = "restoreFrom", at = @At("TAIL"))
-    private void restoreInventoryAfterVoidDeath(ServerPlayer oldPlayer, boolean keepEverything, CallbackInfo ci) {
-        if (oldPlayer.removeTag(BigBossManager.KEEP_TAG)) {
-            ServerPlayer player = (ServerPlayer) (Object) this;
-            player.getInventory().replaceWith(oldPlayer.getInventory());
-            player.experienceLevel = oldPlayer.experienceLevel;
-            player.experienceProgress = oldPlayer.experienceProgress;
-            player.totalExperience = oldPlayer.totalExperience;
-        }
-        if (!oldPlayer.removeTag(VOID_DEATH_KEEP_INVENTORY_TAG)) {
-            return;
-        }
-
+    private void restoreInventoryAndExperience(ServerPlayer oldPlayer, boolean keepEverything, CallbackInfo ci) {
+        boolean bossDeath = oldPlayer.removeTag(BigBossManager.KEEP_TAG);
+        boolean voidDeath = oldPlayer.removeTag(VOID_DEATH_KEEP_INVENTORY_TAG);
+        if (!bossDeath && !voidDeath) return;
         ServerPlayer player = (ServerPlayer) (Object) this;
         player.getInventory().replaceWith(oldPlayer.getInventory());
+        player.experienceLevel = oldPlayer.experienceLevel;
+        player.experienceProgress = oldPlayer.experienceProgress;
+        player.totalExperience = oldPlayer.totalExperience;
     }
 
     private boolean hasVoidDeathTag(ServerPlayer player) {

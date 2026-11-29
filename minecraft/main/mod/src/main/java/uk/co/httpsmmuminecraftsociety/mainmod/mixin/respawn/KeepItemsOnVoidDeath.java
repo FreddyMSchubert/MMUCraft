@@ -24,9 +24,10 @@ public class KeepItemsOnVoidDeath {
     }
 
     @Inject(method = "getBaseExperienceReward", at = @At("HEAD"), cancellable = true)
-    private void keepBossExperience(ServerLevel level, CallbackInfoReturnable<Integer> cir) {
+    private void keepExperience(ServerLevel level, CallbackInfoReturnable<Integer> cir) {
         Player player = (Player) (Object) this;
-        if (player instanceof ServerPlayer serverPlayer && hasTag(serverPlayer, BigBossManager.KEEP_TAG))
+        if (player instanceof ServerPlayer serverPlayer
+                && (hasVoidDeathTag(serverPlayer) || hasTag(serverPlayer, BigBossManager.KEEP_TAG)))
             cir.setReturnValue(0);
     }
 

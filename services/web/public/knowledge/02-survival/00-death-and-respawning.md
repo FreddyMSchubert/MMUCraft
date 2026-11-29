@@ -9,7 +9,7 @@ tags:
 tips:
 - If you have no respawn point set, you respawn somewhere random close to where you died.
 - Recovery compasses can have Soulbound applied to stay on your person after you die. That makes them super useful for finding your last death location.
-- When you die in the void, you do not lose the items in your inventory.
+- A fatal void fall sends you to world spawn with half a heart. You keep your items and XP.
 - When players die on the server, they drop their head. The head will have a note saying what they died from (including who did it). How about a hunting trophy?
 ====
 
@@ -32,7 +32,7 @@ Members respawn closer to their death location, half as close as normal players 
 ![Death Screen](/assets/knowledge/survival/death-respawning/death_screen.png)
 
 :::note
-When you die in the End void, you keep your items. Without a respawn point, you return to world spawn.
+When a void fall would kill you, you teleport to world spawn with half a heart. You keep your items and XP, even if you have a respawn point set.
 :::
 
 ## [Soulbound](/play/knowledge/soulbound)

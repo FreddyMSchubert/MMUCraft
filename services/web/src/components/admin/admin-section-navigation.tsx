@@ -24,6 +24,7 @@ const ADMIN_SECTIONS: { section: AdminSection; label: string }[] = [
 	{ section: 'presents', label: 'Christmas presents' },
 	{ section: 'drops', label: 'Drops' },
 	{ section: 'toggles', label: 'Gameplay toggles' },
+	{ section: 'performance', label: 'Performance' },
 	{ section: 'bans', label: 'Ban / timeout' },
 	{ section: 'servers', label: 'Servers' },
 	{ section: 'build-events', label: 'Build events' },

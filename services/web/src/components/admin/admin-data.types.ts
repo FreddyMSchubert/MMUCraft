@@ -22,6 +22,7 @@ export type AdminSection =
 	| 'signin-attempts'
 	| 'dailies'
 	| 'toggles'
+	| 'performance'
 	| 'servers'
 	| 'build-events'
 	| 'maintenance'
@@ -138,6 +139,7 @@ export function normalizeAdminSection(section: string | undefined): AdminSection
 		section === 'signin-attempts' ||
 		section === 'dailies' ||
 		section === 'toggles' ||
+		section === 'performance' ||
 		section === 'servers' ||
 		section === 'build-events' ||
 		section === 'maintenance' ||

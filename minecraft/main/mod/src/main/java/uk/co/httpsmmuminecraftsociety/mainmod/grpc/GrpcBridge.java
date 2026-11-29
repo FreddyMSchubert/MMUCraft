@@ -8,6 +8,7 @@ import io.grpc.ServerBuilder;
 import net.minecraft.server.MinecraftServer;
 import uk.co.httpsmmuminecraftsociety.mainmod.MainMod;
 import uk.co.httpsmmuminecraftsociety.mainmod.dailies.DailyTaskManager;
+import uk.co.httpsmmuminecraftsociety.mainmod.performance.PerformanceSettings;
 
 import java.io.IOException;
 import java.util.List;
@@ -31,6 +32,7 @@ public final class GrpcBridge {
     public static void start(MinecraftServer server) {
         minecraftServer = server;
         DailyTaskManager.reset();
+        PerformanceSettings.reset();
 
         int port = Integer.parseInt(System.getenv().getOrDefault("MOD_GRPC_PORT", "50052"));
         String host = System.getenv().getOrDefault("MOD_GRPC_HOST", "0.0.0.0");

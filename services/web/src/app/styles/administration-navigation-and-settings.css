@@ -170,6 +170,66 @@
 	outline-offset: 2px;
 }
 
+.settingNumber {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 14px 20px;
+	padding: 14px 16px;
+	border: 1px solid rgba(255, 255, 255, 0.13);
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.05);
+}
+
+.settingNumber label {
+	display: grid;
+	gap: 5px;
+}
+
+.settingNumber strong {
+	color: #fff;
+	font-size: 0.9rem;
+}
+
+.settingNumber small {
+	color: rgba(255, 255, 255, 0.65);
+}
+
+.settingNumberControls {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.settingNumberControls input {
+	width: 110px;
+	padding: 8px 10px;
+	border: 1px solid rgba(255, 255, 255, 0.24);
+	border-radius: 7px;
+	background: rgba(255, 255, 255, 0.09);
+	color: #fff;
+	font: inherit;
+}
+
+.settingNumberControls span {
+	min-width: 62px;
+	color: rgba(255, 255, 255, 0.7);
+}
+
+.settingNumberControls button {
+	padding: 9px 13px;
+	border: 0;
+	border-radius: 7px;
+	background: #ffd166;
+	color: #111;
+	font-weight: 700;
+}
+
+.settingNumberControls button:disabled {
+	opacity: 0.5;
+}
+
 .adminSubTabs {
 	display: flex;
 	flex-wrap: wrap;

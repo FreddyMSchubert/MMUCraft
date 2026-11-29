@@ -16,6 +16,7 @@ import { ServerClaimAdministrationSection } from './admin/server-claim-administr
 import { useAdminTabController } from './admin/use-admin-tab-controller';
 import { VelocityAdminSection } from './admin/velocity-admin-section';
 import { FeatureToggleAdminSection } from './admin/feature-toggle-admin-section';
+import { PerformanceAdminSection } from './admin/performance-admin-section';
 import { AnnouncementAdminSection } from './admin/announcement-admin-section';
 import { LaunchAdminSection } from './admin/launch-admin-section';
 import { DropAnalyticsAdminSection } from './admin/drop-analytics-admin-section';
@@ -75,6 +76,7 @@ export function AdminTab({
 			<PlayerBanAdminSection controller={controller} />
 			<GiftCodeAdminSection controller={controller} />
 			{controller.activeSection === 'toggles' && <FeatureToggleAdminSection />}
+			{controller.activeSection === 'performance' && <PerformanceAdminSection />}
 			{(controller.activeSection === 'servers' ||
 				controller.activeSection === 'maintenance') && (
 				<VelocityAdminSection section={controller.activeSection} />

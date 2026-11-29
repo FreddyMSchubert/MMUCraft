@@ -8,6 +8,7 @@ import { FishingModule } from '../fishing/fishing.module';
 import { ClaimsModule } from '../claims/claims.module';
 import { DiscordModule } from '../discord/discord.module';
 import { FeatureTogglesModule } from '../toggles/feature-toggles.module';
+import { PerformanceSettingsModule } from '../performance/performance-settings.module';
 import { DatabaseModule } from '../database/database.module';
 import { AnnouncementsModule } from '../announcements/announcements.module';
 import { DropAnalyticsModule } from './drop-analytics/drop-analytics.module';
@@ -26,6 +27,7 @@ import { PresentsModule } from '../presents/presents.module';
 		ClaimsModule,
 		DiscordModule,
 		FeatureTogglesModule,
+		PerformanceSettingsModule,
 		DatabaseModule,
 		AnnouncementsModule,
 		DropAnalyticsModule,

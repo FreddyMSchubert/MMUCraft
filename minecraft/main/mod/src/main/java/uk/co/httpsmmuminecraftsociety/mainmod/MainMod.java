@@ -93,6 +93,7 @@ import uk.co.httpsmmuminecraftsociety.mainmod.playerpotions.SkinColors;
 import uk.co.httpsmmuminecraftsociety.mainmod.worldgen.BottomEndStoneFeature;
 import uk.co.httpsmmuminecraftsociety.mainmod.thunder.ThunderRitual;
 import uk.co.httpsmmuminecraftsociety.mainmod.toggles.FeatureToggles;
+import uk.co.httpsmmuminecraftsociety.mainmod.performance.PerformanceSettings;
 import uk.co.httpsmmuminecraftsociety.mainmod.utils.TeleportPotionUtils;
 import uk.co.httpsmmuminecraftsociety.mainmod.discord.DiscordBridge;
 import uk.co.httpsmmuminecraftsociety.mainmod.bigboss.BigBossManager;
@@ -289,7 +290,7 @@ public class MainMod implements ModInitializer {
     private void registerGamerules(MinecraftServer server)
     {
         for (ServerLevel level : server.getAllLevels()) {
-            level.getGameRules().set(GameRules.MAX_MINECART_SPEED, 20, server);
+            level.getGameRules().set(GameRules.MAX_MINECART_SPEED, PerformanceSettings.DEFAULT_MINECART_SPEED_BPS, server);
             // level.getGameRules().set(GameRules.REDUCED_DEBUG_INFO, true, server);
             level.getGameRules().set(GameRules.SPAWN_PHANTOMS, false, server);
             level.getGameRules().set(GameRules.MAX_ENTITY_CRAMMING, 11, server);

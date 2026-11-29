@@ -18,6 +18,7 @@ import java.util.WeakHashMap;
 import uk.co.httpsmmuminecraftsociety.mainmod.advancements.MasteryAdvancements;
 import uk.co.httpsmmuminecraftsociety.mainmod.claims.ClaimsManager;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.equippable.WingsCharm;
+import uk.co.httpsmmuminecraftsociety.mainmod.performance.PerformanceSettings;
 
 public final class GliderFlight {
     public static final double GLIDER_SPEED_BPS = 14.2;
@@ -146,7 +147,8 @@ public final class GliderFlight {
             if (glider) velocity = velocity.add(0, -extraGravity(state.distanceSinceUpdraft), 0);
         }
 
-        velocity = glider ? clampSpeed(velocity, state.speedLimit) : clampElytraSpeed(velocity);
+        velocity = glider ? clampSpeed(velocity, state.speedLimit)
+                : clampElytraSpeed(velocity, PerformanceSettings.elytraSpeedBps());
         if (velocity.distanceToSqr(original) > 1.0E-10) {
             player.setDeltaMovement(velocity);
             player.connection.send(new ClientboundSetEntityMotionPacket(player));
@@ -186,8 +188,8 @@ public final class GliderFlight {
         return velocity.lengthSqr() > limit * limit ? velocity.normalize().scale(limit) : velocity;
     }
 
-    static Vec3 clampElytraSpeed(Vec3 velocity) {
-        double limit = ELYTRA_SPEED_BPS / 20.0;
+    static Vec3 clampElytraSpeed(Vec3 velocity, double speedBps) {
+        double limit = speedBps / 20.0;
         if (velocity.lengthSqr() <= limit * limit) return velocity;
         double y = Math.clamp(velocity.y, -limit, limit);
         double horizontal = Math.hypot(velocity.x, velocity.z);

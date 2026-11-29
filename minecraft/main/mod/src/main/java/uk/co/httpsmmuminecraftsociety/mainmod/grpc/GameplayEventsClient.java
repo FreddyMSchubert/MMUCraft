@@ -11,6 +11,7 @@ import uk.co.httpsmmuminecraftsociety.mainmod.dailies.DailyTaskManager;
 import uk.co.httpsmmuminecraftsociety.mainmod.money.MoneyHelper;
 import uk.co.httpsmmuminecraftsociety.mainmod.modifiers.UnlockBookLoot;
 import uk.co.httpsmmuminecraftsociety.mainmod.toggles.FeatureToggles;
+import uk.co.httpsmmuminecraftsociety.mainmod.performance.PerformanceSettings;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -24,6 +25,7 @@ final class GameplayEventsClient {
         gameplayEvents = GameplayEventsGrpc.newFutureStub(apiChannel);
         requestClaimsSnapshot();
         requestFeatureToggles();
+        requestPerformanceSettings();
         requestDailyTasksSnapshot();
     }
 
@@ -82,10 +84,12 @@ final class GameplayEventsClient {
                 .getClaimsSnapshot(GetClaimsSnapshotRequest.getDefaultInstance()));
         CompletableFuture<FeatureTogglesSnapshot> toggles = call(stub -> stub.withDeadlineAfter(5, TimeUnit.SECONDS)
                 .getFeatureToggles(GetFeatureTogglesRequest.getDefaultInstance()));
+        CompletableFuture<PerformanceSettingsSnapshot> performance = call(stub -> stub.withDeadlineAfter(5, TimeUnit.SECONDS)
+                .getPerformanceSettings(GetPerformanceSettingsRequest.getDefaultInstance()));
         CompletableFuture<DailyTasksSnapshot> dailies = call(stub -> stub.withDeadlineAfter(5, TimeUnit.SECONDS)
                 .getDailyTasksSnapshot(GetDailyTasksSnapshotRequest.getDefaultInstance()));
 
-        return CompletableFuture.allOf(claims, toggles, dailies).thenCompose(ignored -> {
+        return CompletableFuture.allOf(claims, toggles, performance, dailies).thenCompose(ignored -> {
             CompletableFuture<RefreshApiCachesResponse> result = new CompletableFuture<>();
             GrpcBridge.runOnMainThread(() -> {
                 try {
@@ -95,6 +99,7 @@ final class GameplayEventsClient {
                     }
                     ClaimsManager.apply(claims.join());
                     FeatureToggles.apply(toggles.join());
+                    PerformanceSettings.apply(performance.join(), server);
                     DailyTaskManager.apply(dailies.join());
                     UnlockBookLoot.clearAvailabilityCache();
 
@@ -349,6 +354,34 @@ final class GameplayEventsClient {
                 MainMod.LOGGER.warn("Could not load feature toggles; retrying in 5 seconds", exception);
                 CompletableFuture.delayedExecutor(5, TimeUnit.SECONDS).execute(() -> {
                     if (gameplayEvents == client) requestFeatureToggles();
+                });
+            }
+        }, Runnable::run);
+    }
+
+    private void requestPerformanceSettings() {
+        GameplayEventsGrpc.GameplayEventsFutureStub client = gameplayEvents;
+        if (client == null) return;
+
+        long revision = PerformanceSettings.revision();
+        ListenableFuture<PerformanceSettingsSnapshot> rpc = client.withDeadlineAfter(5, TimeUnit.SECONDS)
+                .getPerformanceSettings(GetPerformanceSettingsRequest.getDefaultInstance());
+        rpc.addListener(() -> {
+            try {
+                PerformanceSettingsSnapshot snapshot = rpc.get();
+                GrpcBridge.runOnMainThread(() -> {
+                    MinecraftServer server = GrpcBridge.minecraftServer();
+                    if (server != null && gameplayEvents == client && PerformanceSettings.revision() == revision) {
+                        PerformanceSettings.apply(snapshot, server);
+                    }
+                });
+                CompletableFuture.delayedExecutor(5, TimeUnit.MINUTES).execute(() -> {
+                    if (gameplayEvents == client) requestPerformanceSettings();
+                });
+            } catch (Exception exception) {
+                MainMod.LOGGER.warn("Could not load performance settings; retrying in 5 seconds", exception);
+                CompletableFuture.delayedExecutor(5, TimeUnit.SECONDS).execute(() -> {
+                    if (gameplayEvents == client) requestPerformanceSettings();
                 });
             }
         }, Runnable::run);

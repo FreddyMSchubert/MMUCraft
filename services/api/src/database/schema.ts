@@ -649,6 +649,11 @@ export const featureToggles = sqliteTable(
 	(table) => [check('feature_toggles_enabled_check', sql`${table.enabled} in (0, 1)`)],
 );
 
+export const performanceSettings = sqliteTable('performance_settings', {
+	key: text('key').primaryKey(),
+	value: real('value').notNull(),
+});
+
 export const launchSettings = sqliteTable(
 	'launch_settings',
 	{
@@ -1024,6 +1029,7 @@ export type CountdownRow = typeof countdowns.$inferSelect;
 export type AnnouncementRow = typeof announcements.$inferSelect;
 export type AnnouncementReadRow = typeof announcementReads.$inferSelect;
 export type FeatureToggleRow = typeof featureToggles.$inferSelect;
+export type PerformanceSettingRow = typeof performanceSettings.$inferSelect;
 export type LaunchSettingsRow = typeof launchSettings.$inferSelect;
 export type VelocitySettingsRow = typeof velocitySettings.$inferSelect;
 export type VelocityServerRow = typeof velocityServers.$inferSelect;
@@ -1074,6 +1080,7 @@ export const schema = {
 	announcements,
 	announcementReads,
 	featureToggles,
+	performanceSettings,
 	launchSettings,
 	velocitySettings,
 	velocityServers,

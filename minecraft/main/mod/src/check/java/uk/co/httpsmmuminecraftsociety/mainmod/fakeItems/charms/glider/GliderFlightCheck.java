@@ -52,10 +52,11 @@ public final class GliderFlightCheck {
         assert WingsCharm.hasUpdraft(armoredWings);
 
         Vec3 climb = new Vec3(1, 0.5, 0);
-        Vec3 capped = GliderFlight.clampElytraSpeed(climb);
+        Vec3 capped = GliderFlight.clampElytraSpeed(climb, GliderFlight.ELYTRA_SPEED_BPS);
         assert capped.y == climb.y;
         assert capped.x < climb.x;
         assert Math.abs(capped.length() - GliderFlight.ELYTRA_SPEED_BPS / 20.0) < 1.0E-10;
+        assert GliderFlight.clampElytraSpeed(climb, 30).equals(climb);
         assert GliderFlight.clampSpeed(climb, GliderFlight.ELYTRA_SPEED_BPS).y < climb.y;
 
         GliderFlight.FlightState state = new GliderFlight.FlightState();

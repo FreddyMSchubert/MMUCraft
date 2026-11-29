@@ -456,6 +456,13 @@
       "when": 1795907572494,
       "tag": "0064_hold_unreleased_recipes",
       "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "6",
+      "when": 1795950091135,
+      "tag": "0065_free_baron_strucker",
+      "breakpoints": true
     }
   ]
 }

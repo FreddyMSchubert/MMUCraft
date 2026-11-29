@@ -17,6 +17,7 @@ import { AnnouncementsService } from '../announcements/announcements.service';
 import { DucksService } from '../ducks/ducks.service';
 import { BigBossService, type BossHeartbeat, type BossKill } from '../big-boss/big-boss.service';
 import { PresentsService } from '../presents/presents.service';
+import { PerformanceSettingsService } from '../performance/performance-settings.service';
 import { VelocityService } from '../velocity/velocity.service';
 import {
 	FeatureTogglesService,
@@ -74,6 +75,7 @@ export class GameplayGrpcService implements OnModuleInit {
 		private readonly commandLogs: CommandLogsService,
 		private readonly dabloonInteractions: DabloonInteractionsService,
 		private readonly featureToggles: FeatureTogglesService,
+		private readonly performanceSettings: PerformanceSettingsService,
 		private readonly announcements: AnnouncementsService,
 		private readonly ducks: DucksService,
 		private readonly bigBoss: BigBossService,
@@ -95,6 +97,7 @@ export class GameplayGrpcService implements OnModuleInit {
 			GetCaughtFishIds: this.getCaughtFishIds.bind(this),
 			GetClaimsSnapshot: this.getClaimsSnapshot.bind(this),
 			GetFeatureToggles: this.getFeatureToggles.bind(this),
+			GetPerformanceSettings: this.getPerformanceSettings.bind(this),
 			GetDailyTasksSnapshot: this.getDailyTasksSnapshot.bind(this),
 			UpdateDailyTask: this.updateDailyTask.bind(this),
 			PublishDiscordEvent: this.publishDiscordEvent.bind(this),
@@ -327,6 +330,16 @@ export class GameplayGrpcService implements OnModuleInit {
 		callback: UnaryCallback<FeatureTogglesSnapshot>,
 	) {
 		callback(null, this.featureToggles.getSnapshot());
+	}
+
+	private getPerformanceSettings(
+		_call: grpc.ServerUnaryCall<
+			EmptyGrpcRequest,
+			ReturnType<PerformanceSettingsService['getSnapshot']>
+		>,
+		callback: UnaryCallback<ReturnType<PerformanceSettingsService['getSnapshot']>>,
+	) {
+		callback(null, this.performanceSettings.getSnapshot());
 	}
 
 	private unlockNextKnowledge(

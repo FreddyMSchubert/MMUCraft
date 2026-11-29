@@ -12,6 +12,7 @@ import { ShutdownModule } from './shutdown';
 import { MonitoringModule } from './monitoring/monitoring.module';
 import { VelocityModule } from './velocity/velocity.module';
 import { FeatureTogglesModule } from './toggles/feature-toggles.module';
+import { PerformanceSettingsModule } from './performance/performance-settings.module';
 import { AnnouncementsModule } from './announcements/announcements.module';
 import { LaunchModule } from './launch/launch.module';
 import { BuildEventsModule } from './build-events/build-events.module';
@@ -32,6 +33,7 @@ import { PresentsModule } from './presents/presents.module';
 		MonitoringModule,
 		VelocityModule,
 		FeatureTogglesModule,
+		PerformanceSettingsModule,
 		AnnouncementsModule,
 		LaunchModule,
 		BuildEventsModule,

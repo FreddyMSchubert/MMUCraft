@@ -10,6 +10,7 @@ import uk.co.httpsmmuminecraftsociety.mainmod.bigboss.BigBossManager;
 import uk.co.httpsmmuminecraftsociety.mainmod.claims.ClaimsManager;
 import uk.co.httpsmmuminecraftsociety.mainmod.magic.MagicFoodEffects;
 import uk.co.httpsmmuminecraftsociety.mainmod.toggles.FeatureToggles;
+import uk.co.httpsmmuminecraftsociety.mainmod.performance.PerformanceSettings;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -412,6 +413,17 @@ private final class GameplayControlEndpoint extends GameplayControlGrpc.Gameplay
             callOnMainThread(() -> {
                 FeatureToggles.apply(request);
                 return ApplyFeatureTogglesResponse.newBuilder().setApplied(true).build();
+            }).whenComplete((response, error) -> complete(responseObserver, response, error));
+        }
+
+        @Override
+        public void applyPerformanceSettings(
+                PerformanceSettingsSnapshot request,
+                StreamObserver<ApplyPerformanceSettingsResponse> responseObserver
+        ) {
+            callOnMainThread(() -> {
+                PerformanceSettings.apply(request, minecraftServer());
+                return ApplyPerformanceSettingsResponse.newBuilder().setApplied(true).build();
             }).whenComplete((response, error) -> complete(responseObserver, response, error));
         }
 

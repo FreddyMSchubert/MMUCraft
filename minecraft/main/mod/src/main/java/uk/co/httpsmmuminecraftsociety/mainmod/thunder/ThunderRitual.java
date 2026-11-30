@@ -96,7 +96,6 @@ public final class ThunderRitual {
     private static final List<String> SATISFIED = lines("satisfied");
     private static final List<String> GOODBYES = lines("goodbyes");
     private static final List<String> FULL_MOON = lines("full_moon");
-    private static final List<String> FULL_MOON_EVE = lines("full_moon_eve");
     private static final List<String> NO_RAIN = lines("no_rain");
     private static final List<String> COVERED = lines("covered");
     private static final List<String> INVALID_ALTAR = lines("invalid_altar");
@@ -186,13 +185,8 @@ public final class ThunderRitual {
             return;
         }
 
-        int day = moonDay(level.getOverworldClockTime());
-        if (day == 0) {
+        if (moonDay(level.getOverworldClockTime()) == 0) {
             say(player, randomLine(FULL_MOON, level));
-            return;
-        }
-        if (day == 7) {
-            say(player, randomLine(FULL_MOON_EVE, level));
             return;
         }
         BlockPos sky = center.above(2);

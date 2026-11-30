@@ -31,8 +31,8 @@ public enum FishSpawnTag {
     NIGHT("night", Group.TIME, "nighttime"),
     DEEP("deep", Group.HEIGHT, "below Y 60"),
     HIGH("high", Group.HEIGHT, "above Y 100"),
-    DENSE_VOID("dense_void", Group.END_HEIGHT, "the dense void (Y ≤ 5)"),
-    EQUIVOID("equivoid", Group.END_HEIGHT, "the equivoid (Y 6–244)"),
+    DENSE_VOID("dense_void", Group.END_HEIGHT, "the dense void (Y ≤ 10)"),
+    EQUIVOID("equivoid", Group.END_HEIGHT, "the equivoid (Y 11–244)"),
     SPARSE_VOID("sparse_void", Group.END_HEIGHT, "the sparse void (Y ≥ 245)"),
     RAINY("rainy", Group.WEATHER, "rain"),
     THUNDERSTORM("thunderstorm", Group.WEATHER, "thunderstorms"),
@@ -111,7 +111,7 @@ public enum FishSpawnTag {
             if (biome.is(Biomes.END_MIDLANDS)) active.add(END_MIDLANDS);
             if (biome.is(Biomes.END_HIGHLANDS)) active.add(END_HIGHLANDS);
             if (biome.is(Biomes.END_BARRENS)) active.add(END_BARRENS);
-            if (pos.getY() <= level.getMinY() + 5) active.add(DENSE_VOID);
+            if (pos.getY() <= level.getMinY() + 10) active.add(DENSE_VOID);
             else if (pos.getY() >= level.getMaxY() - 10) active.add(SPARSE_VOID);
             else active.add(EQUIVOID);
         }

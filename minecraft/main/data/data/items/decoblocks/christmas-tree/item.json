@@ -1,9 +1,9 @@
 {
 	"title": "Christmas Tree",
-	"id": "deco-christmas-tree",
-	"modelType": "basic-3d",
+	"id": "cosmetic-christmas-tree",
+	"modelType": "cosmetic",
 	"rarity": "rare",
-	"maxStackSize": 64,
+	"maxStackSize": 1,
 	"tooltips": [],
 	"decoBlock": {
 		"ground": true,
@@ -24,7 +24,7 @@
 					"P": "minecraft:decorated_pot"
 				},
 				"result": {
-					"stack": "mainmod:deco-christmas-tree",
+					"stack": "mainmod:cosmetic-christmas-tree",
 					"count": 1
 				}
 			}

@@ -127,7 +127,6 @@ services:
                 c2me-fabric:alpha
                 modernfix-mvus?
                 krypton?
-                vmp-fabric:alpha
                 structure-layout-optimizer?
                 tt20?
                 immersive-optimization?

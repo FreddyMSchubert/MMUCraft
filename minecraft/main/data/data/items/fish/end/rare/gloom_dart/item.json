@@ -9,7 +9,7 @@
 		"dimension": "end",
 		"angle": "BL",
 		"plaque_right_angle": "BL",
-		"tags": ["dense_void", "end_barrens"],
+		"tags": ["dense_void", "crystal_peaks"],
 		"size": {
 			"averageLengthCm": 51,
 			"textureLengthPixels": 18.7

@@ -2,6 +2,9 @@ package uk.co.httpsmmuminecraftsociety.mainmod.fishing;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.MoonPhase;
@@ -22,9 +25,9 @@ public enum FishSpawnTag {
     WARPED_FOREST("warped_forest", Group.NETHER_BIOME, "Warped Forests"),
     BASALT_DELTAS("basalt_deltas", Group.NETHER_BIOME, "the Basalt Deltas"),
     SMALL_END_ISLANDS("small_end_islands", Group.END_BIOME, "Small End Islands"),
-    END_MIDLANDS("end_midlands", Group.END_BIOME, "End Midlands"),
+    SHADOWLANDS("shadowlands", Group.END_BIOME, "Shadowlands"),
     END_HIGHLANDS("end_highlands", Group.END_BIOME, "End Highlands"),
-    END_BARRENS("end_barrens", Group.END_BIOME, "End Barrens"),
+    CRYSTAL_PEAKS("crystal_peaks", Group.END_BIOME, "Crystal Peaks"),
     RIVER("river", Group.WATER, "rivers"),
     OCEAN("ocean", Group.WATER, "oceans"),
     DAY("day", Group.TIME, "daytime"),
@@ -41,6 +44,11 @@ public enum FishSpawnTag {
     WANING("waning", Group.MOON, "waning moon phases"),
     FULLMOON("fullmoon", Group.MOON, "a full moon"),
     NEWMOON("newmoon", Group.MOON, "a new moon");
+
+    private static final ResourceKey<Biome> NULLSCAPE_SHADOWLANDS = ResourceKey.create(
+            Registries.BIOME, Identifier.fromNamespaceAndPath("nullscape", "shadowlands"));
+    private static final ResourceKey<Biome> NULLSCAPE_CRYSTAL_PEAKS = ResourceKey.create(
+            Registries.BIOME, Identifier.fromNamespaceAndPath("nullscape", "crystal_peaks"));
 
     private final String jsonValue;
     private final Group group;
@@ -108,9 +116,9 @@ public enum FishSpawnTag {
             if (biome.is(Biomes.BASALT_DELTAS)) active.add(BASALT_DELTAS);
         } else if (level.dimension() == Level.END) {
             if (biome.is(Biomes.SMALL_END_ISLANDS)) active.add(SMALL_END_ISLANDS);
-            if (biome.is(Biomes.END_MIDLANDS)) active.add(END_MIDLANDS);
+            if (biome.is(NULLSCAPE_SHADOWLANDS)) active.add(SHADOWLANDS);
             if (biome.is(Biomes.END_HIGHLANDS)) active.add(END_HIGHLANDS);
-            if (biome.is(Biomes.END_BARRENS)) active.add(END_BARRENS);
+            if (biome.is(NULLSCAPE_CRYSTAL_PEAKS)) active.add(CRYSTAL_PEAKS);
             if (pos.getY() <= level.getMinY() + 10) active.add(DENSE_VOID);
             else if (pos.getY() >= level.getMaxY() - 10) active.add(SPARSE_VOID);
             else active.add(EQUIVOID);

@@ -4,12 +4,12 @@
 	"modelType": "basic",
 	"rarity": "common",
 	"maxStackSize": 64,
-	"tooltips": ["It loops through the air above the End Barrens."],
+	"tooltips": ["It loops through the air above Crystal Peaks."],
 	"fish": {
 		"dimension": "end",
 		"angle": "BL",
 		"plaque_right_angle": "R",
-		"tags": ["sparse_void", "end_barrens"],
+		"tags": ["sparse_void", "crystal_peaks"],
 		"size": {
 			"averageLengthCm": 76,
 			"textureLengthPixels": 14.4

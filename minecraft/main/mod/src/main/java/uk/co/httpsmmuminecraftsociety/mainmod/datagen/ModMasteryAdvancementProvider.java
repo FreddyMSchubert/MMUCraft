@@ -497,9 +497,9 @@ public final class ModMasteryAdvancementProvider extends FabricAdvancementProvid
             case WARPED_FOREST -> "Warped Catch";
             case BASALT_DELTAS -> "Basalt Biter";
             case SMALL_END_ISLANDS -> "Island Hopper";
-            case END_MIDLANDS -> "Midland Catch";
+            case SHADOWLANDS -> "Shadowland Catch";
             case END_HIGHLANDS -> "Highland Angler";
-            case END_BARRENS -> "Barren Catch";
+            case CRYSTAL_PEAKS -> "Crystal Peaks Catch";
             case WARM -> "Warm Waters";
             case COLD -> "Cold Comfort";
             case RIVER -> "Go with the Flow";

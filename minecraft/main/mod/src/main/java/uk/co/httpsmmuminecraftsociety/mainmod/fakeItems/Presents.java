@@ -1,10 +1,13 @@
 package uk.co.httpsmmuminecraftsociety.mainmod.fakeItems;
 
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -19,7 +22,10 @@ import net.minecraft.world.item.component.CustomModelData;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
+
+import uk.co.httpsmmuminecraftsociety.mainmod.MainMod;
 
 public final class Presents {
     private static final String PHASE = "mainmod_present_phase";
@@ -29,6 +35,7 @@ public final class Presents {
     private static final String NEXT_DROP = "mainmod_present_next_drop";
     private static final String EJECTED = "mainmod_present_ejected";
     private static final String DEADLINE = "mainmod_present_deadline";
+    private static final String DECODE_ERROR = "mainmod_present_decode_error";
 
     private Presents() {}
 
@@ -42,11 +49,11 @@ public final class Presents {
         return item != null && item.id().startsWith("present-");
     }
 
-    public static ItemStack wrap(ItemStack paper, List<ItemStack> contents) {
+    public static ItemStack wrap(ItemStack paper, List<ItemStack> contents, HolderLookup.Provider registries) {
         String color = FakeItems.getFakeItemFromStack(paper).id().substring("wrapping-paper-".length());
         ItemStack present = FakeItems.createFakeItemStack("present-" + color, 1);
         CompoundTag tag = data(present);
-        writeContents(tag, contents);
+        writeContents(tag, contents, registries);
         present.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
         return present;
     }
@@ -79,29 +86,37 @@ public final class Presents {
             save(frame, present, tag, 2);
             sparkle(level, frame);
         } else if (phase == 2) {
-            List<ItemStack> contents = readContents(tag);
-            if (contents.isEmpty()) {
-                beginFinish(level, frame, present, tag, now);
+            Optional<List<ItemStack>> decoded = readContents(tag, level.registryAccess());
+            if (decoded.isEmpty()) {
+                if (!tag.getBooleanOr(DECODE_ERROR, false)) {
+                    MainMod.LOGGER.error("Present {} has unreadable contents at {}. Keeping the present and its stored data.",
+                            frame.getUUID(), frame.blockPosition());
+                    tag.putBoolean(DECODE_ERROR, true);
+                    save(frame, present, tag, 2);
+                }
                 return;
             }
+            List<ItemStack> contents = decoded.get();
             Entity previous = lastDropped(level, tag);
             if (now < tag.getLongOr(NEXT_DROP, 0)
                     && !(previous instanceof ItemEntity item && item.getDeltaMovement().y <= 0)) return;
             ItemStack next = contents.getFirst();
-            List<ItemStack> remaining = contents.subList(1, contents.size());
-            writeContents(tag, remaining);
-            tag.putLong(NEXT_DROP, now + 20);
-            if (remaining.isEmpty()) {
-                tag.putInt(PHASE, 3);
-                tag.putLong(DEADLINE, now + 25);
-            }
             ItemEntity item = new ItemEntity(level, frame.getX(), frame.getY() + 0.55,
                     frame.getZ(), next);
             var random = level.getRandom();
             item.setDeltaMovement((random.nextDouble() - 0.5) * 0.16,
                     0.48 + random.nextDouble() * 0.12,
                     (random.nextDouble() - 0.5) * 0.16);
-            level.addFreshEntity(item);
+            if (!level.addFreshEntity(item)) return;
+            ListTag remaining = tag.getListOrEmpty(CONTENTS).copy();
+            remaining.remove(0);
+            if (remaining.isEmpty()) tag.remove(CONTENTS);
+            else tag.put(CONTENTS, remaining);
+            tag.putLong(NEXT_DROP, now + 20);
+            if (remaining.isEmpty()) {
+                tag.putInt(PHASE, 3);
+                tag.putLong(DEADLINE, now + 25);
+            }
             int ejected = tag.getIntOr(EJECTED, 0);
             float pitch = Math.min(1.35F, 0.95F + ejected * 0.05F);
             tag.putInt(EJECTED, ejected + 1);
@@ -130,6 +145,7 @@ public final class Presents {
         tag.remove(NEXT_DROP);
         tag.remove(EJECTED);
         tag.remove(DEADLINE);
+        tag.remove(DECODE_ERROR);
         present.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
         setModel(present, 0);
     }
@@ -150,17 +166,20 @@ public final class Presents {
         return present.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
     }
 
-    private static List<ItemStack> readContents(CompoundTag tag) {
+    private static Optional<List<ItemStack>> readContents(CompoundTag tag, HolderLookup.Provider registries) {
+        if (tag.get(CONTENTS) == null) return Optional.empty();
         List<ItemStack> contents = new ArrayList<>();
         for (Tag entry : tag.getListOrEmpty(CONTENTS)) {
-            if (entry instanceof CompoundTag saved) {
-                saved.read("item", ItemStack.CODEC).ifPresent(contents::add);
-            }
+            if (!(entry instanceof CompoundTag saved)) return Optional.empty();
+            Optional<ItemStack> item = saved.read("item", ItemStack.CODEC,
+                    RegistryOps.create(NbtOps.INSTANCE, registries));
+            if (item.isEmpty() || item.get().isEmpty()) return Optional.empty();
+            contents.add(item.get());
         }
-        return contents;
+        return contents.isEmpty() ? Optional.empty() : Optional.of(contents);
     }
 
-    private static void writeContents(CompoundTag tag, List<ItemStack> contents) {
+    private static void writeContents(CompoundTag tag, List<ItemStack> contents, HolderLookup.Provider registries) {
         if (contents.isEmpty()) {
             tag.remove(CONTENTS);
             return;
@@ -168,7 +187,7 @@ public final class Presents {
         ListTag stored = new ListTag();
         for (ItemStack item : contents) {
             CompoundTag entry = new CompoundTag();
-            entry.store("item", ItemStack.CODEC, item);
+            entry.store("item", ItemStack.CODEC, RegistryOps.create(NbtOps.INSTANCE, registries), item);
             stored.add(entry);
         }
         tag.put(CONTENTS, stored);

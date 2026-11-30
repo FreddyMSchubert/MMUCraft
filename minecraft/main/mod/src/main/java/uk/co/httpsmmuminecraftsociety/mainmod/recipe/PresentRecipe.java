@@ -5,6 +5,7 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
+import uk.co.httpsmmuminecraftsociety.mainmod.MainMod;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.Presents;
 import uk.co.httpsmmuminecraftsociety.mainmod.toggles.FeatureToggles;
 
@@ -29,7 +30,12 @@ public final class PresentRecipe extends CustomRecipe {
             if (paper.isEmpty() && Presents.isPaper(stack)) paper = stack;
             else contents.add(stack.copyWithCount(1));
         }
-        return Presents.wrap(paper, contents);
+        try {
+            return Presents.wrap(paper, contents, MainMod.getRegistries());
+        } catch (RuntimeException error) {
+            MainMod.LOGGER.error("Could not preview present crafting result; inputs were not consumed", error);
+            return ItemStack.EMPTY;
+        }
     }
 
     @Override

@@ -1,8 +1,8 @@
 Advent Calendar Plan
 
 - 1 - buncha fashion books on the same day christmas cosmetics release, christmas cookies, christmas just a week away music disc, 3 Streak Increase
-- 2 - christmas tree decoblock, 50 dabloons
-- 3 - buncha present mini blocks - 2 Streak Increase
+- 2 - christmas tree decoblock, snowman deco block 50 dabloons
+- 3 - buncha present mini blocks, stockings deco blocks - 2 Streak Increase
 - 4 - Snowball Machine Gun, a buncha snowballs
 - 5 - christmas cookies, mince pies, gingerbread man - 3 Streak Increase
 - 6 - Saint Nicholas Day - Explanatory book & either coal + 1 dabloon or cookies + 50 dabloons

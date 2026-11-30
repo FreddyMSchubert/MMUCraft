@@ -139,6 +139,12 @@ export const TAGS: Record<
 		group: 'endBiome',
 		phrase: 'Small End Islands',
 	},
+	shadowlands: {
+		emoji: '🌑',
+		label: 'Shadowlands',
+		group: 'endBiome',
+		phrase: 'Shadowlands',
+	},
 	end_midlands: {
 		emoji: '🌌',
 		label: 'Midlands',
@@ -150,6 +156,12 @@ export const TAGS: Record<
 		label: 'Highlands',
 		group: 'endBiome',
 		phrase: 'End Highlands',
+	},
+	crystal_peaks: {
+		emoji: '💎',
+		label: 'Crystal Peaks',
+		group: 'endBiome',
+		phrase: 'Crystal Peaks',
 	},
 	end_barrens: {
 		emoji: '🪨',

@@ -1,0 +1,18 @@
+{
+	"title": "Santa Hat",
+	"id": "cosmetic-santa-hat",
+	"modelType": "cosmetic",
+	"rarity": "uncommon",
+	"maxStackSize": 1,
+	"tooltips": [""],
+	"shopPurchasable": {
+		"gameplayToggle": "christmas",
+		"membersOnly": false,
+		"priceDabloons": 100,
+		"description": "",
+		"unlockWeight": 30,
+		"unlockMessage": "Unlocked cosmetic: Santa Hat.",
+		"tags": ["Festive", "Winter", "Claus", "Christmas"]
+	},
+	"equippableCosmetic": {}
+}

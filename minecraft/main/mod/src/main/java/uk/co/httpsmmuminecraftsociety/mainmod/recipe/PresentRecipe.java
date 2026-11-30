@@ -1,5 +1,6 @@
 package uk.co.httpsmmuminecraftsociety.mainmod.recipe;
 
+import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
@@ -28,7 +29,7 @@ public final class PresentRecipe extends CustomRecipe {
         for (ItemStack stack : input.items()) {
             if (stack.isEmpty()) continue;
             if (paper.isEmpty() && Presents.isPaper(stack)) paper = stack;
-            else contents.add(stack.copyWithCount(1));
+            else contents.add(stack.copy());
         }
         try {
             return Presents.wrap(paper, contents, MainMod.getRegistries());
@@ -36,6 +37,11 @@ public final class PresentRecipe extends CustomRecipe {
             MainMod.LOGGER.error("Could not preview present crafting result; inputs were not consumed", error);
             return ItemStack.EMPTY;
         }
+    }
+
+    @Override
+    public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
+        return NonNullList.withSize(input.size(), ItemStack.EMPTY);
     }
 
     @Override

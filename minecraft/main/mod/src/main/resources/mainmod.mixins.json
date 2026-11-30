@@ -53,6 +53,7 @@
 		"XPBottlesDropMoreXPFromPhials",
 		"LuckMobEffectMixin",
 		"InsertMultipleCoinsAtOnce",
+		"ConsumePresentStacks",
 		"DabloonItemPickupMixin",
 		"DabloonItemSpawnMixin",
 		"DabloonContainerClickMixin",

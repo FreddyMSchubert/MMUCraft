@@ -105,9 +105,14 @@ public final class PresentsCheck {
             assert packed.get(0).get(DataComponents.CUSTOM_MODEL_DATA).strings()
                     .contains("disc-christmas-just-a-week-away");
             assert packed.get(1).is(Items.COOKIE);
+            assert packed.get(1).getCount() == 5;
             assert disc.getCount() == 1;
             assert cookieStack.getCount() == 5;
         }
+        CraftingInput containerItem = CraftingInput.of(2, 2,
+                List.of(wrapper, new ItemStack(Items.WATER_BUCKET), ItemStack.EMPTY, ItemStack.EMPTY));
+        assert contents(presentRecipe.assemble(containerItem), registries).getFirst().is(Items.WATER_BUCKET);
+        assert presentRecipe.getRemainingItems(containerItem).stream().allMatch(ItemStack::isEmpty);
         System.out.println("Present crafting and contents checks passed.");
     }
 

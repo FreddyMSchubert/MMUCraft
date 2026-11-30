@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { AdventCalendarView } from '@/components/advent-calendar-view';
+import { AdventDayDialog } from '@/components/advent-day-dialog';
 import type { MinedBlock } from '@/components/advent-grid';
 import { useSiteAlert } from '@/components/site-alert';
 import type { AdventLayout } from '@/lib/advent';
@@ -12,6 +13,7 @@ interface CalendarState {
 	year: number;
 	today: number;
 	claimedDays: number[];
+	streakClaimedDays: number[];
 	streakRate: number;
 	secretClaimed: boolean;
 }
@@ -19,8 +21,13 @@ interface CalendarState {
 export function AdventTab() {
 	const [calendar, setCalendar] = useState<CalendarState | null>(null);
 	const [error, setError] = useState('');
-	const [notice, setNotice] = useState('');
 	const [busy, setBusy] = useState(false);
+	const [busyAction, setBusyAction] = useState<'gift' | 'streak' | null>(null);
+	const [openDay, setOpenDay] = useState<number | null>(null);
+	const [dialogError, setDialogError] = useState('');
+	const [rewardPreviews, setRewardPreviews] = useState<
+		Partial<Record<number, { title: string; note: string }>>
+	>({});
 	const { showAlert } = useSiteAlert();
 
 	useEffect(() => {
@@ -49,42 +56,73 @@ export function AdventTab() {
 		};
 	}, []);
 
+	function showDay(day: number) {
+		setOpenDay(day);
+		setDialogError('');
+		if (rewardPreviews[day]) return;
+		void fetch(`/api/advent/${day}/reward`)
+			.then(async (response) =>
+				response.ok ? ((await response.json()) as { title: string; note: string }) : null,
+			)
+			.then((reward) => {
+				if (reward) setRewardPreviews((current) => ({ ...current, [day]: reward }));
+			})
+			.catch(() => undefined);
+	}
+
 	async function claim(day: number) {
-		if (!calendar || busy) return;
-		setBusy(true);
+		if (!calendar || busy || busyAction) return;
+		setBusyAction('gift');
 		setError('');
-		setNotice('');
+		setDialogError('');
 		try {
 			const response = await fetch(`/api/advent/${day}/claim`, { method: 'POST' });
-			const data = (await response.json()) as {
-				message?: string;
-				amountDabloons?: number;
-				streakRate?: number;
-			};
+			const data = (await response.json()) as { message?: string; streakRate?: number };
 			if (!response.ok)
 				throw new Error(data.message ?? 'The present could not be delivered.');
-			setCalendar({
-				...calendar,
-				claimedDays: [...calendar.claimedDays, day],
-				streakRate: data.streakRate ?? calendar.streakRate,
-			});
-			const increase = calendar.layout.days[day - 1].streakIncrease;
-			setNotice(
-				increase && data.amountDabloons ? '' : (data.message ?? `Day ${day} delivered.`),
+			setCalendar((current) =>
+				current
+					? {
+							...current,
+							claimedDays: [...new Set([...current.claimedDays, day])],
+							streakRate: data.streakRate ?? current.streakRate,
+						}
+					: current,
 			);
-			if (increase && data.amountDabloons)
-				void showAlert({
-					title: `Christmas streak +${increase}`,
-					message: `${data.amountDabloons} Dabloons paid. Daily rate: ${data.streakRate ?? calendar.streakRate}.`,
-					tone: 'success',
-				});
 		} catch (cause) {
 			const message =
 				cause instanceof Error ? cause.message : 'The present could not be delivered.';
 			setError(message);
-			void showAlert({ title: 'Present unavailable', message, tone: 'danger' });
+			setDialogError(message);
 		} finally {
-			setBusy(false);
+			setBusyAction(null);
+		}
+	}
+
+	async function claimStreak(day: number) {
+		if (!calendar || busy || busyAction) return;
+		setBusyAction('streak');
+		setDialogError('');
+		try {
+			const response = await fetch(`/api/advent/${day}/claim-streak`, { method: 'POST' });
+			const data = (await response.json()) as { message?: string; streakRate?: number };
+			if (!response.ok)
+				throw new Error(data.message ?? 'The streak boost could not be claimed.');
+			setCalendar((current) =>
+				current
+					? {
+							...current,
+							streakClaimedDays: [...new Set([...current.streakClaimedDays, day])],
+							streakRate: data.streakRate ?? current.streakRate,
+						}
+					: current,
+			);
+		} catch (cause) {
+			setDialogError(
+				cause instanceof Error ? cause.message : 'The streak boost could not be claimed.',
+			);
+		} finally {
+			setBusyAction(null);
 		}
 	}
 
@@ -151,22 +189,48 @@ export function AdventTab() {
 	}
 
 	if (!calendar) return <p>{error || 'Loading the calendar...'}</p>;
+	const daySettings = openDay === null ? null : calendar.layout.days[openDay - 1];
 	return (
-		<AdventCalendarView
-			streakRate={calendar.streakRate}
-			error={error}
-			notice={notice}
-			gridKey={`${calendar.today}-${calendar.revision}`}
-			grid={{
-				layout: calendar.layout,
-				today: calendar.today,
-				claimedDays: calendar.claimedDays,
-				secretClaimed: calendar.secretClaimed,
-				onGift: (day) => void claim(day),
-				onSecretGift: (x, y) => void claimSecret(x, y),
-				onFutureDay: futureDay,
-				onFullyMined: mine,
-			}}
-		/>
+		<>
+			<AdventCalendarView
+				streakRate={calendar.streakRate}
+				error={error}
+				gridKey={`${calendar.today}-${calendar.revision}`}
+				grid={{
+					layout: calendar.layout,
+					today: calendar.today,
+					claimedDays: calendar.claimedDays,
+					secretClaimed: calendar.secretClaimed,
+					onGift: showDay,
+					onSecretGift: (x, y) => void claimSecret(x, y),
+					onFutureDay: futureDay,
+					onFullyMined: mine,
+				}}
+			/>
+			{openDay !== null && daySettings && (
+				<AdventDayDialog
+					key={openDay}
+					day={openDay}
+					title={rewardPreviews[openDay]?.title}
+					note={rewardPreviews[openDay]?.note}
+					streakRate={calendar.streakRate}
+					streakIncrease={daySettings.streakIncrease}
+					giftClaimed={calendar.claimedDays.includes(openDay)}
+					streakClaimed={calendar.streakClaimedDays.includes(openDay)}
+					giftAvailable={
+						calendar.today >= openDay &&
+						calendar.today <= openDay + daySettings.lookbackDays
+					}
+					streakAvailable={calendar.today === openDay}
+					busy={busyAction}
+					error={dialogError}
+					onClaimGift={() => void claim(openDay)}
+					onClaimStreak={() => void claimStreak(openDay)}
+					onClose={() => {
+						setOpenDay(null);
+					}}
+				/>
+			)}
+		</>
 	);
 }

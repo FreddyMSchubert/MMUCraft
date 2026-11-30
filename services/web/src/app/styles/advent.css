@@ -41,6 +41,138 @@
 	color: rgba(255, 255, 255, 0.76);
 }
 
+.adventGiftDialog {
+	width: min(660px, calc(100vw - 32px));
+	max-height: min(760px, calc(100dvh - 32px));
+	padding: 0;
+	border: 1px solid rgba(255, 209, 102, 0.45);
+	border-radius: 18px;
+	background: #142433;
+	color: #f5f7f2;
+	box-shadow:
+		0 30px 90px #050c16d9,
+		inset 0 1px #ffffff29;
+}
+.adventGiftDialog::backdrop {
+	background: rgba(4, 10, 17, 0.78);
+	backdrop-filter: blur(5px);
+}
+.adventGiftDialogInner {
+	position: relative;
+	overflow: auto;
+	max-height: inherit;
+	padding: clamp(22px, 4vw, 36px);
+	background: radial-gradient(circle at 85% 0%, #925c3833, transparent 45%);
+}
+.adventGiftClose {
+	position: absolute;
+	top: 16px;
+	right: 18px;
+	width: 34px;
+	height: 34px;
+	border: 1px solid #ffffff44;
+	border-radius: 50%;
+	background: #ffffff16;
+	color: #fff;
+	font-size: 1.5rem;
+	cursor: pointer;
+}
+.adventGiftEyebrow {
+	color: #ffd166;
+	font-size: 0.78rem;
+	font-weight: 800;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+.adventGiftDialog h2 {
+	margin: 8px 42px 18px 0;
+	font-size: clamp(1.6rem, 4vw, 2.35rem);
+	line-height: 1.12;
+}
+.adventGiftOptions {
+	display: grid;
+	gap: 12px;
+	margin-top: 18px;
+}
+.adventGiftRecipient {
+	margin: 12px 0 0;
+	color: #bed6c7;
+	font-size: 0.88rem;
+}
+.adventGiftOption {
+	display: grid;
+	grid-template-columns: 42px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 14px;
+	padding: 16px;
+	border: 1px solid #86bba565;
+	border-radius: 12px;
+	background: #e4fff00c;
+}
+.adventGiftBoost {
+	border-color: #ffd16680;
+	background: #ffd16610;
+}
+.adventGiftOptionIcon {
+	font-size: 1.7rem;
+	text-align: center;
+}
+.adventGiftOption h3 {
+	margin: 0 0 5px;
+	font-size: 1.08rem;
+}
+.adventGiftOption p {
+	margin: 0;
+	color: #d7e4df;
+	font-size: 0.9rem;
+	line-height: 1.45;
+}
+.adventGiftOption button {
+	min-width: 150px;
+	padding: 10px 13px;
+	border: 1px solid #a8e9c1;
+	border-radius: 8px;
+	background: #235c42;
+	color: #fff;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+.adventGiftBoost button {
+	border-color: #f7d583;
+	background: #765329;
+}
+.adventGiftOption button:hover:not(:disabled) {
+	filter: brightness(1.16);
+}
+.adventGiftOption button:disabled {
+	border-color: #ffffff35;
+	background: #4b5660;
+	color: #d6dade;
+	cursor: default;
+}
+.adventGiftCheck {
+	margin-left: 5px;
+	color: #84e5ac;
+}
+.adventGiftError {
+	margin: 15px 0 0;
+	padding: 10px 12px;
+	border: 1px solid #ff9090;
+	border-radius: 8px;
+	background: #5e232a;
+	color: #fff;
+}
+@media (max-width: 580px) {
+	.adventGiftOption {
+		grid-template-columns: 36px minmax(0, 1fr);
+	}
+	.adventGiftOption button {
+		grid-column: 1 / -1;
+		width: 100%;
+	}
+}
+
 .adventScene {
 	position: relative;
 	overflow-x: auto;

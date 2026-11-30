@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { AdventCalendarView } from '@/components/advent-calendar-view';
+import { AdventDayDialog } from '@/components/advent-day-dialog';
 import { AdventGrid, type MinedBlock } from '@/components/advent-grid';
 import { useSiteAlert } from '@/components/site-alert';
 import { ASSETS } from '@/lib/assets';
@@ -32,7 +33,12 @@ export function AdventAdminSection({ isSuperAdmin }: { isSuperAdmin: boolean }) 
 	const [resetAcknowledged, setResetAcknowledged] = useState(false);
 	const [resetting, setResetting] = useState(false);
 	const [simulatedClaims, setSimulatedClaims] = useState<number[]>([]);
+	const [simulatedStreakClaims, setSimulatedStreakClaims] = useState<number[]>([]);
+	const [simulatedStreakRate, setSimulatedStreakRate] = useState(0);
 	const [simulatedSecretClaimed, setSimulatedSecretClaimed] = useState(false);
+	const [openDay, setOpenDay] = useState<number | null>(null);
+	const [dialogError, setDialogError] = useState('');
+	const [busyAction, setBusyAction] = useState<'gift' | 'streak' | null>(null);
 	const { showAlert } = useSiteAlert();
 
 	useEffect(() => {
@@ -140,6 +146,8 @@ export function AdventAdminSection({ isSuperAdmin }: { isSuperAdmin: boolean }) 
 			if (!response.ok) throw new Error(data.message ?? 'Could not save the calendar.');
 			setServer({ ...server, layout, revision: data.revision ?? server.revision + 1 });
 			setSimulatedClaims([]);
+			setSimulatedStreakClaims([]);
+			setSimulatedStreakRate(0);
 			setSimulatedSecretClaimed(false);
 			setNotice('Calendar layout saved for everyone.');
 		} catch (cause) {
@@ -179,6 +187,8 @@ export function AdventAdminSection({ isSuperAdmin }: { isSuperAdmin: boolean }) 
 			setLayout(data.layout);
 			setSelected({ x: 7, y: 25 });
 			setSimulatedClaims([]);
+			setSimulatedStreakClaims([]);
+			setSimulatedStreakRate(0);
 			setSimulatedSecretClaimed(false);
 			setResetOpen(false);
 			setResetPhrase('');
@@ -192,24 +202,38 @@ export function AdventAdminSection({ isSuperAdmin }: { isSuperAdmin: boolean }) 
 		}
 	}
 
-	async function giveToAdmin(day: number) {
+	async function giveToAdmin(day: number, kind: 'gift' | 'streak' = 'gift', simulated = false) {
+		if (busyDay !== null) return;
 		setBusyDay(day);
+		setBusyAction(kind);
 		setError('');
 		setNotice('');
+		setDialogError('');
 		try {
-			const response = await fetch(`/api/admin/advent/${day}/preview-gift`, {
+			const response = await fetch(`/api/admin/advent/${day}/preview-${kind}`, {
 				method: 'POST',
 			});
 			const data = (await response.json()) as { message?: string };
-			if (!response.ok)
-				throw new Error(data.message ?? 'Could not deliver the preview gift.');
-			setNotice(data.message ?? `Day ${day} was delivered to MMUAdmin.`);
+			if (!response.ok) throw new Error(data.message ?? 'Could not deliver the preview.');
+			if (simulated) {
+				if (kind === 'gift')
+					setSimulatedClaims((current) => [...new Set([...current, day])]);
+				else {
+					setSimulatedStreakClaims((current) => [...new Set([...current, day])]);
+					setSimulatedStreakRate(
+						(current) => current + (server?.layout.days[day - 1]?.streakIncrease ?? 0),
+					);
+				}
+			}
+			setNotice(data.message ?? `Day ${day} was delivered to MMU_Admin.`);
 		} catch (cause) {
-			setError(
-				cause instanceof Error ? cause.message : 'Could not deliver the preview gift.',
-			);
+			const message =
+				cause instanceof Error ? cause.message : 'Could not deliver the preview.';
+			setError(message);
+			setDialogError(message);
 		} finally {
 			setBusyDay(null);
+			setBusyAction(null);
 		}
 	}
 
@@ -230,42 +254,31 @@ export function AdventAdminSection({ isSuperAdmin }: { isSuperAdmin: boolean }) 
 	}
 
 	function simulateGift(day: number) {
-		const reward = server?.rewards?.rewards.find((entry) => entry.day === day);
-		const settings = server?.layout.days[day - 1];
-		const available =
-			!!settings && day <= simulatedDay && simulatedDay <= day + settings.lookbackDays;
-		if (available) setSimulatedClaims((current) => [...current, day]);
-		void showAlert({
-			title: `Day ${day}: ${reward?.title ?? 'Present'}`,
-			message: (
-				<div>
-					{reward ? (
-						<>
-							<p>{reward.note}</p>
-							{reward.alternate_note && <p>Alternate: {reward.alternate_note}</p>}
-						</>
-					) : (
-						<p>Reward details are unavailable while Minecraft is offline.</p>
-					)}
-					<p>Streak boost: +{settings?.streakIncrease ?? 0} Dabloons.</p>
-					<p>
-						{available
-							? 'This gift is claimable on the simulated day.'
-							: 'This gift is outside its claim window on the simulated day.'}
-					</p>
-					<p>Simulation only. No backpack or money was granted.</p>
-				</div>
-			),
-		});
+		setOpenDay(day);
+		setDialogError('');
 	}
 
-	function simulateSecret() {
-		setSimulatedSecretClaimed(true);
-		void showAlert({
-			title: 'Hidden present found',
-			message: `This would award ${Math.max(8, simulatedDay)} Dabloons. Simulation only: no money was granted.`,
-			tone: 'success',
-		});
+	async function simulateSecret() {
+		try {
+			const response = await fetch(`/api/admin/advent/${simulatedDay}/preview-secret`, {
+				method: 'POST',
+			});
+			const data = (await response.json()) as { message?: string };
+			if (!response.ok) throw new Error(data.message ?? 'Could not pay the hidden present.');
+			setSimulatedSecretClaimed(true);
+			void showAlert({
+				title: 'Hidden present found',
+				message: data.message ?? 'Paid to MMU_Admin.',
+				tone: 'success',
+			});
+		} catch (cause) {
+			void showAlert({
+				title: 'Hidden present unavailable',
+				message:
+					cause instanceof Error ? cause.message : 'Could not pay the hidden present.',
+				tone: 'danger',
+			});
+		}
 	}
 
 	if (!layout)
@@ -279,6 +292,8 @@ export function AdventAdminSection({ isSuperAdmin }: { isSuperAdmin: boolean }) 
 	const tileDay =
 		layout.days.find((day) => day.x === selected.x && day.y === selected.y)?.day ?? 0;
 	const perfectTotal = perfectStreakTotal(layout.days);
+	const dialogSettings = openDay === null ? null : server?.layout.days[openDay - 1];
+	const dialogReward = server?.rewards?.rewards.find((reward) => reward.day === openDay);
 
 	return (
 		<section className="adminSection adventAdmin">
@@ -393,6 +408,7 @@ export function AdventAdminSection({ isSuperAdmin }: { isSuperAdmin: boolean }) 
 					className={mode === 'edit' ? 'active' : ''}
 					onClick={() => {
 						setMode('edit');
+						setOpenDay(null);
 					}}
 				>
 					Edit blocks
@@ -419,7 +435,10 @@ export function AdventAdminSection({ isSuperAdmin }: { isSuperAdmin: boolean }) 
 									Math.max(1, Math.min(24, Number(event.target.value) || 1)),
 								);
 								setSimulatedClaims([]);
+								setSimulatedStreakClaims([]);
+								setSimulatedStreakRate(0);
 								setSimulatedSecretClaimed(false);
+								setOpenDay(null);
 							}}
 						/>
 					</label>
@@ -429,11 +448,7 @@ export function AdventAdminSection({ isSuperAdmin }: { isSuperAdmin: boolean }) 
 			{mode === 'simulate' ? (
 				<AdventCalendarView
 					gridKey={`${simulatedDay}-${server?.revision ?? 0}`}
-					streakRate={
-						simulatedClaims.includes(simulatedDay)
-							? (server?.layout.days[simulatedDay - 1]?.streakIncrease ?? 0)
-							: 0
-					}
+					streakRate={simulatedStreakRate}
 					grid={{
 						layout: server?.layout ?? layout,
 						mode: 'simulate',
@@ -461,6 +476,31 @@ export function AdventAdminSection({ isSuperAdmin }: { isSuperAdmin: boolean }) 
 					selected={selected}
 					onSelect={(x, y) => {
 						setSelected({ x, y });
+					}}
+				/>
+			)}
+			{mode === 'simulate' && openDay !== null && dialogSettings && (
+				<AdventDayDialog
+					key={`${simulatedDay}-${openDay}`}
+					day={openDay}
+					title={dialogReward?.title}
+					note={dialogReward?.note}
+					previewRecipient="MMU_Admin"
+					streakRate={simulatedStreakRate}
+					streakIncrease={dialogSettings.streakIncrease}
+					giftClaimed={simulatedClaims.includes(openDay)}
+					streakClaimed={simulatedStreakClaims.includes(openDay)}
+					giftAvailable={
+						simulatedDay >= openDay &&
+						simulatedDay <= openDay + dialogSettings.lookbackDays
+					}
+					streakAvailable={simulatedDay === openDay}
+					busy={busyAction}
+					error={dialogError}
+					onClaimGift={() => void giveToAdmin(openDay, 'gift', true)}
+					onClaimStreak={() => void giveToAdmin(openDay, 'streak', true)}
+					onClose={() => {
+						setOpenDay(null);
 					}}
 				/>
 			)}
@@ -697,7 +737,9 @@ export function AdventAdminSection({ isSuperAdmin }: { isSuperAdmin: boolean }) 
 					money. Use the grid to move a day number.
 				</p>
 				{server?.streakLocked && (
-					<p>Streak increases are locked because a player has claimed a present.</p>
+					<p>
+						Streak increases are locked because a player has claimed a present or boost.
+					</p>
 				)}
 				<div className="adventDayCards">
 					{layout.days.map((day) => {
@@ -766,9 +808,11 @@ export function AdventAdminSection({ isSuperAdmin }: { isSuperAdmin: boolean }) 
 									disabled={busyDay !== null}
 									onClick={() => void giveToAdmin(day.day)}
 								>
-									{busyDay === day.day ? 'Sending...' : 'Give to MMUAdmin'}
+									{busyDay === day.day ? 'Sending...' : 'Give to MMU_Admin'}
 								</button>
-								<small>Repeatable. MMUAdmin must be online. No streak money.</small>
+								<small>
+									Repeatable. MMU_Admin must be online. No streak money.
+								</small>
 							</article>
 						);
 					})}

@@ -592,6 +592,7 @@ message GrantAdventRewardRequest {
   string claim_id = 3;
   int32 amount_dabloons = 4;
   bool preview = 5;
+  bool streak_only = 6;
 }
 
 message GrantAdventRewardResponse {

@@ -76,7 +76,7 @@ export function AdventGrid({
 		if (count >= cell.foreground.length) {
 			if (revealed[key]?.secret && !revealed[key].claimed && !secretClaimed)
 				onSecretGift?.(x, y);
-			else if (day && day.day <= today && !claimed.has(day.day)) onGift?.(day.day);
+			else if (day && day.day <= today) onGift?.(day.day);
 			return;
 		}
 		if (cell.foreground[count].url.endsWith('/bedrock.png')) return;
@@ -94,6 +94,7 @@ export function AdventGrid({
 			if (count + 1 === cell.foreground.length && onFullyMined) {
 				void onFullyMined(x, y).then((result) => {
 					setRevealed((current) => ({ ...current, [key]: result }));
+					if (day && day.day <= today) onGift?.(day.day);
 				});
 			}
 		}, 650);

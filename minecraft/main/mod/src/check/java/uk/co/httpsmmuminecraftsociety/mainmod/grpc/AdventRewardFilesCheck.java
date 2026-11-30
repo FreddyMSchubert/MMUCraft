@@ -13,6 +13,7 @@ import net.minecraft.world.item.component.ItemContainerContents;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,6 +38,24 @@ public final class AdventRewardFilesCheck {
         } catch (IllegalArgumentException expected) {
             // An invalid line triggers the cookie fallback when a day file is loaded.
         }
+        List<ItemStack> slots = new ArrayList<>();
+        for (int i = 0; i < 36; i++) slots.add(new ItemStack(Items.STONE, 64));
+        slots.set(0, new ItemStack(Items.COOKIE, 62));
+        slots.set(1, ItemStack.EMPTY);
+        slots.set(2, ItemStack.EMPTY);
+        List<ItemStack> planned = GameplayAdventOperations.planItems(slots,
+                List.of(new ItemStack(Items.COOKIE, 5), new ItemStack(Items.DIAMOND)),
+                ItemStack::getMaxStackSize);
+        assert planned != null;
+        assert planned.get(0).getCount() == 64;
+        assert planned.get(1).is(Items.COOKIE) && planned.get(1).getCount() == 3;
+        assert planned.get(2).is(Items.DIAMOND);
+        assert slots.get(0).getCount() == 62 && slots.get(1).isEmpty();
+        slots.set(2, new ItemStack(Items.STONE, 64));
+        assert GameplayAdventOperations.planItems(slots,
+                List.of(new ItemStack(Items.COOKIE, 5), new ItemStack(Items.DIAMOND)),
+                ItemStack::getMaxStackSize) == null;
+        assert slots.get(1).isEmpty();
         Map<String, Integer> fakeItemMaxStacks = new HashMap<>();
         try (var paths = Files.walk(Path.of(args[1]))) {
             for (Path path : paths.filter(p -> p.getFileName().toString().equals("item.json")).toList()) {

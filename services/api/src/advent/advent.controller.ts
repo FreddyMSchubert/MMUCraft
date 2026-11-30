@@ -30,6 +30,12 @@ export class AdventController {
 		return this.advent.claimSecret(this.auth.requireSession(cookie), body?.x, body?.y);
 	}
 
+	@Get(':day/reward')
+	reward(@Headers('cookie') cookie: string | undefined, @Param('day') day: string) {
+		this.auth.requireSession(cookie);
+		return this.advent.getRewardPreview(day);
+	}
+
 	@Post(':day/cheat')
 	cheat(@Headers('cookie') cookie: string | undefined, @Param('day') day: string) {
 		return this.advent.penalizeCheater(this.auth.requireSession(cookie), day);
@@ -38,6 +44,11 @@ export class AdventController {
 	@Post(':day/claim')
 	claim(@Headers('cookie') cookie: string | undefined, @Param('day') day: string) {
 		return this.advent.claim(this.auth.requireSession(cookie), day);
+	}
+
+	@Post(':day/claim-streak')
+	claimStreak(@Headers('cookie') cookie: string | undefined, @Param('day') day: string) {
+		return this.advent.claimStreak(this.auth.requireSession(cookie), day);
 	}
 }
 
@@ -86,5 +97,17 @@ export class AdventAdminController {
 	previewGift(@Headers('cookie') cookie: string | undefined, @Param('day') day: string) {
 		this.auth.requireCommitteeSession(cookie);
 		return this.advent.previewGift(day);
+	}
+
+	@Post(':day/preview-streak')
+	previewStreak(@Headers('cookie') cookie: string | undefined, @Param('day') day: string) {
+		this.auth.requireCommitteeSession(cookie);
+		return this.advent.previewStreak(day);
+	}
+
+	@Post(':day/preview-secret')
+	previewSecret(@Headers('cookie') cookie: string | undefined, @Param('day') day: string) {
+		this.auth.requireCommitteeSession(cookie);
+		return this.advent.previewSecret(day);
 	}
 }

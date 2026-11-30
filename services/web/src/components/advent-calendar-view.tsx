@@ -21,13 +21,7 @@ export function AdventCalendarView({
 		<section className="adventPanel">
 			<div className="adventHeader">
 				<h3>Advent Calendar</h3>
-				<div className="adventStreak">
-					<span>Christmas streak</span>
-					<strong>
-						<DabloonAmount amount={streakRate} />
-					</strong>
-					<small>Resets if you miss a day.</small>
-				</div>
+				<AdventStreak rate={streakRate} />
 			</div>
 			{error && (
 				<p className="authError" role="alert">
@@ -41,5 +35,17 @@ export function AdventCalendarView({
 			)}
 			<AdventGrid key={gridKey} {...grid} />
 		</section>
+	);
+}
+
+export function AdventStreak({ rate }: { rate: number }) {
+	return (
+		<div className="adventStreak">
+			<span>Christmas streak</span>
+			<strong>
+				<DabloonAmount amount={rate} />
+			</strong>
+			<small>Resets if you don&apos;t claim your gift every day.</small>
+		</div>
 	);
 }

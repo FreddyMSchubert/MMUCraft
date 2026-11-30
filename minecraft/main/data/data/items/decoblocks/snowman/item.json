@@ -1,0 +1,34 @@
+{
+	"title": "Snowman",
+	"id": "deco-snowman",
+	"modelType": "basic-3d",
+	"rarity": "common",
+	"maxStackSize": 64,
+	"tooltips": ["This one won't make your base all snowy"],
+	"decoBlock": {
+		"ground": true,
+		"wall": true,
+		"ceiling": false,
+		"lightLevel": 0
+	},
+	"craftable": {
+		"recipes": [
+			{
+				"id": "decoration/snowman",
+				"type": "mainmod:fake_crafting_shaped",
+				"gameplayToggle": "christmas",
+				"pattern": [" H ", "TCT", " S "],
+				"key": {
+					"S": "minecraft:snow_block",
+					"C": "minecraft:carrot",
+					"T": "minecraft:stick",
+					"H": "mainmod:cosmetic-tophat"
+				},
+				"result": {
+					"stack": "mainmod:deco-snowman",
+					"count": 1
+				}
+			}
+		]
+	}
+}

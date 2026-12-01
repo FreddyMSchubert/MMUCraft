@@ -5,13 +5,9 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.ServerScoreboard;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.level.gamerules.GameRules;
-import net.minecraft.world.scores.Objective;
-import net.minecraft.world.scores.ScoreAccess;
-import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 import uk.co.httpsmmuminecraftsociety.mainmod.MainMod;
 import uk.co.httpsmmuminecraftsociety.mainmod.advancements.MasteryAdvancements;
 import uk.co.httpsmmuminecraftsociety.mainmod.claims.ClaimsManager;
@@ -23,7 +19,6 @@ import uk.co.httpsmmuminecraftsociety.mainmod.grpc.BigBossStateResponse;
 import uk.co.httpsmmuminecraftsociety.mainmod.grpc.GameplayGrpcService;
 import uk.co.httpsmmuminecraftsociety.mainmod.grpc.GrpcBridge;
 import uk.co.httpsmmuminecraftsociety.mainmod.grpc.PlayerStatsSync;
-import uk.co.httpsmmuminecraftsociety.mainmod.money.MoneyHelper;
 import uk.co.httpsmmuminecraftsociety.mainmod.toggles.FeatureToggles;
 
 import java.net.URI;
@@ -220,7 +215,7 @@ public final class BigBossManager {
             if (transfer.winCount() >= 5) MasteryAdvancements.grant(killer, "big_boss/win_5");
         }
         if (transfer.victimEarnedStop()) MasteryAdvancements.grant(victim, "big_boss/stop");
-        rewardTime(victim, transfer.victimTotalQualifyingMs());
+        grantTimeAdvancements(victim, transfer.victimTotalQualifyingMs());
         return true;
     }
 
@@ -255,24 +250,13 @@ public final class BigBossManager {
         }
         if (progressPlayer == null || progressPlayer.hasDisconnected()) return;
         if (state.getHasLostKillWonReign()) MasteryAdvancements.grant(progressPlayer, "big_boss/stop");
-        rewardTime(progressPlayer, state.getQualifyingMs());
+        grantTimeAdvancements(progressPlayer, state.getQualifyingMs());
     }
 
-    private static void rewardTime(ServerPlayer progressPlayer, long qualifyingMs) {
+    private static void grantTimeAdvancements(ServerPlayer progressPlayer, long qualifyingMs) {
         int hours = (int) Math.min(Integer.MAX_VALUE, qualifyingMs / 3_600_000);
         for (int milestone : HOUR_MILESTONES) {
             if (hours >= milestone) MasteryAdvancements.grant(progressPlayer, "big_boss/hours_" + milestone);
-        }
-        ServerScoreboard scoreboard = progressPlayer.level().getServer().getScoreboard();
-        Objective objective = scoreboard.getObjective("mmu_boss_hours");
-        if (objective == null) objective = scoreboard.addObjective("mmu_boss_hours", ObjectiveCriteria.DUMMY,
-                Component.empty(), ObjectiveCriteria.RenderType.INTEGER, false, null);
-        ScoreAccess paid = scoreboard.getOrCreatePlayerScore(progressPlayer, objective);
-        int difference = hours - paid.get();
-        if (difference > 0 && MoneyHelper.GainMoney(progressPlayer, difference * 5)) {
-            paid.set(hours);
-            MoneyHelper.SendBalanceMessage(progressPlayer, difference * 5,
-                    "Big Boss time: " + hours + (hours == 1 ? " hour" : " hours"));
         }
     }
 

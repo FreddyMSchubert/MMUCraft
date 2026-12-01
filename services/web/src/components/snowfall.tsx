@@ -10,7 +10,7 @@ const WEATHER_FLAKES = [
 	[23, 19],
 ] as const;
 
-function Snowflake({ index, small }: { index: number; small: boolean }) {
+function Snowflake({ index, small, slow }: { index: number; small: boolean; slow: boolean }) {
 	const [texture, setTexture] = useState(index % WEATHER_FLAKES.length);
 	const [x, y] = WEATHER_FLAKES[texture] ?? WEATHER_FLAKES[0];
 	const size = small ? 6 + (index % 4) * 2 : 16 + (index % 4) * 3;
@@ -27,7 +27,7 @@ function Snowflake({ index, small }: { index: number; small: boolean }) {
 				backgroundSize: `${64 * scale}px ${256 * scale}px`,
 				backgroundPosition: `${-x * scale}px ${-y * scale}px`,
 				animationDelay: `${-(index * 0.73)}s`,
-				animationDuration: `${6 + (index % 5)}s`,
+				animationDuration: `${slow ? 24 + (index % 5) * 3 : 6 + (index % 5)}s`,
 				width: `${size}px`,
 				height: `${size}px`,
 			}}
@@ -41,15 +41,17 @@ export function Snowfall({
 	className = '',
 	count = 160,
 	small = false,
+	slow = false,
 }: {
 	className?: string;
 	count?: number;
 	small?: boolean;
+	slow?: boolean;
 }) {
 	return (
 		<div className={`snowfall ${className}`.trim()} aria-hidden="true">
 			{Array.from({ length: count }, (_, index) => (
-				<Snowflake key={index} index={index} small={small} />
+				<Snowflake key={index} index={index} small={small} slow={slow} />
 			))}
 		</div>
 	);

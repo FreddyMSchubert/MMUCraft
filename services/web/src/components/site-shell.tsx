@@ -547,7 +547,7 @@ export function SiteShell({ background, splash }: { background: string; splash: 
 				splash={splash}
 				overlay={
 					snowVisible ? (
-						<Snowfall className="backgroundSnowfall" count={240} />
+						<Snowfall className="backgroundSnowfall" count={240} slow />
 					) : undefined
 				}
 				className={`playPage ${menuOpen ? 'menuOpen' : ''} ${headerHidden ? 'mobileHeaderHidden' : ''}`}

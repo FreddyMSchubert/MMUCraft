@@ -59,7 +59,7 @@ const SETTINGS = [
 	['Break blocks', 1 << 6],
 	['Place blocks', 1 << 7],
 	['Open container blocks (e.g. chests)', 1 << 8],
-	['Open other blocks (e.g. crafting tables)', 1 << 9],
+	['Open other blocks (e.g. crafting tables and ender chests)', 1 << 9],
 	['Sleep in beds and sit on cushions', 1 << 10],
 	['Trade with villagers', 1 << 11],
 	['Interact with mobs and entities', 1 << 12],

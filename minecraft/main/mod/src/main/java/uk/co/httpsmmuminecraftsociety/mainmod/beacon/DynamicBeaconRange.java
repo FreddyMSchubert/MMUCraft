@@ -98,7 +98,7 @@ public final class DynamicBeaconRange {
         if (state.is(Blocks.DIAMOND_BLOCK)) {
             return 2.5D;
         }
-        if (state.is(Blocks.NETHERITE_BLOCK)) {
+        if (state.is(Blocks.NETHERITE_BLOCK) || state.is(Blocks.TEST_INSTANCE_BLOCK)) {
             return 5.0D;
         }
         return 0.0D;

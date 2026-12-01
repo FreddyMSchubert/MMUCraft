@@ -119,19 +119,19 @@ export const TAGS: Record<
 		emoji: '⬇️',
 		label: 'Dense Void',
 		group: 'endHeight',
-		phrase: 'the dense void (Y ≤ 5)',
+		phrase: 'the dense void (Y ≤ 10)',
 	},
 	equivoid: {
 		emoji: '↔️',
 		label: 'Equivoid',
 		group: 'endHeight',
-		phrase: 'the equivoid (Y 6–244)',
+		phrase: 'the equivoid (Y 11–372)',
 	},
 	sparse_void: {
 		emoji: '⬆️',
 		label: 'Sparse Void',
 		group: 'endHeight',
-		phrase: 'the sparse void (Y ≥ 245)',
+		phrase: 'the sparse void (Y ≥ 373)',
 	},
 	small_end_islands: {
 		emoji: '🏝️',
@@ -145,12 +145,6 @@ export const TAGS: Record<
 		group: 'endBiome',
 		phrase: 'Shadowlands',
 	},
-	end_midlands: {
-		emoji: '🌌',
-		label: 'Midlands',
-		group: 'endBiome',
-		phrase: 'End Midlands',
-	},
 	end_highlands: {
 		emoji: '⛰️',
 		label: 'Highlands',
@@ -162,12 +156,6 @@ export const TAGS: Record<
 		label: 'Crystal Peaks',
 		group: 'endBiome',
 		phrase: 'Crystal Peaks',
-	},
-	end_barrens: {
-		emoji: '🪨',
-		label: 'Barrens',
-		group: 'endBiome',
-		phrase: 'End Barrens',
 	},
 	warm: { emoji: '🔥', label: 'Warm', group: 'climate', phrase: 'hot biomes' },
 	cold: { emoji: '❄️', label: 'Cold', group: 'climate', phrase: 'cold biomes' },

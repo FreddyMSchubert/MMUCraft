@@ -238,7 +238,7 @@
 .adventTile {
 	position: relative;
 	display: block;
-	overflow: hidden;
+	overflow: visible;
 	width: 100%;
 	aspect-ratio: 1;
 	padding: 0;
@@ -279,6 +279,11 @@
 	position: absolute;
 	inset: 0;
 	display: block;
+}
+
+.adventTileBackground,
+.adventTileDoor {
+	inset: 0 -1px -1px 0;
 }
 
 .adventTileBackground {

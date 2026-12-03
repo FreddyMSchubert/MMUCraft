@@ -109,7 +109,7 @@ export function AdventGrid({
 				<span className="adventCloud cloudThree" />
 				<span className="adventCloud cloudFour" />
 				<span className="adventCloud cloudFive" />
-				<Snowfall small />
+				<Snowfall small slow />
 			</div>
 			<div
 				className="adventWorld"

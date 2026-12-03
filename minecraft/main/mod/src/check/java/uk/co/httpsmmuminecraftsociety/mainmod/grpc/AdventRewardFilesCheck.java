@@ -5,11 +5,17 @@ import net.minecraft.SharedConstants;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.registries.VanillaRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.BundleContents;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemContainerContents;
+import uk.co.httpsmmuminecraftsociety.mainmod.miniblocks.MiniBlockCatalog;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -78,11 +84,73 @@ public final class AdventRewardFilesCheck {
                     assert fakeItemMaxStacks.containsKey(parts[1]) : path + ": " + parts[1];
                     assert Integer.parseInt(parts[2]) >= 1;
                     assert Integer.parseInt(parts[2]) <= fakeItemMaxStacks.get(parts[1]);
+                    assert !parts[1].startsWith("present-") : path + ": blank present";
                 } else {
-                    assert !AdventRewardFiles.parse(line, registries).isEmpty() : path;
+                    ItemStack item = AdventRewardFiles.parse(line, registries);
+                    assert !item.isEmpty() : path;
+                    var model = item.get(DataComponents.CUSTOM_MODEL_DATA);
+                    if (model != null && !model.strings().isEmpty()
+                            && model.strings().getFirst().startsWith("present-")) {
+                        var contents = item.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
+                                .copyTag().getListOrEmpty("mainmod_present_contents_v1");
+                        assert !contents.isEmpty() : path + ": empty present";
+                        if (day == 3) {
+                            assert model.strings().getFirst().equals("present-yellow") : path;
+                            assert item.getHoverName().getString().equals("Deco Pack") : path;
+                            List<String> expected = List.of(
+                                    "christmas_gift_box_red", "christmas_gift_box_green",
+                                    "christmas_gift_box_blue", "christmas_gift_box_gold",
+                                    "christmas_gift_box_pink", "christmas_gift_box_purple",
+                                    "christmas_bauble_candy_cane", "christmas_bauble_gold_snowflake",
+                                    "christmas_bauble_blue_snowflake", "christmas_bauble_striped");
+                            List<String> baubleColors = List.of(
+                                    "white", "orange", "magenta", "light_blue",
+                                    "yellow", "lime", "pink", "gray",
+                                    "light_gray", "cyan", "purple", "blue",
+                                    "brown", "green", "red", "black");
+                            assert contents.size() == expected.size() + 1 : path + ": missing decoration";
+                            List<ItemStack> decodedItems = new ArrayList<>();
+                            for (var entry : contents) {
+                                assert entry instanceof CompoundTag : path + ": invalid present entry";
+                                var decoded = ((CompoundTag) entry).read("item", ItemStack.CODEC,
+                                        RegistryOps.create(NbtOps.INSTANCE, registries));
+                                assert decoded.isPresent() && !decoded.get().isEmpty()
+                                        : path + ": invalid present content";
+                                decodedItems.add(decoded.get());
+                            }
+                            for (int i = 0; i < expected.size(); i++) {
+                                ItemStack catalogItem = MiniBlockCatalog.find(expected.get(i))
+                                        .orElseThrow().createOutput();
+                                catalogItem.setCount(4);
+                                assert ItemStack.matches(decodedItems.get(i), catalogItem)
+                                        : path + ": wrong " + expected.get(i);
+                            }
+                            ItemStack bundleItem = decodedItems.getLast();
+                            assert bundleItem.is(Items.BUNDLE)
+                                    && bundleItem.getHoverName().getString().equals("Bauble Deco Pack")
+                                    : path + ": missing Bauble Deco Pack";
+                            BundleContents bundle = bundleItem.get(DataComponents.BUNDLE_CONTENTS);
+                            assert bundle != null : path + ": empty bauble bundle";
+                            List<ItemStack> bundledItems = bundle.itemCopies().toList();
+                            assert bundledItems.size() == baubleColors.size() : path + ": missing bauble color";
+                            assert bundledItems.stream().mapToInt(ItemStack::getCount).sum() == 64
+                                    : path + ": bauble bundle should be full";
+                            for (int i = 0; i < baubleColors.size(); i++) {
+                                String id = "christmas_bauble_" + baubleColors.get(i);
+                                ItemStack catalogItem = MiniBlockCatalog.find(id).orElseThrow().createOutput();
+                                catalogItem.setCount(4);
+                                assert ItemStack.matches(bundledItems.get(i), catalogItem)
+                                        : path + ": wrong " + id;
+                            }
+                            assert ItemStack.matches(item,
+                                    AdventRewardFiles.parse(AdventRewardFiles.serialize(item, registries), registries))
+                                    : path + ": present bundle failed round trip";
+                        }
+                    }
                 }
             }
             assert stacks > 0 && stacks <= 27 : path + " has " + stacks + " stacks";
+            if (day == 3) assert stacks == 1 : path + " must deliver one Deco Pack";
         }
         System.out.println("Advent reward round trip and 24 seed files passed.");
     }

@@ -1,3 +1,10 @@
 # Snowball machine gun
 @fake snowball-machine-gun 1
-{item:{id:"minecraft:snowball",count:64}}
+{item:{id:"minecraft:snowball",count:10}}
+{item:{id:"minecraft:snowball",count:10}}
+{item:{id:"minecraft:snowball",count:10}}
+{item:{id:"minecraft:snowball",count:10}}
+{item:{id:"minecraft:snowball",count:10}}
+{item:{id:"minecraft:snowball",count:10}}
+{item:{id:"minecraft:snowball",count:10}}
+{item:{id:"minecraft:snowball",count:10}}

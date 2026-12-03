@@ -1,7 +1,4 @@
 {
-	"format_version": "26.3",
-	"credit": "Made with Blockbench",
-	"texture_size": [64, 64],
 	"parent": "minecraft:item/crossbow_arrow",
 	"textures": {
 		"2": "general-pack:item/snowball-machine-gun/loaded",

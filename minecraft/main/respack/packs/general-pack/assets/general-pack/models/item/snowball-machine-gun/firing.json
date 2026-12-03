@@ -1,7 +1,4 @@
 {
-	"format_version": "26.3",
-	"credit": "Made with Blockbench",
-	"texture_size": [32, 32],
 	"parent": "minecraft:item/crossbow_pulling_2",
 	"textures": {
 		"2": "general-pack:item/snowball-machine-gun/firing",

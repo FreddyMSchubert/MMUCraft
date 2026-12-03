@@ -148,6 +148,13 @@ tasks.register('checkFarmingBoots', JavaExec) {
     enableAssertions = true
 }
 
+tasks.register('checkVitalityMending', JavaExec) {
+    group = 'verification'
+    classpath = sourceSets.minecraftCheck.runtimeClasspath
+    mainClass = 'uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.equippable.VitalityMendingCheck'
+    enableAssertions = true
+}
+
 tasks.register('checkSpiderPajamas', JavaExec) {
     group = 'verification'
     classpath = sourceSets.minecraftCheck.runtimeClasspath
@@ -305,7 +312,7 @@ tasks.register('checkDailyCatalog', JavaExec) {
 }
 
 tasks.named('check') {
-    dependsOn 'checkMapResize', 'checkWisdomQuotes', 'checkThunderRitual', 'checkInsomniaPhantoms', 'checkFarmingBoots', 'checkSpiderPajamas', 'checkMasteryDropGates', 'checkGearEnchantments', 'checkSmithingArmor', 'checkHopperFilterIdentity', 'checkRailPowerClaims', 'checkPresents', 'checkAdventRewardFiles',
+    dependsOn 'checkMapResize', 'checkWisdomQuotes', 'checkThunderRitual', 'checkInsomniaPhantoms', 'checkFarmingBoots', 'checkVitalityMending', 'checkSpiderPajamas', 'checkMasteryDropGates', 'checkGearEnchantments', 'checkSmithingArmor', 'checkHopperFilterIdentity', 'checkRailPowerClaims', 'checkPresents', 'checkAdventRewardFiles',
             'checkDailyCatalog', 'checkFishingBounces', 'checkFishingPlaques', 'checkFishRarity', 'checkMagicFoodEffects', 'checkTeleportCompanions', 'checkTickRate', 'checkExplosiveFire', 'checkSnowballMachineGun', 'checkSizeDiscs', 'checkSleighMotion', 'checkGliderFlight'
 }
 

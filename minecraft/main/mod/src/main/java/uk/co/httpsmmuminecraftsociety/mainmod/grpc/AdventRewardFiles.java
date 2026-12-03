@@ -26,11 +26,17 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ThreadLocalRandom;
 
 public final class AdventRewardFiles {
     private AdventRewardFiles() {}
 
-    public record Reward(String title, String note, List<ItemStack> items) {}
+    public record Reward(String title, String note, List<ItemStack> items, List<ItemStack> alternateItems) {
+        public List<ItemStack> chosenItems() {
+            return !alternateItems.isEmpty() && ThreadLocalRandom.current().nextBoolean()
+                    ? alternateItems : items;
+        }
+    }
 
     public static void init() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registries, environment) -> dispatcher.register(
@@ -78,10 +84,16 @@ public final class AdventRewardFiles {
     private static Reward read(MinecraftServer server, int day) throws IOException {
         Path path = server.getServerDirectory().resolve("advent-rewards")
                 .resolve(String.format("%02d.txt", day));
+        return read(path, server.registryAccess(), day);
+    }
+
+    static Reward read(Path path, HolderLookup.Provider registries, int day) throws IOException {
         String title = "Advent Day " + day;
         if (!Files.exists(path)) return cookies(title);
         if (Files.size(path) > 1_048_576) throw new IOException(path + " is too large");
         List<ItemStack> items = new ArrayList<>();
+        List<ItemStack> alternateItems = null;
+        List<ItemStack> currentItems = items;
         boolean titleSeen = false;
         int lineNumber = 0;
         for (String raw : Files.readAllLines(path, StandardCharsets.UTF_8)) {
@@ -93,6 +105,13 @@ public final class AdventRewardFiles {
                 titleSeen = true;
                 continue;
             }
+            if (line.equals("@or")) {
+                if (alternateItems != null || items.isEmpty())
+                    throw new IOException("Invalid Advent reward option in " + path + " at line " + lineNumber);
+                alternateItems = new ArrayList<>();
+                currentItems = alternateItems;
+                continue;
+            }
             try {
                 if (line.startsWith("@fake ")) {
                     String[] parts = line.split("\\s+");
@@ -102,23 +121,32 @@ public final class AdventRewardFiles {
                     ItemStack item = FakeItems.createFakeItemStack(parts[1], count);
                     if (count < 1 || count > item.getMaxStackSize())
                         throw new IllegalArgumentException("invalid fake item count");
-                    items.add(item);
+                    currentItems.add(item);
                 } else {
-                    items.add(parse(line, server.registryAccess()));
+                    currentItems.add(parse(line, registries));
                 }
             } catch (Exception error) {
                 throw new IOException("Invalid Advent reward in " + path + " at line " + lineNumber, error);
             }
-            if (items.size() > 27) throw new IOException(path + " has more than 27 stacks");
+            if (currentItems.size() > 27) throw new IOException(path + " has more than 27 stacks");
         }
         if (items.isEmpty()) return cookies(title);
-        String note = String.join(", ", items.stream()
-                .map(item -> item.getCount() + " × " + item.getHoverName().getString()).toList()) + ".";
-        return new Reward(title, note, items);
+        if (alternateItems != null && alternateItems.isEmpty())
+            throw new IOException(path + " has an empty alternate reward");
+        String note = alternateItems == null
+                ? describe(items) + "."
+                : "50% chance of " + describe(items) + " or 50% chance of " + describe(alternateItems) + ".";
+        return new Reward(title, note, List.copyOf(items),
+                alternateItems == null ? List.of() : List.copyOf(alternateItems));
+    }
+
+    private static String describe(List<ItemStack> items) {
+        return String.join(", ", items.stream()
+                .map(item -> item.getCount() + " × " + item.getHoverName().getString()).toList());
     }
 
     private static Reward cookies(String title) {
-        return new Reward(title, "10 cookies (fallback).", List.of(new ItemStack(Items.COOKIE, 10)));
+        return new Reward(title, "10 cookies (fallback).", List.of(new ItemStack(Items.COOKIE, 10)), List.of());
     }
 
     static String serialize(ItemStack stack, HolderLookup.Provider registries) {

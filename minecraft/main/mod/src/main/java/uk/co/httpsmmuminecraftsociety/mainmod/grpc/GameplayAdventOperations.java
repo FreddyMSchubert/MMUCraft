@@ -96,7 +96,7 @@ final class GameplayAdventOperations {
         List<ItemStack> slots = new ArrayList<>(Inventory.INVENTORY_SIZE);
         for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++)
             slots.add(inventory.getItem(slot));
-        return planItems(slots, gift.items(),
+        return planItems(slots, gift.chosenItems(),
                 stack -> Math.min(stack.getMaxStackSize(), inventory.getMaxStackSize(stack)));
     }
 

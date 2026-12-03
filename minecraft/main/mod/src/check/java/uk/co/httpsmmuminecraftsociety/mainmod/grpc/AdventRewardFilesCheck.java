@@ -46,6 +46,19 @@ public final class AdventRewardFilesCheck {
         } catch (IllegalArgumentException expected) {
             // An invalid line triggers the cookie fallback when a day file is loaded.
         }
+        Path alternatives = Files.createTempFile("advent-options", ".txt");
+        try {
+            Files.writeString(alternatives, "# Test day\n{item:{id:\"minecraft:coal\",count:1}}\n"
+                    + "@or\n{item:{id:\"minecraft:cookie\",count:12}}\n");
+            var reward = AdventRewardFiles.read(alternatives, registries, 6);
+            assert reward.items().size() == 1 && reward.items().getFirst().is(Items.COAL);
+            assert reward.alternateItems().size() == 1 && reward.alternateItems().getFirst().is(Items.COOKIE);
+            List<ItemStack> selected = reward.chosenItems();
+            assert reward.note().contains("50% chance of")
+                    && (selected == reward.items() || selected == reward.alternateItems());
+        } finally {
+            Files.deleteIfExists(alternatives);
+        }
         List<ItemStack> slots = new ArrayList<>();
         for (int i = 0; i < 36; i++) slots.add(new ItemStack(Items.STONE, 64));
         slots.set(0, new ItemStack(Items.COOKIE, 62));
@@ -76,9 +89,15 @@ public final class AdventRewardFilesCheck {
         for (int day = 1; day <= 24; day++) {
             Path path = Path.of(args[0], String.format("%02d.txt", day));
             int stacks = 0;
-            for (String raw : Files.readAllLines(path)) {
+            List<String> lines = Files.readAllLines(path);
+            if (day == 6) {
+                assert lines.contains("@or") && lines.contains("@fake coin-1 1")
+                        && lines.contains("@fake coin-50 1") : path + ": missing 50/50 rewards";
+            }
+            for (String raw : lines) {
                 String line = raw.trim();
                 if (line.isEmpty() || line.startsWith("#")) continue;
+                if (line.equals("@or")) continue;
                 stacks++;
                 if (line.startsWith("@fake ")) {
                     String[] parts = line.split("\\s+");

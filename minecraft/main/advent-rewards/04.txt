@@ -1,10 +1,1 @@
-# Snowball machine gun
-@fake snowball-machine-gun 1
-{item:{id:"minecraft:snowball",count:10}}
-{item:{id:"minecraft:snowball",count:10}}
-{item:{id:"minecraft:snowball",count:10}}
-{item:{id:"minecraft:snowball",count:10}}
-{item:{id:"minecraft:snowball",count:10}}
-{item:{id:"minecraft:snowball",count:10}}
-{item:{id:"minecraft:snowball",count:10}}
-{item:{id:"minecraft:snowball",count:10}}
+{item:{components:{"minecraft:custom_data":{mainmod_present_contents_v1:[{item:{count:16,id:"minecraft:snowball"}},{item:{count:10,id:"minecraft:cooked_chicken"}},{item:{count:16,id:"minecraft:snowball"}},{item:{count:1,id:"minecraft:powder_snow_bucket"}},{item:{count:16,id:"minecraft:snowball"}},{item:{count:1,id:"minecraft:snow_golem_spawn_egg"}},{item:{count:16,id:"minecraft:snowball"}},{item:{components:{"minecraft:consumable":{animation:"crossbow",consume_seconds:3600.0f,has_consume_particles:0b},"minecraft:custom_model_data":{strings:["snowball-machine-gun"]},"minecraft:custom_name":{italic:0b,text:"Snowball Machine Gun"},"minecraft:lore":[{italic:0b,text:"Snowballs: 0/64"},{italic:0b,text:"Hold right-click to load from offhand snowballs; right-click without them to"},{italic:0b,text:"fire"}],"minecraft:max_stack_size":1,"minecraft:rarity":"uncommon"},count:1,id:"minecraft:repeating_command_block"}}]},"minecraft:custom_model_data":{strings:["present-lime"]},"minecraft:custom_name":{italic:0b,text:"Lime Present"},"minecraft:lore":[{italic:0b,text:"Right-click after placing to open."},{color:"gray",italic:0b,text:"Placeable"}],"minecraft:max_stack_size":1,"minecraft:rarity":"common"},count:1,id:"minecraft:repeating_command_block"}}

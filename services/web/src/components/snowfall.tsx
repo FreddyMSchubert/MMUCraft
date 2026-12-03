@@ -27,7 +27,7 @@ function Snowflake({ index, small, slow }: { index: number; small: boolean; slow
 				backgroundSize: `${64 * scale}px ${256 * scale}px`,
 				backgroundPosition: `${-x * scale}px ${-y * scale}px`,
 				animationDelay: `${-(index * 0.73)}s`,
-				animationDuration: `${slow ? 24 + (index % 5) * 3 : 6 + (index % 5)}s`,
+				animationDuration: `${slow ? 90 + (index % 5) * 10 : 6 + (index % 5)}s`,
 				width: `${size}px`,
 				height: `${size}px`,
 			}}

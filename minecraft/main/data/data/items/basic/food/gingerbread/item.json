@@ -1,0 +1,34 @@
+{
+	"title": "Gingerbread",
+	"id": "gingerbread",
+	"modelType": "basic-3d",
+	"rarity": "common",
+	"maxStackSize": 16,
+	"tooltips": [],
+	"consumable": {
+		"isDrink": false,
+		"consumeSeconds": 1.6,
+		"canAlwaysEat": false,
+		"hungerBars": 2,
+		"saturationBars": 0.4,
+		"directHearts": 0,
+		"useRemainderItem": "",
+		"effects": []
+	},
+	"craftable": {
+		"recipes": [
+			{
+				"id": "decoration/gingerbread",
+				"type": "mainmod:fake_crafting_shapeless",
+				"ingredients": [
+					"minecraft:bread",
+					"minecraft:sugar"
+				],
+				"result": {
+					"stack": "mainmod:gingerbread",
+					"count": 1
+				}
+			}
+		]
+	}
+}

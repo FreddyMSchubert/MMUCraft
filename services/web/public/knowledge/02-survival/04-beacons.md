@@ -25,6 +25,7 @@ It is now based on what blocks the beacon is made out of.
 - Gold Block -> +0.5 blocks range
 - Diamond Block -> +2.5 blocks range
 - Netherite Block -> +5 blocks range
+- Enderite Block -> +5 blocks range
 
 This may initially sound like it isn't a lot - but actually, even when only using Emerald Blocks which extend the beacon range the least, the beacon range of the full beacon will end up being the same as the maximum range of a normal Vanilla beacon. Therefore, this is a **purely positive change** which is great for high-range beacon effects.
 

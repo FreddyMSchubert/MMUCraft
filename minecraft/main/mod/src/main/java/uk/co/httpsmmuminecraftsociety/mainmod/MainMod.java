@@ -33,6 +33,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.inventory.MerchantMenu;
 import net.minecraft.world.inventory.StonecutterMenu;
@@ -240,8 +241,9 @@ public class MainMod implements ModInitializer {
             }
         });
         PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {
-            if (!InstancedLootMenus.isLootChest(level, pos) || player.isShiftKeyDown()) return true;
-            player.sendSystemMessage(Component.literal("Hold Shift to break this loot chest.").withStyle(ChatFormatting.RED));
+            if (!(blockEntity instanceof RandomizableContainerBlockEntity container)
+                    || !InstancedLootMenus.isLootCandidate(container) || player.isShiftKeyDown()) return true;
+            player.sendSystemMessage(Component.literal("Hold Shift to break this loot container.").withStyle(ChatFormatting.RED));
             return false;
         });
 

@@ -509,7 +509,8 @@ public final class ClaimsManager {
         if (block instanceof ButtonBlock || block instanceof LeverBlock) return CONTROLS;
         if (block instanceof DoorBlock || block instanceof TrapDoorBlock || block instanceof FenceGateBlock) return DOORS;
         if (block instanceof AbstractBedBlock) return BEDS;
-        if (block instanceof EnderChestBlock || level.getBlockEntity(pos) instanceof Container) return CONTAINERS;
+        if (block instanceof EnderChestBlock) return OTHER_BLOCKS;
+        if (level.getBlockEntity(pos) instanceof Container) return CONTAINERS;
         return state.getMenuProvider(level, pos) != null ? OTHER_BLOCKS : PLACE;
     }
 

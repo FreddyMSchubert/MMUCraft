@@ -2,11 +2,11 @@ Advent Calendar Plan
 
 - 1 - buncha fashion books on the same day christmas cosmetics release, christmas cookies, christmas just a week away music disc, 3 Streak Increase
 - 2 - christmas tree decoblock, snowman deco block 50 dabloons
-- 3 - buncha present mini blocks, stockings deco blocks - 2 Streak Increase
+- 3 - buncha present mini blocks - 2 Streak Increase
 - 4 - Snowball Machine Gun, a buncha snowballs
 - 5 - christmas cookies, mince pies, gingerbread man - 3 Streak Increase
 - 6 - Saint Nicholas Day - Explanatory book & either coal + 1 dabloon or cookies + 50 dabloons
-- 7 - 2 sniffer eggs, moss and sniffer flower stuff - 2 Streak Increase
+- 7 - 2 sniffer eggs, moss and sniffer flower stuff, stockings deco blocks - 2 Streak Increase
 - 8 - infinity + mending bow
 - 9 - 64 bundles stacked inside each other (not next to each other, inside each other recursively), with the final one containing one beetroot and a book that says “blink and youre a noob” - 2 Streak Increase
 - 10 - Buncha Gold, Raw and smelted, golden apples, golden carrots, god apple, carol of the bells music disc

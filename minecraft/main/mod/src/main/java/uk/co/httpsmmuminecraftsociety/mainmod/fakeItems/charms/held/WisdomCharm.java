@@ -34,6 +34,7 @@ import java.nio.file.Path;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -102,7 +103,9 @@ public final class WisdomCharm implements UseCallbackCharm {
                 Filterable.passThrough("Book of Wisdom"),
                 "",
                 0,
-                List.of(Filterable.passThrough(Component.literal(source.get(index)))),
+                splitPages(source.get(index)).stream()
+                        .map(page -> Filterable.passThrough((Component) Component.literal(page)))
+                        .toList(),
                 true
         ));
 
@@ -112,6 +115,10 @@ public final class WisdomCharm implements UseCallbackCharm {
         player.connection.send(new ClientboundOpenBookPacket(InteractionHand.MAIN_HAND));
         player.connection.send(new ClientboundSetPlayerInventoryPacket(selectedSlot, realStack));
         return InteractionResult.SUCCESS;
+    }
+
+    static List<String> splitPages(String quote) {
+        return Arrays.stream(quote.split("\\|", -1)).limit(100).toList();
     }
 
     private synchronized void refreshZenQuotes() {

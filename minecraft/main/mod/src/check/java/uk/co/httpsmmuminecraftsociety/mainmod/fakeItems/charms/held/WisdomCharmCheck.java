@@ -2,6 +2,8 @@ package uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.held;
 
 import com.google.gson.JsonParseException;
 
+import java.util.List;
+
 public final class WisdomCharmCheck {
     private WisdomCharmCheck() {}
 
@@ -12,6 +14,9 @@ public final class WisdomCharmCheck {
                 """);
         assert quotes.size() == 1;
         assert quotes.getFirst().equals("Keep going.");
+        assert WisdomCharm.splitPages("First|Second|Third").equals(List.of("First", "Second", "Third"));
+        assert WisdomCharm.splitPages("First||Third").equals(List.of("First", "", "Third"));
+        assert WisdomCharm.splitPages("One page\n\nNew paragraph").equals(List.of("One page\n\nNew paragraph"));
 
         try {
             WisdomCharm.parseZenQuotes("[{\"q\":\"Too many requests\"}]");

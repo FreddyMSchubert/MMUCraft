@@ -52,7 +52,7 @@ public final class Sleds {
     private static final Map<UUID, MotionState> MOTION = new HashMap<>();
     private static final double WALK_SPEED = 0.215D;
     private static final double TRAVEL_SPEED = 0.35D;
-    private static final double MAX_SPEED = 1.0D;
+    private static final double MAX_SPEED = 0.75D;
     private static final int TRAVEL_TICKS = 400;
     private static final int SNOW_EDGE_TICKS = 6;
 
@@ -70,8 +70,6 @@ public final class Sleds {
         int rampAge;
         int launchCooldown;
         int stepCooldown;
-        int dropGap;
-        int dropChain;
         int travelTicks;
     }
 
@@ -173,7 +171,6 @@ public final class Sleds {
             boolean recentlyStepped = state.stepCooldown > 0;
             if (recentlyStepped) state.stepCooldown--;
             if (state.launchCooldown > 0) state.launchCooldown--;
-            if (state.dropGap > 0) state.dropGap--;
             if (state.travelTicks > 0) state.travelTicks--;
             boolean snow = onSnow(level, boat);
             if (snow) {
@@ -189,15 +186,13 @@ public final class Sleds {
             Vec3 horizontal = new Vec3(movement.x, 0.0D, movement.z);
             double rise = Math.max(0.0D, movement.y);
             double drop = Math.max(0.0D, -movement.y);
-            if (drop > 0.04D && state.snowFlight) {
-                state.dropChain = state.dropGap > 0 ? Math.min(6, state.dropChain + 1) : 1;
-                state.dropGap = 16;
-                state.speed = Math.min(MAX_SPEED, state.speed + dropGain(drop, state.dropChain));
+            if (drop > 0.04D && state.snowFlight && !recentlyStepped) {
+                state.speed = Math.min(MAX_SPEED, state.speed + dropGain(drop));
                 state.recentDrop += drop;
                 if (state.recentDrop >= 0.4D) state.travelTicks = TRAVEL_TICKS;
             }
             state.recentDrop = Math.max(0.0D, state.recentDrop - 0.02D);
-            if (rise > 0.04D && snow && !recentlyStepped) {
+            if (rise > 0.04D && snow) {
                 state.speed = Math.max(WALK_SPEED, state.speed - climbCost(rise));
                 state.rampRise += rise;
                 state.rampSteps++;
@@ -216,8 +211,8 @@ public final class Sleds {
             boolean forwardInput = boat.getPaddleState(0) && boat.getPaddleState(1);
             double yaw = Math.toRadians(boat.getYRot());
             Vec3 forward = new Vec3(-Math.sin(yaw), 0.0D, Math.cos(yaw));
-            boolean stepped = forwardInput && stepUp(level, boat, rider, forward, horizontal.length(), state);
-
+            boolean stepped = forwardInput && rise < 0.05D
+                    && stepUp(level, boat, rider, forward, horizontal.length(), state);
             boolean airborne = !boat.onGround();
             boolean active = snow || airborne && state.snowFlight || stepped;
             if (!active || !forwardInput && !airborne) continue;
@@ -233,7 +228,7 @@ public final class Sleds {
             double launchVelocity = Double.NaN;
             double grade = state.rampRise / Math.max(state.rampRun, 0.01D);
             if (airborne && !snow && drop > 0.02D && state.snowEdgeTicks > 0
-                    && state.launchCooldown == 0 && !recentlyStepped && !stepped && forwardInput
+                    && state.launchCooldown == 0 && forwardInput
                     && horizontal.length() > 0.12D && state.rampSteps >= 3
                     && state.rampRise >= 1.25D && state.rampRun >= 2.0D && grade <= 0.9D) {
                 launchVelocity = Math.min(0.18D, 0.10D + state.speed * grade * 0.08D);
@@ -252,7 +247,8 @@ public final class Sleds {
                     || Math.abs(horizontal.length() - state.speed) > 0.015D
                     || horizontal.normalize().dot(state.heading) < 0.99D) {
                 double vertical = Double.isNaN(launchVelocity)
-                        ? airborne ? movement.y - 0.04D : boat.getDeltaMovement().y : launchVelocity;
+                        ? stepped ? 0.0D : airborne ? movement.y - 0.04D : boat.getDeltaMovement().y
+                        : launchVelocity;
                 boat.setDeltaMovement(velocity.x, vertical, velocity.z);
                 rider.connection.send(new ClientboundSetEntityMotionPacket(boat));
             }
@@ -265,8 +261,8 @@ public final class Sleds {
                 : Math.min(target, speed + 0.006D));
     }
 
-    static double dropGain(double drop, int chain) {
-        return drop * (0.055D + 0.015D * Math.min(chain, 4));
+    static double dropGain(double drop) {
+        return drop * 0.09D;
     }
 
     static double climbCost(double rise) {
@@ -291,30 +287,26 @@ public final class Sleds {
 
     private static boolean stepUp(ServerLevel level, Boat boat, ServerPlayer rider, Vec3 forward,
                                   double horizontalSpeed, MotionState state) {
-        if (state.stepCooldown > 0) return false;
         AABB box = boat.getBoundingBox();
-        if (level.noBlockCollision(boat, box.move(0.0D, -0.45D, 0.0D))) return false;
-        Vec3 probe = forward.scale(Math.min(0.9D, Math.max(0.35D, horizontalSpeed * 1.5D + 0.15D)));
+        if (level.noBlockCollision(boat, box.move(0.0D, -0.1D, 0.0D))) return false;
+        Vec3 probe = forward.scale(Math.min(0.6D, Math.max(0.35D, horizontalSpeed)));
         if (level.noBlockCollision(boat, box.move(probe))) return false;
-        for (int tenth = 1; tenth <= 12; tenth++) {
-            double height = tenth / 10.0D;
-            if (!level.noCollision(boat, box.move(0.0D, height, 0.0D))
-                    || !level.noCollision(boat, box.move(probe.x, height, probe.z))) continue;
-            double oldY = boat.getY();
-            boat.move(MoverType.SELF, new Vec3(0.0D, height, 0.0D));
-            if (boat.getY() > oldY + height - 0.02D) {
-                state.lastPosition = boat.position();
-                state.speed = Math.max(WALK_SPEED, state.speed - climbCost(height));
-                state.rampRise += height;
-                state.rampSteps++;
-                state.rampAge = 0;
-                state.stepCooldown = 1;
-                rider.connection.send(ClientboundMoveVehiclePacket.fromEntity(boat));
-                return true;
-            }
-            return false;
-        }
-        return false;
+
+        Vec3 before = boat.position();
+        // A ridden boat uses client movement, so its normal server tick does not run this collision step.
+        boat.move(MoverType.SELF, probe.add(0.0D, -0.1D, 0.0D));
+        if (boat.getY() < before.y + 0.05D
+                || boat.position().subtract(before).horizontalDistanceSqr() < 0.0025D) return false;
+        double rise = boat.getY() - before.y;
+        state.lastPosition = boat.position();
+        state.speed = Math.max(WALK_SPEED, state.speed - climbCost(rise));
+        state.rampRise += rise;
+        state.rampRun += boat.position().subtract(before).horizontalDistance();
+        state.rampSteps++;
+        state.rampAge = 0;
+        state.stepCooldown = 2;
+        rider.connection.send(ClientboundMoveVehiclePacket.fromEntity(boat));
+        return true;
     }
 
     private static Display.ItemDisplay attachedDisplay(Boat boat) {

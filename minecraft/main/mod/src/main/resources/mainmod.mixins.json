@@ -86,6 +86,7 @@
 		"SnowballMachineGunMixin",
 		"SledBoatDropMixin",
 		"SledBoatRemoveMixin",
+		"SledBoatStepMixin",
 		"particleTrails.FireworkParticles",
 		"particleTrails.PlayerParticles",
 		"particleTrails.TrailTooltip",

@@ -10,6 +10,8 @@ tags:
 - snow
 - present
 - gift
+tips:
+- You can create presents with anything wrapped inside them!
 ====
 
 # Christmas

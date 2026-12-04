@@ -41,6 +41,7 @@ import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.equipment.trim.TrimMaterial;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import uk.co.httpsmmuminecraftsociety.mainmod.dataget.DataLoader;
@@ -220,6 +221,12 @@ public class MainMod implements ModInitializer {
         ServerPlayerEvents.COPY_FROM.register(SoulboundEnchantment::onCopyFrom);
         LootTableEvents.MODIFY_DROPS.register(LootTableModifiers::onModifyDrops);
         DefaultItemComponentEvents.MODIFY.register(FoodModifier::onDefaultItemComponentsModify);
+        DefaultItemComponentEvents.MODIFY.register(context -> context.modify(Items.STICK, (builder, registries, item) -> {
+            ResourceKey<TrimMaterial> rainbow = ResourceKey.create(
+                    Registries.TRIM_MATERIAL, Identifier.fromNamespaceAndPath(MOD_ID, "rainbow"));
+            builder.set(DataComponents.PROVIDES_TRIM_MATERIAL,
+                    registries.lookupOrThrow(Registries.TRIM_MATERIAL).getOrThrow(rainbow));
+        }));
         DefaultItemComponentEvents.MODIFY.register(context -> context.modify(
                 List.of(Items.MAP, Items.FILLED_MAP),
                 (builder, item) -> builder.set(DataComponents.LORE, SmallMaps.defaultLore())
@@ -295,7 +302,7 @@ public class MainMod implements ModInitializer {
             level.getGameRules().set(GameRules.MAX_MINECART_SPEED, PerformanceSettings.DEFAULT_MINECART_SPEED_BPS, server);
             // level.getGameRules().set(GameRules.REDUCED_DEBUG_INFO, true, server);
             level.getGameRules().set(GameRules.SPAWN_PHANTOMS, false, server);
-            level.getGameRules().set(GameRules.MAX_ENTITY_CRAMMING, 11, server);
+            level.getGameRules().set(GameRules.MAX_ENTITY_CRAMMING, 0, server);
         }
     }
 

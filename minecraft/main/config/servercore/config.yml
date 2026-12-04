@@ -1,7 +1,7 @@
-# Adjust chunk ticking, mob spawning, and player distances to server load.
+# Adjust chunk ticking and player distances to server load.
 features:
     lobotomize-villagers:
-        enabled: true
+        enabled: false
         tick-interval: 20
 
 dynamic:
@@ -9,94 +9,38 @@ dynamic:
     target-mspt: 35
     default-values:
         MOBCAP_PERCENTAGE: 100
-        CHUNK_TICK_DISTANCE: 5
-        SIMULATION_DISTANCE: 6
-        VIEW_DISTANCE: 10
+        CHUNK_TICK_DISTANCE: 32
+        SIMULATION_DISTANCE: 10
+        VIEW_DISTANCE: 16
     dynamic-settings:
-        - setting: 'CHUNK_TICK_DISTANCE'
-          max: 5
-          min: 3
-          increment: 1
-          interval: 15
-        - setting: 'MOBCAP_PERCENTAGE'
-          max: 100
-          min: 60
-          increment: 10
-          interval: 15
         - setting: 'SIMULATION_DISTANCE'
-          max: 10
-          min: 6
-          increment: 1
-          interval: 15
-        - setting: 'CHUNK_TICK_DISTANCE'
-          max: 3
-          min: 2
-          increment: 1
-          interval: 15
-        - setting: 'MOBCAP_PERCENTAGE'
-          max: 60
-          min: 40
-          increment: 10
-          interval: 15
-        - setting: 'SIMULATION_DISTANCE'
-          max: 6
+          max: 32
           min: 2
           increment: 1
           interval: 15
         - setting: 'VIEW_DISTANCE'
-          max: 16
+          max: 32
           min: 5
           increment: 1
-          interval: 60
+          interval: 15
 
 breeding-cap:
-    enabled: true
+    enabled: false
     villagers:
-        limit: 32
+        limit: -1
         range: 64
         unlimited-height: false
     animals:
-        limit: 32
+        limit: -1
         range: 64
         unlimited-height: false
     happy-ghasts:
-        limit: 32
+        limit: -1
         range: 64
         unlimited-height: false
 
-mob-spawning:
-    categories:
-        - category: 'MONSTER'
-          mobcap: 56
-          spawn-interval: 1
-          despawn-distance: 128
-        - category: 'CREATURE'
-          mobcap: 8
-          spawn-interval: 400
-          despawn-distance: 128
-        - category: 'AMBIENT'
-          mobcap: 12
-          spawn-interval: 1
-          despawn-distance: 128
-        - category: 'AXOLOTLS'
-          mobcap: 4
-          spawn-interval: 1
-          despawn-distance: 128
-        - category: 'UNDERGROUND_WATER_CREATURE'
-          mobcap: 4
-          spawn-interval: 1
-          despawn-distance: 128
-        - category: 'WATER_CREATURE'
-          mobcap: 4
-          spawn-interval: 1
-          despawn-distance: 128
-        - category: 'WATER_AMBIENT'
-          mobcap: 16
-          spawn-interval: 1
-          despawn-distance: 64
-
 activation-range:
-    enabled: true
+    enabled: false
     use-vertical-range: true
     excluded-entity-types:
         - 'minecraft:ghast'

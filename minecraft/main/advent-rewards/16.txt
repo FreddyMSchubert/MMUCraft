@@ -1,4 +1,1 @@
-# Amethyst
-{item:{id:"minecraft:budding_amethyst",count:10}}
-{item:{id:"minecraft:amethyst_shard",count:32}}
-{item:{id:"minecraft:amethyst_block",count:16}}
+{item:{components:{"minecraft:custom_data":{mainmod_present_contents_v1:[{item:{count:32,id:"minecraft:amethyst_shard"}},{item:{count:64,id:"minecraft:tinted_glass"}},{item:{count:64,id:"minecraft:amethyst_block"}},{item:{count:12,id:"minecraft:small_amethyst_bud"}},{item:{count:12,id:"minecraft:medium_amethyst_bud"}},{item:{count:12,id:"minecraft:large_amethyst_bud"}},{item:{count:16,id:"minecraft:amethyst_cluster"}},{item:{count:16,id:"minecraft:budding_amethyst"}}]},"minecraft:custom_model_data":{strings:["present-black"]},"minecraft:custom_name":{italic:0b,text:"Black Present"},"minecraft:lore":[{italic:0b,text:"Right-click after placing to open."},{color:"gray",italic:0b,text:"Placeable"}],"minecraft:max_stack_size":1,"minecraft:rarity":"common"},count:1,id:"minecraft:repeating_command_block"}}

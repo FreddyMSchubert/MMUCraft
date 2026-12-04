@@ -1,6 +1,7 @@
 package uk.co.httpsmmuminecraftsociety.mainmod.grpc;
 
 import com.google.gson.JsonParser;
+import org.apache.commons.lang3.math.Fraction;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
@@ -201,21 +202,30 @@ public final class AdventRewardFilesCheck {
         assert contents != null && contents.nonEmptyItemCopyStream().count() == 1
                 : path + ": backpack must contain one bundle";
         gift = contents.nonEmptyItemCopyStream().findFirst().orElseThrow();
-        for (int i = 0; i < 3; i++) {
-            assert gift.is(Items.BUNDLE) : path + ": missing bundle " + (i + 1);
+        BundleContents outerBundle = gift.get(DataComponents.BUNDLE_CONTENTS);
+        assert outerBundle != null : path + ": missing outer bundle";
+        Fraction weight = outerBundle.weight().getOrThrow();
+        assert weight.compareTo(Fraction.ONE) <= 0
+                && weight.add(Fraction.getFraction(1, 16)).compareTo(Fraction.ONE) > 0
+                : path + ": bundle chain is not the maximum legal depth";
+        for (int i = 0; i < 15; i++) {
+            String color = colors.get(i).replace('-', '_');
+            Item expected = BuiltInRegistries.ITEM.getValue(Identifier.parse("minecraft:" + color + "_bundle"));
+            assert gift.is(expected) : path + ": missing " + color + " bundle";
             BundleContents bundle = gift.get(DataComponents.BUNDLE_CONTENTS);
             assert bundle != null : path + ": empty bundle " + (i + 1);
             List<ItemStack> nested = bundle.itemCopies().toList();
-            if (i < 2) {
+            if (i < 14) {
                 assert nested.size() == 1 : path + ": bundle " + (i + 1) + " must contain one bundle";
                 gift = nested.getFirst();
             } else {
-                assert nested.size() == 2 && nested.stream().anyMatch(stack -> stack.is(Items.BEETROOT)
-                        && stack.getCount() == 1) : path + ": missing beetroot";
+                assert nested.size() == 2 && nested.stream().anyMatch(stack -> stack.is(Items.BEETROOT_SEEDS)
+                        && stack.getCount() == 1) : path + ": missing beetroot seeds";
                 ItemStack book = nested.stream().filter(stack -> stack.is(Items.WRITTEN_BOOK))
                         .findFirst().orElseThrow();
                 var written = book.get(DataComponents.WRITTEN_BOOK_CONTENT);
                 assert written != null && written.author().equals("MMU_Admin")
+                        && written.title().raw().equals("README")
                         && written.pages().size() == 1
                         && written.pages().getFirst().raw().getString().equals("BLINK AND YOU'RE A NOOB!")
                         : path + ": incorrect signed book";

@@ -14,8 +14,8 @@ Advent Calendar Plan
 - 12 ✅ - Advent Banhammer
 - 13 ✅ - Magic Day: Magic dust, buncha lapis & some enchanted books from dnt maybe - 3 Streak Increase
 - 14 ❌ - Sleigh
-- 15 ❌ - full xp phial, some random xp bottles, 2 Streak Increase
-- 16 ❌ - 10 budding amethyst & a buncha amethyst in general
+- 15 ✅ - full xp phial, some random xp bottles, 2 Streak Increase
+- 16 ✅ - 10 budding amethyst & a buncha amethyst in general
 - 17 ❌ - 3 shulker spawn eggs, 2 Steak Increase
 - 18 ❌ - Silent Night Music Disc, Luck of the sea 4 fishing rod, one of all the higher chance foods, 5 magic dust
 - 19 ❌ - Book of Wisdom, 2 Streak Increase

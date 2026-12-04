@@ -1,0 +1,34 @@
+{
+	"title": "Tree Cookie",
+	"id": "tree-cookie",
+	"modelType": "basic-3d",
+	"rarity": "common",
+	"maxStackSize": 16,
+	"tooltips": [],
+	"consumable": {
+		"isDrink": false,
+		"consumeSeconds": 1.6,
+		"canAlwaysEat": false,
+		"hungerBars": 2,
+		"saturationBars": 0.4,
+		"directHearts": 0,
+		"useRemainderItem": "",
+		"effects": []
+	},
+	"craftable": {
+		"recipes": [
+			{
+				"id": "decoration/tree-cookie",
+				"type": "mainmod:fake_crafting_shapeless",
+				"ingredients": [
+					"minecraft:cookie",
+					"minecraft:spruce_sapling"
+				],
+				"result": {
+					"stack": "mainmod:tree-cookie",
+					"count": 1
+				}
+			}
+		]
+	}
+}

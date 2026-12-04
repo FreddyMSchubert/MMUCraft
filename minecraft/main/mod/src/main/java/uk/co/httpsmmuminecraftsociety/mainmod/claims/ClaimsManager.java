@@ -40,6 +40,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractBedBlock;
 import net.minecraft.world.level.block.BaseFireBlock;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.EnderChestBlock;
@@ -243,6 +244,15 @@ public final class ClaimsManager {
     public static void endControlActivation() {
         PlayerAction action = ACTORS.get().peek();
         if (action != null && action.controlDepth > 0) action.controlDepth--;
+    }
+
+    public static boolean beginEndPortalActivation(Player player, Level level, BlockPos pos) {
+        PlayerAction action = ACTORS.get().peek();
+        if (!(player instanceof ServerPlayer serverPlayer) || action == null || action.player != serverPlayer
+                || !level.getBlockState(pos).is(Blocks.END_PORTAL_FRAME)
+                || !canPerform(serverPlayer, level, pos, PLACE)) return false;
+        action.controlDepth++;
+        return true;
     }
 
     public static void beginRailPowerUpdate(Level level, BlockPos pos, BlockState currentState, BlockState expectedState) {

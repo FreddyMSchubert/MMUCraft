@@ -1,0 +1,35 @@
+{
+	"title": "Candy Cane",
+	"id": "candy-cane",
+	"modelType": "basic-3d",
+	"rarity": "common",
+	"maxStackSize": 16,
+	"tooltips": [],
+	"consumable": {
+		"isDrink": false,
+		"consumeSeconds": 1.6,
+		"canAlwaysEat": false,
+		"hungerBars": 2,
+		"saturationBars": 0.4,
+		"directHearts": 0,
+		"useRemainderItem": "",
+		"effects": []
+	},
+	"craftable": {
+		"recipes": [
+			{
+				"id": "decoration/candy-cane",
+				"type": "mainmod:fake_crafting_shapeless",
+				"ingredients": [
+					"minecraft:sugar",
+					"minecraft:red_dye",
+					"minecraft:white_dye"
+				],
+				"result": {
+					"stack": "mainmod:candy-cane",
+					"count": 1
+				}
+			}
+		]
+	}
+}

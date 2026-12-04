@@ -2,6 +2,7 @@ package uk.co.httpsmmuminecraftsociety.mainmod.grpc;
 
 import com.google.gson.JsonParser;
 import net.minecraft.SharedConstants;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.registries.VanillaRegistries;
@@ -17,6 +18,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ItemContainerContents;
+import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.held.BackpackCharm;
 import uk.co.httpsmmuminecraftsociety.mainmod.miniblocks.MiniBlockCatalog;
 
 import java.nio.file.Files;
@@ -91,8 +93,11 @@ public final class AdventRewardFilesCheck {
             int stacks = 0;
             List<String> lines = Files.readAllLines(path);
             if (day == 6) {
-                assert lines.contains("@or") && lines.contains("@fake coin-1 1")
-                        && lines.contains("@fake coin-50 1") : path + ": missing 50/50 rewards";
+                var reward = AdventRewardFiles.read(path, registries, day);
+                assert lines.contains("@or") && reward.items().size() == 1
+                        && reward.alternateItems().size() == 1
+                        && !ItemStack.matches(reward.items().getFirst(), reward.alternateItems().getFirst())
+                        : path + ": missing two distinct rewards";
             }
             for (String raw : lines) {
                 String line = raw.trim();
@@ -109,6 +114,7 @@ public final class AdventRewardFilesCheck {
                 } else {
                     ItemStack item = AdventRewardFiles.parse(line, registries);
                     assert !item.isEmpty() : path;
+                    if (day == 9) assertDay9(path, item, registries);
                     var model = item.get(DataComponents.CUSTOM_MODEL_DATA);
                     if (model != null && !model.strings().isEmpty()
                             && model.strings().getFirst().startsWith("present-")) {
@@ -162,8 +168,59 @@ public final class AdventRewardFilesCheck {
             }
             assert stacks > 0 && stacks <= 27 : path + " has " + stacks + " stacks";
             if (day == 3) assert stacks == 1 : path + " must deliver one Deco Pack";
+            if (day == 9) assert stacks == 1 : path + " must deliver one nested present";
         }
         System.out.println("Advent reward round trip and 24 seed files passed.");
+    }
+
+    private static void assertDay9(Path path, ItemStack gift, HolderLookup.Provider registries) throws Exception {
+        List<String> colors = List.of("red", "orange", "yellow", "lime", "green", "cyan",
+                "light-blue", "blue", "purple", "magenta", "pink", "brown", "white",
+                "light-gray", "gray", "black");
+        assert ItemStack.matches(gift, AdventRewardFiles.parse(AdventRewardFiles.serialize(gift, registries), registries))
+                : path + ": nested reward failed round trip";
+        for (String color : colors) {
+            var model = gift.get(DataComponents.CUSTOM_MODEL_DATA);
+            assert gift.is(Items.REPEATING_COMMAND_BLOCK) && model != null
+                    && model.strings().equals(List.of("present-" + color)) : path + ": missing " + color + " present";
+            var entries = gift.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
+                    .copyTag().getListOrEmpty("mainmod_present_contents_v1");
+            assert entries.size() == 1 && entries.getFirst() instanceof CompoundTag
+                    : path + ": invalid " + color + " present contents";
+            gift = ((CompoundTag) entries.getFirst()).read("item", ItemStack.CODEC,
+                    RegistryOps.create(NbtOps.INSTANCE, registries)).orElseThrow();
+        }
+        assert gift.is(Items.SHULKER_BOX) : path + ": missing shulker box";
+        var contents = gift.get(DataComponents.CONTAINER);
+        assert contents != null && contents.nonEmptyItemCopyStream().count() == 1
+                : path + ": shulker box must contain one backpack";
+        gift = contents.nonEmptyItemCopyStream().findFirst().orElseThrow();
+        assert BackpackCharm.isTier(gift, BackpackCharm.Tier.LEATHER)
+                : path + ": missing leather backpack";
+        contents = gift.get(DataComponents.CONTAINER);
+        assert contents != null && contents.nonEmptyItemCopyStream().count() == 1
+                : path + ": backpack must contain one bundle";
+        gift = contents.nonEmptyItemCopyStream().findFirst().orElseThrow();
+        for (int i = 0; i < 3; i++) {
+            assert gift.is(Items.BUNDLE) : path + ": missing bundle " + (i + 1);
+            BundleContents bundle = gift.get(DataComponents.BUNDLE_CONTENTS);
+            assert bundle != null : path + ": empty bundle " + (i + 1);
+            List<ItemStack> nested = bundle.itemCopies().toList();
+            if (i < 2) {
+                assert nested.size() == 1 : path + ": bundle " + (i + 1) + " must contain one bundle";
+                gift = nested.getFirst();
+            } else {
+                assert nested.size() == 2 && nested.stream().anyMatch(stack -> stack.is(Items.BEETROOT)
+                        && stack.getCount() == 1) : path + ": missing beetroot";
+                ItemStack book = nested.stream().filter(stack -> stack.is(Items.WRITTEN_BOOK))
+                        .findFirst().orElseThrow();
+                var written = book.get(DataComponents.WRITTEN_BOOK_CONTENT);
+                assert written != null && written.author().equals("MMU_Admin")
+                        && written.pages().size() == 1
+                        && written.pages().getFirst().raw().getString().equals("BLINK AND YOU'RE A NOOB!")
+                        : path + ": incorrect signed book";
+            }
+        }
     }
 
     private static void assertBundle(Path path, ItemStack actual, String itemId, String name, List<String> ids) {

@@ -1,7 +1,1 @@
-# Golden feast
-{item:{id:"minecraft:gold_ingot",count:16}}
-{item:{id:"minecraft:raw_gold",count:16}}
-{item:{id:"minecraft:golden_apple",count:4}}
-{item:{id:"minecraft:golden_carrot",count:16}}
-{item:{id:"minecraft:enchanted_golden_apple",count:1}}
-@fake disc-carol-of-the-bells 1
+{item:{components:{"minecraft:custom_data":{mainmod_present_contents_v1:[{item:{count:16,id:"minecraft:raw_gold"}},{item:{count:4,id:"minecraft:raw_gold_block"}},{item:{count:64,id:"minecraft:gold_nugget"}},{item:{count:4,id:"minecraft:gold_block"}},{item:{count:6,id:"minecraft:golden_apple"}},{item:{count:64,id:"minecraft:golden_carrot"}},{item:{count:1,id:"minecraft:enchanted_golden_apple"}},{item:{components:{"minecraft:custom_model_data":{strings:["disc-carol-of-the-bells"]},"minecraft:custom_name":{italic:0b,text:"Music Disc"},"minecraft:jukebox_playable":"mainmod:carol_of_the_bells","minecraft:max_stack_size":1},count:1,id:"minecraft:heart_of_the_sea"}}]},"minecraft:custom_model_data":{strings:["present-yellow"]},"minecraft:custom_name":{italic:0b,text:"Yellow Present"},"minecraft:lore":[{italic:0b,text:"Right-click after placing to open."},{color:"gray",italic:0b,text:"Placeable"}],"minecraft:max_stack_size":1,"minecraft:rarity":"common"},count:1,id:"minecraft:repeating_command_block"}}

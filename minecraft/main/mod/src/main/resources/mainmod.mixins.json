@@ -76,6 +76,7 @@
 		"advancementDabloons.PlayerAdvancementsAccessor",
 		"advancementDabloons.PlayerAdvancementMoney",
 		"XPOrbMendVitality",
+		"PlayerXpMendVitality",
 		"ReapingGloveDropMixin",
 		"ThickSocksPowderSnowMixin",
 		"GoopHandMobKnockbackMixin",

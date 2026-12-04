@@ -176,6 +176,7 @@
 .adventScene {
 	position: relative;
 	overflow-x: auto;
+	overflow-y: hidden;
 	border: 4px solid #162332;
 	border-radius: 8px;
 	background: linear-gradient(#68bce7 0%, #b1e7fb 31%, #dbeefa 32%, #4e6171 100%);

@@ -22,5 +22,5 @@ Advent Calendar Plan
 - 20 ❌ - Mulled Wine, some grapes, fish and chips, 50 dabloons, shop buying day
 - 21 ❌ - Mistletoe, a buncha sweet berries, different cookies, 10 Streak Increase
 - 22 ❌ - buncha fashion / magic / knowledge books, bookshelves, books, book miniblocks
-- 23 ❌ - Pym Disks recipe knowledge, 2 Streak Increase
+- 23 ❌ - Alice Baubles (Pym Disks) (Like Alice in Wonderland) recipe knowledge, 2 Streak Increase
 - 24 ❌ - Bundle of Cookies & Milk

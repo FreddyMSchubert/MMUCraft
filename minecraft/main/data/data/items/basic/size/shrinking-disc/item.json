@@ -1,22 +1,23 @@
 {
-	"title": "Shrinking Disc",
-	"id": "shrinking-disc",
-	"modelType": "basic",
+	"title": "Shrinking Bauble",
+	"id": "shrinking-bauble",
+	"modelType": "basic-3d",
 	"rarity": "uncommon",
 	"maxStackSize": 64,
 	"tooltips": ["Throw at a mob to halve its size. A wall hit can catch a mob beside it."],
 	"craftable": {
 		"recipes": [
 			{
-				"id": "shrinking-disc",
+				"id": "shrinking-bauble",
 				"type": "mainmod:fake_crafting_shapeless",
 				"gameplayToggle": "unreleased",
 				"ingredients": [
 					"minecraft:dragon_breath",
 					"minecraft:diamond",
-					"minecraft:redstone"
+					"minecraft:redstone",
+					"minecraft:glass"
 				],
-				"result": { "stack": "mainmod:shrinking-disc", "count": 4 }
+				"result": { "stack": "mainmod:shrinking-bauble", "count": 4 }
 			}
 		]
 	}

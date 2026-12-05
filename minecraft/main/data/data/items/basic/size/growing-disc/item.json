@@ -1,22 +1,23 @@
 {
-	"title": "Growing Disc",
-	"id": "growing-disc",
-	"modelType": "basic",
+	"title": "Growing Bauble",
+	"id": "growing-bauble",
+	"modelType": "basic-3d",
 	"rarity": "uncommon",
 	"maxStackSize": 64,
 	"tooltips": ["Throw at a mob to double its size. A wall hit can catch a mob beside it."],
 	"craftable": {
 		"recipes": [
 			{
-				"id": "growing-disc",
+				"id": "growing-bauble",
 				"type": "mainmod:fake_crafting_shapeless",
 				"gameplayToggle": "unreleased",
 				"ingredients": [
 					"minecraft:dragon_breath",
 					"minecraft:diamond",
-					"minecraft:lapis_lazuli"
+					"minecraft:lapis_lazuli",
+					"minecraft:glass"
 				],
-				"result": { "stack": "mainmod:growing-disc", "count": 4 }
+				"result": { "stack": "mainmod:growing-bauble", "count": 4 }
 			}
 		]
 	}

@@ -10,7 +10,6 @@
 			{
 				"id": "wrapping-paper/brown",
 				"type": "mainmod:fake_crafting_shapeless",
-				"gameplayToggle": "unreleased",
 				"ingredients": ["minecraft:paper", "minecraft:brown_dye"],
 				"result": {
 					"stack": "mainmod:wrapping-paper-brown",

@@ -10,7 +10,6 @@
 			{
 				"id": "wrapping-paper/white",
 				"type": "mainmod:fake_crafting_shapeless",
-				"gameplayToggle": "unreleased",
 				"ingredients": ["minecraft:paper", "minecraft:white_dye"],
 				"result": {
 					"stack": "mainmod:wrapping-paper-white",

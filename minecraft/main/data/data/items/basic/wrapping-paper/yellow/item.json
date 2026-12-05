@@ -10,7 +10,6 @@
 			{
 				"id": "wrapping-paper/yellow",
 				"type": "mainmod:fake_crafting_shapeless",
-				"gameplayToggle": "unreleased",
 				"ingredients": ["minecraft:paper", "minecraft:yellow_dye"],
 				"result": {
 					"stack": "mainmod:wrapping-paper-yellow",

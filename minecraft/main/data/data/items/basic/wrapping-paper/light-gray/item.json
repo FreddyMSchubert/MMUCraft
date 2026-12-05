@@ -10,7 +10,6 @@
 			{
 				"id": "wrapping-paper/light-gray",
 				"type": "mainmod:fake_crafting_shapeless",
-				"gameplayToggle": "unreleased",
 				"ingredients": ["minecraft:paper", "minecraft:light_gray_dye"],
 				"result": {
 					"stack": "mainmod:wrapping-paper-light-gray",

@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
-const { londonDate } = require('../services/api/dist/advent/advent.service');
+const { AdventService, londonDate } = require('../services/api/dist/advent/advent.service');
 const { londonAdventDay } = require('../services/web/src/lib/advent.ts');
 
 test('Advent day changes at 4am in London', () => {
@@ -17,4 +17,26 @@ test('Advent day changes at 4am in London', () => {
 		assert.deepEqual(londonDate(now), expectedDate, instant);
 		assert.equal(londonAdventDay(now), expectedDay, instant);
 	}
+});
+
+test('December 6 gift preview does not reveal the odds', async (t) => {
+	t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-06T12:00:00Z') });
+	const service = new AdventService(
+		null,
+		{
+			gameplay: async () => ({
+				rewards: [
+					{ day: 5, title: 'Day 5', note: 'A known gift.' },
+					{ day: 6, title: 'Day 6', note: '50% chance of one gift or another.' },
+				],
+			}),
+		},
+		null,
+	);
+	assert.deepEqual(await service.getRewardPreview(6), { day: 6, title: 'Day 6', note: '' });
+	assert.deepEqual(await service.getRewardPreview(5), {
+		day: 5,
+		title: 'Day 5',
+		note: 'A known gift.',
+	});
 });

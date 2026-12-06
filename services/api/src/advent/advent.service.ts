@@ -63,13 +63,12 @@ export class AdventService {
 		const result = await this.minecraft.gameplay<{
 			rewards: { day: number; title: string; note: string }[];
 		}>('GetAdventRewards', {});
-		return (
-			result.rewards.find((reward) => reward.day === day) ?? {
-				day,
-				title: `Advent Day ${day}`,
-				note: '',
-			}
-		);
+		const reward = result.rewards.find((reward) => reward.day === day) ?? {
+			day,
+			title: `Advent Day ${day}`,
+			note: '',
+		};
+		return { day, title: reward.title, note: day === 6 ? '' : reward.note };
 	}
 
 	getCalendar(user: AuthenticatedUser) {

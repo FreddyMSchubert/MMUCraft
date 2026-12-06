@@ -179,6 +179,13 @@
 	margin: 0.55rem 0 0.55rem 1rem;
 	color: var(--big-boss);
 }
+.bigBossTransition.defense {
+	margin-left: 2.5rem;
+	padding-left: 0.75rem;
+	border-left: 2px solid #b35cff70;
+	color: #b8afc3;
+	font-size: 0.9rem;
+}
 .bigBossAdmin {
 	--big-boss: #b35cff;
 	display: grid;
@@ -243,5 +250,8 @@
 	}
 	.bigBossIdentity strong {
 		font-size: 1.1rem;
+	}
+	.bigBossTransition.defense {
+		margin-left: 1.5rem;
 	}
 }

@@ -156,6 +156,7 @@ message BigBossKillRequest {
   string victim_session_id = 5;
   int64 victim_qualifying_ms = 6;
   int64 victim_reign_started_at_unix_ms = 7;
+  int64 defending_reign_started_at_unix_ms = 8;
 }
 
 message BigBossKillResponse {

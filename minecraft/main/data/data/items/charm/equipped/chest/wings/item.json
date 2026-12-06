@@ -10,8 +10,7 @@
 		"priceDabloons": 300,
 		"description": "Upgrade with an elytra, then wear it alone or combine it with a chestplate for armored flight.",
 		"unlockWeight": 15,
-		"unlockMessage": "Unlocked charm: Wings Charm. Upgrade with an elytra to fly without a chestplate.",
-		"gameplayToggle": "efficient"
+		"unlockMessage": "Unlocked charm: Wings Charm. Upgrade with an elytra to fly without a chestplate."
 	},
 	"charm": {
 		"charmId": 58,

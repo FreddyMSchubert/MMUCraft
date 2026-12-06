@@ -6,7 +6,7 @@ import {
 	OnModuleDestroy,
 	OnModuleInit,
 } from '@nestjs/common';
-import { asc, desc, eq, gt, lt, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, gt, lt, ne, sql } from 'drizzle-orm';
 import { createHmac, randomUUID } from 'node:crypto';
 import {
 	DatabaseService,
@@ -92,6 +92,7 @@ export interface BossKill {
 	victim_session_id: string;
 	victim_qualifying_ms: number;
 	victim_reign_started_at_unix_ms: number;
+	defending_reign_started_at_unix_ms: number;
 }
 
 export interface BossPlayer {
@@ -312,6 +313,27 @@ export class BigBossService implements OnModuleInit, OnModuleDestroy {
 			if (input.qualifying_ms > now - input.reign_started_at_unix_ms + 10_000)
 				throw new BadRequestException('Boss time exceeds reign length');
 			this.creditTime(state, username, input.session_id, input.qualifying_ms);
+			if (state.activity_ms < REQUIRED_MS && this.state().activity_ms >= REQUIRED_MS) {
+				void this.minecraft
+					.gameplay(
+						'BroadcastBigBossNotice',
+						{
+							previous_username: '',
+							next_username: username,
+							message: '',
+							next_private_message:
+								"You've completed today's 30 minutes outside claims as the Big Boss. It resets at 4 am London time.",
+							previous_private_message: '',
+							presence_only: true,
+						},
+						{ deadline: Date.now() + 5_000 },
+					)
+					.catch((error: unknown) => {
+						this.logger.warn(
+							`Could not notify Big Boss of daily time: ${String(error)}`,
+						);
+					});
+			}
 			this.database.connection
 				.update(bigBossState)
 				.set({
@@ -482,6 +504,22 @@ export class BigBossService implements OnModuleInit, OnModuleDestroy {
 			.where(eq(bigBossTransitions.event_id, input.event_id))
 			.get();
 		if (existing) {
+			if (existing.reason === 'defense') {
+				if (
+					existing.detail.toLowerCase() !== victim.toLowerCase() ||
+					existing.next_username?.toLowerCase() !== killer.toLowerCase()
+				)
+					throw new BadRequestException('Kill event ID was already used');
+				const current = this.state();
+				return {
+					transferred: false,
+					holder_username: current.holder_username ?? '',
+					reign_started_at_unix_ms: current.reign_started_at_unix_ms ?? 0,
+					killer_win_count: 0,
+					victim_had_kill_won_reign: false,
+					victim_total_qualifying_ms: 0,
+				};
+			}
 			if (
 				existing.reason !== 'kill' ||
 				existing.previous_username?.toLowerCase() !== victim.toLowerCase() ||
@@ -500,6 +538,22 @@ export class BigBossService implements OnModuleInit, OnModuleDestroy {
 		const now = Date.now();
 		const state = this.state();
 		const victimIsBoss = state.holder_username?.toLowerCase() === victim.toLowerCase();
+		if (
+			!victimIsBoss &&
+			state.holder_username?.toLowerCase() === killer.toLowerCase() &&
+			state.reign_started_at_unix_ms === input.defending_reign_started_at_unix_ms
+		)
+			this.database.connection
+				.insert(bigBossTransitions)
+				.values({
+					event_id: input.event_id,
+					at_unix_ms: now,
+					previous_username: null,
+					next_username: state.holder_username,
+					reason: 'defense',
+					detail: victim,
+				})
+				.run();
 		const blockedReason = victimIsBoss ? this.ineligibleReason(killer, now) : '';
 		if (!victimIsBoss || blockedReason)
 			return {
@@ -905,13 +959,17 @@ export class BigBossService implements OnModuleInit, OnModuleDestroy {
 		const newer = this.database.connection
 			.select({ atUnixMs: bigBossTransitions.at_unix_ms })
 			.from(bigBossTransitions)
-			.where(gt(bigBossTransitions.id, first.id))
+			.where(
+				and(gt(bigBossTransitions.id, first.id), ne(bigBossTransitions.reason, 'defense')),
+			)
 			.orderBy(asc(bigBossTransitions.id))
 			.limit(1)
 			.get();
+		let endedAt = newer?.atUnixMs;
 		return {
-			entries: page.map((entry, index) => {
-				const endedAt = page[index - 1]?.at_unix_ms ?? newer?.atUnixMs;
+			entries: page.map((entry) => {
+				const reignEnd = endedAt;
+				if (entry.reason !== 'defense') endedAt = entry.at_unix_ms;
 				return {
 					id: entry.id,
 					atUnixMs: entry.at_unix_ms,
@@ -920,11 +978,11 @@ export class BigBossService implements OnModuleInit, OnModuleDestroy {
 					reason: entry.reason,
 					detail: entry.detail,
 					reign:
-						entry.next_username && endedAt !== undefined
+						entry.reason !== 'defense' && entry.next_username && reignEnd !== undefined
 							? {
 									holder: person(entry.next_username),
 									startedAtUnixMs: entry.at_unix_ms,
-									endedAtUnixMs: endedAt,
+									endedAtUnixMs: reignEnd,
 								}
 							: null,
 				};

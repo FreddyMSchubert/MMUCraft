@@ -23,6 +23,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.scores.DisplaySlot;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.PlayerTeam;
+import net.minecraft.world.scores.Team;
 import net.minecraft.world.scores.ScoreAccess;
 import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 import uk.co.httpsmmuminecraftsociety.mainmod.MainMod;
@@ -508,6 +509,7 @@ public final class PlayerStatsSync {
     private static void updateTeam(ServerPlayer player, SyncPlayerStatsResponse response) {
         PlayerTeam team = playerTeam(player);
         if (BigBossManager.isBoss(player)) {
+            team.setNameTagVisibility(Team.Visibility.ALWAYS);
             team.setPlayerPrefix(Component.literal("[The Big Boss] ").withColor(BigBossManager.COLOR));
             team.setPlayerSuffix(Component.empty());
             return;

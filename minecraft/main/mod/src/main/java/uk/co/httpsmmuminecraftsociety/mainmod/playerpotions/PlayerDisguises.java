@@ -34,6 +34,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+import uk.co.httpsmmuminecraftsociety.mainmod.bigboss.BigBossManager;
 import uk.co.httpsmmuminecraftsociety.mainmod.claims.ClaimsManager;
 import uk.co.httpsmmuminecraftsociety.mainmod.grpc.PlayerStatsSync;
 import uk.co.httpsmmuminecraftsociety.mainmod.mixin.playerpotions.PlayerPotionMannequinAccessor;
@@ -49,7 +50,7 @@ public final class PlayerDisguises {
 
     public static void apply(LivingEntity target, String identity, int ticks) {
         GameProfile profile = PlayerPotions.decode(identity);
-        if (!(target instanceof ServerPlayer player) || profile == null
+        if (!(target instanceof ServerPlayer player) || BigBossManager.isBoss(player) || profile == null
                 || ticks <= 0 || !FeatureToggles.isEnabled(FeatureToggles.CIRCUS)) return;
         State current = ACTIVE.get(player.getUUID());
         if (current != null && current.identity.equals(identity) && current.view != null) {
@@ -77,6 +78,10 @@ public final class PlayerDisguises {
     public static void tick(MinecraftServer server) {
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             State state = ACTIVE.get(player.getUUID());
+            if (BigBossManager.isBoss(player)) {
+                if (state != null || PENDING.containsKey(player.getUUID())) clear(player);
+                continue;
+            }
             if (state == null && PENDING.containsKey(player.getUUID())
                     && FeatureToggles.revision() > 0) {
                 joined(player);

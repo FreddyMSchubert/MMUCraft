@@ -10,8 +10,7 @@
 		"priceDabloons": 175,
 		"description": "Gives you permanent night vision.",
 		"unlockWeight": 10,
-		"unlockMessage": "Unlocked charm: Candle of the Deep Charm. It gives permanent night vision.",
-		"gameplayToggle": "efficient"
+		"unlockMessage": "Unlocked charm: Candle of the Deep Charm. It gives permanent night vision."
 	},
 	"charm": {
 		"charmId": 8,

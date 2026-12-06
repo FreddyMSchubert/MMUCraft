@@ -137,6 +137,8 @@ function transitionText(item: Transition) {
 		const death = item.detail || `${from} was killed by ${to}.`;
 		return `${death}${/[.!?]$/.test(death) ? '' : '.'} ${to} became the Big Boss.`;
 	}
+	if (item.reason === 'defense')
+		return `${to} defended the Big Boss title by killing ${item.detail}.`;
 	if (item.reason === 'inactive')
 		return `${from} missed the daily 30 minutes outside claims. ${to ? `${to} was assigned at random.` : 'The title became vacant.'}`;
 	if (item.reason === 'term_limit')
@@ -321,6 +323,7 @@ export function BigBossTab() {
 				<ul>
 					<li>The day ends at 4 am London time.</li>
 					<li>A reign lasts at most seven days.</li>
+					<li>The Big Boss earns 10 Dabloons per hour played while holding the title.</li>
 					<li>You can opt out of ever becoming the big boss in your profile settings.</li>
 					<li>
 						You cannot take the title through a kill if you opted out in your profile or
@@ -335,6 +338,7 @@ export function BigBossTab() {
 						methods such as carved pumpkins or potions of invisibility, they will always
 						be shown to others.
 					</li>
+					<li>The Big Boss cannot hide their nametag with invisibility or disguises.</li>
 				</ul>
 			</dialog>
 			{error && (
@@ -403,7 +407,9 @@ export function BigBossTab() {
 											</div>
 										</div>
 									)}
-									<div className="bigBossTransition">
+									<div
+										className={`bigBossTransition${item.reason === 'defense' ? ' defense' : ''}`}
+									>
 										<div>
 											{transitionText(item)}
 											<small>{TIME.format(new Date(item.atUnixMs))}</small>

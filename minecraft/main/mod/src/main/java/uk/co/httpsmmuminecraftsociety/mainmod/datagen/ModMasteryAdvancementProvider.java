@@ -143,17 +143,17 @@ public final class ModMasteryAdvancementProvider extends FabricAdvancementProvid
     }
 
     private void defineAdvancements() {
-        add("big_boss/become", "The Big Boss", "Kill the Big Boss and take the title.", "minecraft:netherite_helmet:glint", null, "goal");
+        add("big_boss/become", "The Big Boss", "Kill the Big Boss and take the title.", "minecraft:netherite_helmet:glint", null, "task");
         add("big_boss/stop", "Former Big Boss", "Lose a title that you won in combat.", "minecraft:clock", "big_boss/become", "task");
-        add("big_boss/win_2", "Again?", "Take the Big Boss title twice.", "minecraft:netherite_sword", "big_boss/become", "goal");
-        add("big_boss/win_5", "Frequent Flyer", "Take the Big Boss title five times.", "minecraft:netherite_sword:glint", "big_boss/win_2", "challenge");
+        add("big_boss/win_2", "Again?", "Take the Big Boss title twice.", "minecraft:netherite_sword", "big_boss/become", "task");
+        add("big_boss/win_5", "Frequent Flyer", "Take the Big Boss title five times.", "minecraft:netherite_sword:glint", "big_boss/win_2", "task");
         String previousBossHour = "big_boss/become";
         for (int hours : new int[]{1, 3, 5, 10, 15, 20, 25, 30, 35, 40, 42}) {
             String path = "big_boss/hours_" + hours;
             add(path, hours + (hours == 1 ? " hour" : " hours") + " as Big Boss",
                     "Spend " + hours + (hours == 1 ? " cumulative hour" : " cumulative hours")
                             + " online outside claims as the Big Boss.",
-                    "minecraft:clock", previousBossHour, hours >= 40 ? "challenge" : hours >= 10 ? "goal" : "task");
+                    "minecraft:clock", previousBossHour, "task");
             previousBossHour = path;
         }
         add("root", "Welcome! Your journey starts now.", "Master every corner of MMUCraft.", "fake:deco-mmu-dirt", null, "task");

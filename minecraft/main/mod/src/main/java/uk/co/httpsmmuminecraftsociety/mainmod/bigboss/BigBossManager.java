@@ -5,9 +5,15 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.ServerScoreboard;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.gamerules.GameRules;
+import net.minecraft.world.scores.Objective;
+import net.minecraft.world.scores.ScoreAccess;
+import net.minecraft.world.scores.Team;
+import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 import uk.co.httpsmmuminecraftsociety.mainmod.MainMod;
 import uk.co.httpsmmuminecraftsociety.mainmod.advancements.MasteryAdvancements;
 import uk.co.httpsmmuminecraftsociety.mainmod.claims.ClaimsManager;
@@ -19,6 +25,7 @@ import uk.co.httpsmmuminecraftsociety.mainmod.grpc.BigBossStateResponse;
 import uk.co.httpsmmuminecraftsociety.mainmod.grpc.GameplayGrpcService;
 import uk.co.httpsmmuminecraftsociety.mainmod.grpc.GrpcBridge;
 import uk.co.httpsmmuminecraftsociety.mainmod.grpc.PlayerStatsSync;
+import uk.co.httpsmmuminecraftsociety.mainmod.money.MoneyHelper;
 import uk.co.httpsmmuminecraftsociety.mainmod.toggles.FeatureToggles;
 
 import java.net.URI;
@@ -99,6 +106,13 @@ public final class BigBossManager {
         if (!FeatureToggles.isEnabled(FeatureToggles.VOID)) return;
         ticks++;
         ServerPlayer boss = onlineBoss(server);
+        if (boss != null) {
+            if (boss.hasEffect(MobEffects.INVISIBILITY)) boss.removeEffect(MobEffects.INVISIBILITY);
+            if (boss.isInvisible()) boss.setInvisible(false);
+            if (boss.getTeam() != null && boss.getTeam().getNameTagVisibility() != Team.Visibility.ALWAYS)
+                boss.getTeam().setNameTagVisibility(Team.Visibility.ALWAYS);
+            if (ticks % 20 == 0) rewardPlayTime(boss);
+        }
         long now = System.currentTimeMillis();
         if (boss != null && lastSampleMs > 0 && !ClaimsManager.isClaimed(boss.level(), boss.blockPosition())) {
             sessionQualifyingMs += Math.max(0, Math.min(1_000, now - lastSampleMs));
@@ -150,7 +164,18 @@ public final class BigBossManager {
     }
 
     public static boolean killed(ServerPlayer victim, DamageSource source) {
-        if (!isBoss(victim) || !(source.getEntity() instanceof ServerPlayer killer) || killer == victim) return false;
+        if (!(source.getEntity() instanceof ServerPlayer killer) || killer == victim) return false;
+        if (!isBoss(victim)) {
+            if (isBoss(killer)) GameplayGrpcService.recordBigBossKill(BigBossKillRequest.newBuilder()
+                    .setEventId(UUID.randomUUID().toString())
+                    .setVictimUsername(victim.getName().getString())
+                    .setKillerUsername(killer.getName().getString())
+                    .setDefendingReignStartedAtUnixMs(reignStarted).build()).exceptionally(error -> {
+                MainMod.LOGGER.warn("Could not record Big Boss title defense", error);
+                return null;
+            });
+            return false;
+        }
         try {
             var response = GameplayGrpcService.recordBigBossKill(BigBossKillRequest.newBuilder()
                     .setEventId(UUID.randomUUID().toString())
@@ -258,6 +283,21 @@ public final class BigBossManager {
         for (int milestone : HOUR_MILESTONES) {
             if (hours >= milestone) MasteryAdvancements.grant(progressPlayer, "big_boss/hours_" + milestone);
         }
+    }
+
+    private static void rewardPlayTime(ServerPlayer boss) {
+        ServerScoreboard scoreboard = boss.level().getServer().getScoreboard();
+        Objective objective = scoreboard.getObjective("mmu_boss_play_s");
+        if (objective == null) objective = scoreboard.addObjective("mmu_boss_play_s", ObjectiveCriteria.DUMMY,
+                Component.empty(), ObjectiveCriteria.RenderType.INTEGER, false, null);
+        ScoreAccess accrued = scoreboard.getOrCreatePlayerScore(boss, objective);
+        int seconds = accrued.get() + 1;
+        if (seconds < 3_600 || !MoneyHelper.GainMoney(boss, 10)) {
+            accrued.set(seconds);
+            return;
+        }
+        accrued.set(seconds - 3_600);
+        MoneyHelper.SendBalanceMessage(boss, 10, "Big Boss playtime: 1 hour");
     }
 
     private record Transfer(String killerName, int winCount, boolean victimEarnedStop,

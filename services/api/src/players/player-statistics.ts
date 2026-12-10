@@ -130,7 +130,7 @@ const KNOWN_OPTIONS: StatOption[] = [
 	{ key: 'boss.wins', label: 'Big Boss Kills', group: 'boss' },
 	{ key: 'boss.timeHeldMs', label: 'Time as Big Boss', group: 'boss' },
 	{ key: 'boss.daysHeld', label: 'Days as Big Boss', group: 'boss' },
-	{ key: 'boss.qualifyingMs', label: 'Big Boss Play Time', group: 'boss' },
+	{ key: 'boss.qualifyingMs', label: 'Big Boss Time Outside Claims', group: 'boss' },
 	{ key: 'boss.lastHeldAtUnixMs', label: 'Last Reign Ended', group: 'boss' },
 	{ key: 'money.earnedDabloons', label: 'Dabloons Earned', group: 'money' },
 	{ key: 'unlocks.charms', label: 'Charms Unlocked', group: 'money' },

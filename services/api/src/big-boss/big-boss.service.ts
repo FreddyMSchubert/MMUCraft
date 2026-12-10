@@ -76,6 +76,7 @@ export interface BossHeartbeat {
 	reign_started_at_unix_ms: number;
 	session_id: string;
 	qualifying_ms: number;
+	online_ms: number;
 	online: boolean;
 	dimension: string;
 	x: number;
@@ -91,6 +92,7 @@ export interface BossKill {
 	death_message: string;
 	victim_session_id: string;
 	victim_qualifying_ms: number;
+	victim_online_ms: number;
 	victim_reign_started_at_unix_ms: number;
 	defending_reign_started_at_unix_ms: number;
 }
@@ -297,6 +299,8 @@ export class BigBossService implements OnModuleInit, OnModuleDestroy {
 			!/^[0-9a-f-]{36}$/i.test(input.session_id) ||
 			!Number.isSafeInteger(input.qualifying_ms) ||
 			input.qualifying_ms < 0 ||
+			!Number.isSafeInteger(input.online_ms) ||
+			input.online_ms < input.qualifying_ms ||
 			!Number.isSafeInteger(input.reign_started_at_unix_ms) ||
 			(input.online && !this.validPosition(input))
 		)
@@ -310,9 +314,15 @@ export class BigBossService implements OnModuleInit, OnModuleDestroy {
 			state.reign_started_at_unix_ms === input.reign_started_at_unix_ms
 		) {
 			const now = Date.now();
-			if (input.qualifying_ms > now - input.reign_started_at_unix_ms + 10_000)
+			if (input.online_ms > now - input.reign_started_at_unix_ms + 10_000)
 				throw new BadRequestException('Boss time exceeds reign length');
-			this.creditTime(state, username, input.session_id, input.qualifying_ms);
+			this.creditTime(
+				state,
+				username,
+				input.session_id,
+				input.qualifying_ms,
+				input.online_ms,
+			);
 			if (state.activity_ms < REQUIRED_MS && this.state().activity_ms >= REQUIRED_MS) {
 				void this.minecraft
 					.gameplay(
@@ -322,7 +332,7 @@ export class BigBossService implements OnModuleInit, OnModuleDestroy {
 							next_username: username,
 							message: '',
 							next_private_message:
-								"You've completed today's 30 minutes outside claims as the Big Boss. It resets at 4 am London time.",
+								"You've completed today's 30 minutes online as the Big Boss. It resets at 4 am London time.",
 							previous_private_message: '',
 							presence_only: true,
 						},
@@ -354,7 +364,8 @@ export class BigBossService implements OnModuleInit, OnModuleDestroy {
 		state: BigBossStateRow,
 		username: string,
 		sessionId: string,
-		counter: number,
+		qualifyingCounter: number,
+		onlineCounter: number,
 	) {
 		return this.database.connection.transaction((tx) => {
 			const session = tx
@@ -369,10 +380,14 @@ export class BigBossService implements OnModuleInit, OnModuleDestroy {
 					session.reign_started_at_unix_ms !== state.reign_started_at_unix_ms)
 			)
 				throw new BadRequestException('Boss session does not match the reign');
-			const delta = Math.max(0, counter - (session?.qualifying_ms ?? 0));
+			const qualifyingDelta = Math.max(0, qualifyingCounter - (session?.qualifying_ms ?? 0));
+			const onlineDelta = Math.max(0, onlineCounter - (session?.online_ms ?? 0));
 			if (session)
 				tx.update(bigBossSessions)
-					.set({ qualifying_ms: Math.max(session.qualifying_ms, counter) })
+					.set({
+						qualifying_ms: Math.max(session.qualifying_ms, qualifyingCounter),
+						online_ms: Math.max(session.online_ms, onlineCounter),
+					})
 					.where(eq(bigBossSessions.id, sessionId))
 					.run();
 			else
@@ -381,20 +396,21 @@ export class BigBossService implements OnModuleInit, OnModuleDestroy {
 						id: sessionId,
 						reign_started_at_unix_ms: state.reign_started_at_unix_ms ?? 0,
 						minecraft_username: username,
-						qualifying_ms: counter,
+						qualifying_ms: qualifyingCounter,
+						online_ms: onlineCounter,
 					})
 					.run();
-			if (delta) {
+			if (qualifyingDelta)
 				tx.update(bigBossProgress)
-					.set({ qualifying_ms: progress.qualifying_ms + delta })
+					.set({ qualifying_ms: progress.qualifying_ms + qualifyingDelta })
 					.where(eq(bigBossProgress.minecraft_username, username))
 					.run();
+			if (onlineDelta)
 				tx.update(bigBossState)
-					.set({ activity_ms: state.activity_ms + delta })
+					.set({ activity_ms: state.activity_ms + onlineDelta })
 					.where(eq(bigBossState.id, 1))
 					.run();
-			}
-			return progress.qualifying_ms + delta;
+			return progress.qualifying_ms + qualifyingDelta;
 		});
 	}
 
@@ -569,8 +585,10 @@ export class BigBossService implements OnModuleInit, OnModuleDestroy {
 			!/^[0-9a-f-]{36}$/i.test(input.victim_session_id) ||
 			!Number.isSafeInteger(input.victim_qualifying_ms) ||
 			input.victim_qualifying_ms < 0 ||
+			!Number.isSafeInteger(input.victim_online_ms) ||
+			input.victim_online_ms < input.victim_qualifying_ms ||
 			state.reign_started_at_unix_ms !== input.victim_reign_started_at_unix_ms ||
-			input.victim_qualifying_ms > now - input.victim_reign_started_at_unix_ms + 10_000
+			input.victim_online_ms > now - input.victim_reign_started_at_unix_ms + 10_000
 		)
 			throw new BadRequestException('Invalid boss time on kill');
 		const victimTotal = this.creditTime(
@@ -578,6 +596,7 @@ export class BigBossService implements OnModuleInit, OnModuleDestroy {
 			victim,
 			input.victim_session_id,
 			input.victim_qualifying_ms,
+			input.victim_online_ms,
 		);
 		const winCount = this.progress(killer).win_count + 1;
 		const death = input.death_message.trim().slice(0, 350);
@@ -747,7 +766,7 @@ export class BigBossService implements OnModuleInit, OnModuleDestroy {
 	) {
 		const change =
 			reason === 'inactive'
-				? `${previous} missed the daily 30 minutes outside claims.`
+				? `${previous} missed the daily 30 minutes online.`
 				: reason === 'term_limit'
 					? `${previous} reached the seven-day reign limit.`
 					: reason === 'admin_reassigned'

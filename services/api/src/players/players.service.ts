@@ -335,10 +335,12 @@ export class PlayersService {
 					.select({
 						username: sql<string>`lower(${bigBossTransitions.next_username})`,
 						count: sql<number>`count(*)`,
-						milliseconds: sql<number>`sum(max(0, coalesce((select later.at_unix_ms from big_boss_transitions later where later.id > ${bigBossTransitions.id} order by later.id limit 1), ${now}) - ${bigBossTransitions.at_unix_ms}))`,
+						milliseconds: sql<number>`sum(max(0, coalesce((select later.at_unix_ms from big_boss_transitions later where later.id > ${bigBossTransitions.id} and later.reason <> 'defense' order by later.id limit 1), ${now}) - ${bigBossTransitions.at_unix_ms}))`,
 					})
 					.from(bigBossTransitions)
-					.where(sql`${bigBossTransitions.next_username} is not null`)
+					.where(
+						sql`${bigBossTransitions.next_username} is not null and ${bigBossTransitions.reason} <> 'defense'`,
+					)
 					.groupBy(sql`lower(${bigBossTransitions.next_username})`)
 					.all()
 					.map((row) => [row.username, row]),

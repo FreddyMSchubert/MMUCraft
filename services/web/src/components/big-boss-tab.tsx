@@ -140,7 +140,7 @@ function transitionText(item: Transition) {
 	if (item.reason === 'defense')
 		return `${to} defended the Big Boss title by killing ${item.detail}.`;
 	if (item.reason === 'inactive')
-		return `${from} missed the daily 30 minutes outside claims. ${to ? `${to} was assigned at random.` : 'The title became vacant.'}`;
+		return `${from} missed the daily 30-minute requirement. ${to ? `${to} was assigned at random.` : 'The title became vacant.'}`;
 	if (item.reason === 'term_limit')
 		return `${from} reached the seven-day limit. ${to ? `${to} was assigned at random.` : 'The title became vacant.'}`;
 	if (item.reason === 'random_assignment')
@@ -313,11 +313,12 @@ export function BigBossTab() {
 						you close to them, even if they are offline.
 					</li>
 				</ol>
-				<h3>Why not hide in a claim?</h3>
+				<h3>Can the Big Boss hide in a claim?</h3>
 				<p>
-					Other players can strike the Big Boss in melee combat, even inside a claim. The
-					big boss must also spend at least 30 minutes a day outside of claims in order to
-					keep their title, this is to give people a chance to hunt them down.
+					Other players can strike the Big Boss in melee combat, even inside a claim. To
+					keep the title, the Big Boss must be online for 30 minutes each day. Time inside
+					or outside claims counts. The separate hour advancements still require time
+					outside claims.
 				</p>
 				<h3>Worth knowing</h3>
 				<ul>

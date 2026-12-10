@@ -94,10 +94,10 @@ export function PlayerStatsList({
 						rankLabel="Days as Big Boss"
 					/>
 					<StatLine
-						label="Big Boss Play Time"
+						label="Big Boss Time Outside Claims"
 						value={formatBossDuration(player.stats.bigBoss.qualifyingMs)}
 						rank={player.ranks['boss.qualifyingMs']}
-						rankLabel="Big Boss Play Time"
+						rankLabel="Big Boss Time Outside Claims"
 					/>
 					<StatLine
 						label="Last Reign Ended"

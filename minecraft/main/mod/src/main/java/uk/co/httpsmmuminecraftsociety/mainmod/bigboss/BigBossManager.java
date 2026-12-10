@@ -44,6 +44,7 @@ public final class BigBossManager {
     private static long reignStarted;
     private static String sessionId = UUID.randomUUID().toString();
     private static long sessionQualifyingMs;
+    private static long sessionOnlineMs;
     private static long lastSampleMs;
     private static long lastChangeMs;
     private static long ticks;
@@ -55,6 +56,7 @@ public final class BigBossManager {
             reignStarted = 0;
             sessionId = UUID.randomUUID().toString();
             sessionQualifyingMs = 0;
+            sessionOnlineMs = 0;
             lastSampleMs = 0;
             MinecraftServer server = GrpcBridge.minecraftServer();
             if (server != null) PlayerStatsSync.refreshBossLabels(server);
@@ -92,7 +94,8 @@ public final class BigBossManager {
         if (!FeatureToggles.isEnabled(FeatureToggles.VOID)) return;
         var flushed = isBoss(player) ? GameplayGrpcService.bigBossHeartbeat(BigBossHeartbeatRequest.newBuilder()
                 .setHolderUsername(holder).setReignStartedAtUnixMs(reignStarted)
-                .setSessionId(sessionId).setQualifyingMs(sessionQualifyingMs).setOnline(false).build())
+                .setSessionId(sessionId).setQualifyingMs(sessionQualifyingMs)
+                .setOnlineMs(sessionOnlineMs).setOnline(false).build())
                 : java.util.concurrent.CompletableFuture.completedFuture(null);
         flushed.handle((ignored, error) -> null)
                 .thenCompose(ignored -> GameplayGrpcService.bigBossLeave(player.getName().getString()))
@@ -114,15 +117,17 @@ public final class BigBossManager {
             if (ticks % 20 == 0) rewardPlayTime(boss);
         }
         long now = System.currentTimeMillis();
-        if (boss != null && lastSampleMs > 0 && !ClaimsManager.isClaimed(boss.level(), boss.blockPosition())) {
-            sessionQualifyingMs += Math.max(0, Math.min(1_000, now - lastSampleMs));
+        if (boss != null && lastSampleMs > 0) {
+            long delta = Math.max(0, Math.min(1_000, now - lastSampleMs));
+            sessionOnlineMs += delta;
+            if (!ClaimsManager.isClaimed(boss.level(), boss.blockPosition())) sessionQualifyingMs += delta;
         }
         lastSampleMs = now;
         if (ticks % 100 != 0 || heartbeatInFlight) return;
         BlockPos pos = boss == null ? BlockPos.ZERO : boss.blockPosition();
         BigBossHeartbeatRequest request = BigBossHeartbeatRequest.newBuilder()
                 .setHolderUsername(holder).setReignStartedAtUnixMs(reignStarted)
-                .setSessionId(sessionId).setQualifyingMs(sessionQualifyingMs)
+                .setSessionId(sessionId).setQualifyingMs(sessionQualifyingMs).setOnlineMs(sessionOnlineMs)
                 .setOnline(boss != null)
                 .setDimension(boss == null ? "" : boss.level().dimension().identifier().toString())
                 .setX(pos.getX()).setY(pos.getY()).setZ(pos.getZ())
@@ -147,6 +152,7 @@ public final class BigBossManager {
             reignStarted = notice.getReignStartedAtUnixMs();
             sessionId = UUID.randomUUID().toString();
             sessionQualifyingMs = 0;
+            sessionOnlineMs = 0;
             lastSampleMs = 0;
         }
         PlayerStatsSync.refreshBossLabels(server);
@@ -183,6 +189,7 @@ public final class BigBossManager {
                     .setKillerUsername(killer.getName().getString())
                     .setDeathMessage(victim.getCombatTracker().getDeathMessage().getString())
                     .setVictimSessionId(sessionId).setVictimQualifyingMs(sessionQualifyingMs)
+                    .setVictimOnlineMs(sessionOnlineMs)
                     .setVictimReignStartedAtUnixMs(reignStarted)
                     .build()).get(6, TimeUnit.SECONDS);
             if (!response.getTransferred()) {
@@ -209,6 +216,7 @@ public final class BigBossManager {
             reignStarted = response.getReignStartedAtUnixMs();
             sessionId = UUID.randomUUID().toString();
             sessionQualifyingMs = 0;
+            sessionOnlineMs = 0;
             lastSampleMs = 0;
             PlayerStatsSync.refreshBossLabels(victim.level().getServer());
             if (!victim.level().getGameRules().get(GameRules.SHOW_DEATH_MESSAGES))
@@ -269,6 +277,7 @@ public final class BigBossManager {
             lastChangeMs = System.currentTimeMillis();
             sessionId = UUID.randomUUID().toString();
             sessionQualifyingMs = 0;
+            sessionOnlineMs = 0;
             lastSampleMs = 0;
             MinecraftServer server = GrpcBridge.minecraftServer();
             if (server != null) PlayerStatsSync.refreshBossLabels(server);

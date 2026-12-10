@@ -1,0 +1,1 @@
+ALTER TABLE `big_boss_sessions` ADD `online_ms` integer DEFAULT 0 NOT NULL;

@@ -152,6 +152,7 @@ export const bigBossSessions = sqliteTable('big_boss_sessions', {
 	reign_started_at_unix_ms: integer('reign_started_at_unix_ms').notNull(),
 	minecraft_username: text('minecraft_username').notNull(),
 	qualifying_ms: integer('qualifying_ms').notNull().default(0),
+	online_ms: integer('online_ms').notNull().default(0),
 });
 
 export const claims = sqliteTable(

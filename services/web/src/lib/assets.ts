@@ -1,5 +1,5 @@
 const MINECRAFT_ASSETS =
-	'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.3/assets';
+	'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets';
 
 export const ASSETS = {
 	minecraft: {

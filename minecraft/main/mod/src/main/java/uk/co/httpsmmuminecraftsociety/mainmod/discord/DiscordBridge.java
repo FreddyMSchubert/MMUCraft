@@ -166,7 +166,7 @@ public final class DiscordBridge {
     private static ServerPlayer deathPlayer(MinecraftServer server, Component message) {
         if (!(message.getContents() instanceof TranslatableContents translated)
                 || !translated.getKey().startsWith("death.")) return null;
-        String displayName = translated.getArgument(0).getString();
+        String displayName = translated.getArgument(0).getString(Integer.MAX_VALUE);
         return server.getPlayerList().getPlayers().stream()
                 .filter(player -> player.getDisplayName().getString().equals(displayName))
                 .findFirst()

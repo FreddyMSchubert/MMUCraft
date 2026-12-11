@@ -357,34 +357,34 @@
 @keyframes adventCrack {
 	0% {
 		opacity: 0.85;
-		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.3/assets/minecraft/textures/block/destroy_stage_0.png');
+		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/block/destroy_stage_0.png');
 	}
 	10% {
-		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.3/assets/minecraft/textures/block/destroy_stage_1.png');
+		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/block/destroy_stage_1.png');
 	}
 	20% {
-		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.3/assets/minecraft/textures/block/destroy_stage_2.png');
+		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/block/destroy_stage_2.png');
 	}
 	30% {
-		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.3/assets/minecraft/textures/block/destroy_stage_3.png');
+		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/block/destroy_stage_3.png');
 	}
 	40% {
-		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.3/assets/minecraft/textures/block/destroy_stage_4.png');
+		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/block/destroy_stage_4.png');
 	}
 	50% {
-		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.3/assets/minecraft/textures/block/destroy_stage_5.png');
+		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/block/destroy_stage_5.png');
 	}
 	60% {
-		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.3/assets/minecraft/textures/block/destroy_stage_6.png');
+		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/block/destroy_stage_6.png');
 	}
 	70% {
-		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.3/assets/minecraft/textures/block/destroy_stage_7.png');
+		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/block/destroy_stage_7.png');
 	}
 	80% {
-		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.3/assets/minecraft/textures/block/destroy_stage_8.png');
+		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/block/destroy_stage_8.png');
 	}
 	90% {
-		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.3/assets/minecraft/textures/block/destroy_stage_9.png');
+		background-image: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/block/destroy_stage_9.png');
 	}
 	100% {
 		opacity: 0;

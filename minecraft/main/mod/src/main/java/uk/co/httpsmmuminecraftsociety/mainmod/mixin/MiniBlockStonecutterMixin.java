@@ -20,7 +20,7 @@ abstract class MiniBlockStonecutterMixin {
         if (FeatureToggles.isEnabled(FeatureToggles.WELCOMING)) return;
 
         StonecutterMenu menu = (StonecutterMenu) (Object) this;
-        if (index < 0 || index >= menu.getNumberOfVisibleRecipes()) return;
+        if (index < 0 || index >= menu.getVisibleRecipes().size()) return;
         boolean miniBlock = menu.getVisibleRecipes().entries().get(index).recipe().recipe()
                 .map(holder -> holder.id().identifier())
                 .filter(id -> id.getNamespace().equals("mainmod") && id.getPath().startsWith("miniblocks/"))

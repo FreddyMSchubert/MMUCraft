@@ -129,8 +129,8 @@ public class FoodModifier
 
         builder.consumeSeconds(vanillaConsumable.consumeSeconds())
                 .animation(vanillaConsumable.animation())
-                .sound(vanillaConsumable.sound())
                 .hasConsumeParticles(vanillaConsumable.hasConsumeParticles());
+        vanillaConsumable.sound().ifPresentOrElse(builder::sound, builder::noSound);
 
         for (ConsumeEffect effect : vanillaConsumable.onConsumeEffects()) {
             builder.onConsume(effect);

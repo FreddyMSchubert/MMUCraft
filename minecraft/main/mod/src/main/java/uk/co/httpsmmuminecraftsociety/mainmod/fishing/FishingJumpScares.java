@@ -104,7 +104,7 @@ public final class FishingJumpScares {
 
         mob.setPos(hook.getX(), surfaceY(level, hook), hook.getZ());
         if (!level.noBlockCollision(mob, mob.getBoundingBox())) return false;
-		int flightTicks = Mth.clamp(
+		int flightTicks = Math.clamp(
 				Mth.ceil(Math.hypot(player.getX() - hook.getX(), player.getZ() - hook.getZ()) / 0.55D),
 				8,
 				16

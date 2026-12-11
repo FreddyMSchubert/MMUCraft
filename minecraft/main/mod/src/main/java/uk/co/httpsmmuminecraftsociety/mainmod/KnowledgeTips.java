@@ -282,7 +282,6 @@ public final class KnowledgeTips {
     public static void init() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(
                 Commands.literal("tip")
-                        .requires(source -> source.getPlayer() != null)
                         .executes(context -> {
                             requestTip(context.getSource().getPlayerOrException(), false, 0L);
                             return 1;

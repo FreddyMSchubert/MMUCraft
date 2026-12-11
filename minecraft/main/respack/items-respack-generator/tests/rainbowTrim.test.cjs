@@ -39,7 +39,7 @@ test('rainbow trim marker stays unique in entity textures', async () => {
 	assert.match(shader, /color\.r - 251\.0 \/ 255\.0/);
 	assert.match(shader, /color\.b - 243\.0 \/ 255\.0/);
 
-	for (const pack of ['general-pack', 'VanillaTweaks_r783113_MC26.3.x']) {
+	for (const pack of ['general-pack', 'VanillaTweaks_r150800_MC26.4.x']) {
 		const assets = path.join(packs, pack, 'assets');
 		for (const file of fs.readdirSync(assets, { recursive: true })) {
 			if (!/[/\\]textures[/\\]entity[/\\].*\.png$/.test(file)) continue;

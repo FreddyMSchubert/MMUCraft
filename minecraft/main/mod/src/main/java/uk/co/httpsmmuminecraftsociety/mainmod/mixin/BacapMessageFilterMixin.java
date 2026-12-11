@@ -1,6 +1,5 @@
 package uk.co.httpsmmuminecraftsociety.mainmod.mixin;
 
-import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.functions.CommandFunction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.ServerFunctionLibrary;
@@ -28,8 +27,7 @@ public abstract class BacapMessageFilterMixin {
     private void mainmod$rememberFunction(
             Map.Entry<Identifier, Resource> entry,
             Identifier functionId,
-            CommandSourceStack source,
-            CallbackInfoReturnable<CommandFunction<CommandSourceStack>> cir
+            CallbackInfoReturnable<CommandFunction<?>> cir
     ) {
         mainmod$compilingFunction.set(functionId);
     }
@@ -38,9 +36,9 @@ public abstract class BacapMessageFilterMixin {
             method = "lambda$reload$3",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/commands/functions/CommandFunction;fromLines(Lnet/minecraft/resources/Identifier;Lcom/mojang/brigadier/CommandDispatcher;Lnet/minecraft/commands/ExecutionCommandSource;Ljava/util/List;)Lnet/minecraft/commands/functions/CommandFunction;"
+                    target = "Lnet/minecraft/commands/functions/CommandFunction;fromLines(Lnet/minecraft/resources/Identifier;Lnet/minecraft/commands/functions/CommandParser$Provider;Ljava/util/List;)Lnet/minecraft/commands/functions/CommandFunction;"
             ),
-            index = 3
+            index = 2
     )
     private List<String> mainmod$removeBacapMessages(List<String> lines) {
         Identifier functionId = mainmod$compilingFunction.get();
@@ -63,8 +61,7 @@ public abstract class BacapMessageFilterMixin {
     private void mainmod$forgetFunction(
             Map.Entry<Identifier, Resource> entry,
             Identifier functionId,
-            CommandSourceStack source,
-            CallbackInfoReturnable<CommandFunction<CommandSourceStack>> cir
+            CallbackInfoReturnable<CommandFunction<?>> cir
     ) {
         mainmod$compilingFunction.remove();
     }

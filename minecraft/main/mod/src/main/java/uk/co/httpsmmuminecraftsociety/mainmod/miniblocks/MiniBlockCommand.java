@@ -3,25 +3,26 @@ package uk.co.httpsmmuminecraftsociety.mainmod.miniblocks;
 import uk.co.httpsmmuminecraftsociety.mainmod.money.DabloonInteractionLog;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.mojang.brigadier.suggestion.SuggestionProvider;
+import net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.CommandPermissionLevels;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Collection;
 
 public final class MiniBlockCommand {
-    private static final SuggestionProvider<CommandSourceStack> MINI_BLOCK_SUGGESTIONS = (context, builder) ->
-            SharedSuggestionProvider.suggest(
+    private static final ServerOnlyCustomSuggestion MINI_BLOCK_SUGGESTIONS = (server, context, builder) ->
+            SuggestionContext.suggest(
                     MiniBlockCatalog.definitions().stream().map(MiniBlockDefinition::id).sorted(),
                     builder
             );
@@ -35,25 +36,25 @@ public final class MiniBlockCommand {
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
                 Commands.literal("givemini")
-                        .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                         .then(Commands.argument("targets", EntityArgument.players())
-                                .then(Commands.argument("id", StringArgumentType.word())
-                                        .suggests(MINI_BLOCK_SUGGESTIONS)
+                                .then(Commands.argument("id", StringArgument.word())
+                                        .suggests(SuggestionProviders.serverOnly(MINI_BLOCK_SUGGESTIONS))
                                         .executes(context -> give(
                                                 context.getSource(),
                                                 EntityArgument.getPlayers(context, "targets"),
-                                                StringArgumentType.getString(context, "id"),
+                                                StringArgument.getString(context, "id"),
                                                 1
                                         ))
                                         .then(Commands.argument(
                                                         "amount",
-                                                        IntegerArgumentType.integer(1, 1_000_000)
+                                                        IntegerArgument.integer(1, 1_000_000)
                                                 )
                                                 .executes(context -> give(
                                                         context.getSource(),
                                                         EntityArgument.getPlayers(context, "targets"),
-                                                        StringArgumentType.getString(context, "id"),
-                                                        IntegerArgumentType.getInteger(context, "amount")
+                                                        StringArgument.getString(context, "id"),
+                                                        IntegerArgument.getInteger(context, "amount")
                                                 ))
                                         )
                                 )

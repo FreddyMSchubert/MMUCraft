@@ -20,7 +20,6 @@ public final class Announcements {
     public static void init() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(
                 Commands.literal("announcements")
-                        .requires(source -> source.getPlayer() != null)
                         .executes(context -> {
                             request(context.getSource().getPlayerOrException(), true);
                             return 1;

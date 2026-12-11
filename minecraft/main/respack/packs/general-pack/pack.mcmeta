@@ -2,12 +2,12 @@
   "pack": {
     "description": "Some random stuff to make the server cooler",
     "min_format": [
-      97,
-      1
+      104,
+      0
     ],
     "max_format": [
-      97,
-      1
+      104,
+      0
     ]
   }
 }

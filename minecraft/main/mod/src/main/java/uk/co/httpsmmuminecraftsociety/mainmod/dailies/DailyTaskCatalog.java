@@ -177,7 +177,7 @@ final class DailyTaskCatalog {
                 DyeColor color = enumValue(DyeColor.class, string(json, "color", path), path, "color");
                 yield ItemSubmissionTask.matching(color.getName(), item, (player, stack) ->
                         stack.get(DataComponents.DYED_COLOR) != null
-                                && stack.get(DataComponents.DYED_COLOR).rgb() == color.getTextureDiffuseColor());
+                                && stack.get(DataComponents.DYED_COLOR).rgb() == net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(color));
             }
             case "submit_enchanted_item" -> {
                 Item item = item(json, "item", path);

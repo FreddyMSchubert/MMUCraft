@@ -36,7 +36,7 @@ public final class AnimalCrossingFishingBobberEffects {
 
     public static void playBite(ServerLevel level, FishingHook hook) {
         if (isNetherFishing(level)) {
-            playNetherSound(level, hook, SoundEvents.BLAZE_SHOOT, 1.0F, 0.85F);
+            playNetherSound(level, hook, SoundEvents.BLAZE_SHOOT.value(), 1.0F, 0.85F);
             playNetherSound(level, hook, SoundEvents.LAVA_EXTINGUISH, 0.35F, 1.15F);
             level.sendParticles(ParticleTypes.LAVA, hook.getX(), hook.getY() + 0.12D, hook.getZ(),
                     12, 0.28D, 0.02D, 0.28D, 0.02D);

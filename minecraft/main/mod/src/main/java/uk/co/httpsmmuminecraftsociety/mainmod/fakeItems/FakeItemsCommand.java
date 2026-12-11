@@ -3,18 +3,19 @@ package uk.co.httpsmmuminecraftsociety.mainmod.fakeItems;
 import uk.co.httpsmmuminecraftsociety.mainmod.money.DabloonInteractionLog;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.mojang.brigadier.suggestion.SuggestionProvider;
+import net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.CommandPermissionLevels;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.item.ItemStack;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.fakeItemDefs.CharmItemFeature;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.fakeItemDefs.FakeItem;
@@ -25,16 +26,16 @@ import java.util.Comparator;
 public final class FakeItemsCommand {
     private FakeItemsCommand() {}
 
-    private static final SuggestionProvider<CommandSourceStack> FAKE_ITEM_SUGGESTIONS = (ctx, builder) ->
-            SharedSuggestionProvider.suggest(
+    private static final ServerOnlyCustomSuggestion FAKE_ITEM_SUGGESTIONS = (server, ctx, builder) ->
+            SuggestionContext.suggest(
                     FakeItems.ALL.stream()
                             .map(FakeItem::id)
                             .sorted(Comparator.naturalOrder()),
                     builder
             );
 
-    private static final SuggestionProvider<CommandSourceStack> CHARM_LEVEL_SUGGESTIONS = (ctx, builder) -> {
-        FakeItem item = FakeItems.ID_MAP.get(StringArgumentType.getString(ctx, "id"));
+    private static final ServerOnlyCustomSuggestion CHARM_LEVEL_SUGGESTIONS = (server, ctx, builder) -> {
+        FakeItem item = FakeItems.ID_MAP.get(StringArgument.getString(ctx, "id"));
         CharmItemFeature charm = item == null ? null : item.getFeature(CharmItemFeature.class);
         if (charm == null) {
             return builder.buildFuture();
@@ -53,33 +54,33 @@ public final class FakeItemsCommand {
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
                 Commands.literal("givefake")
-                        .requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                         .then(Commands.argument("targets", EntityArgument.players())
-                                .then(Commands.argument("id", StringArgumentType.word())
-                                        .suggests(FAKE_ITEM_SUGGESTIONS)
+                                .then(Commands.argument("id", StringArgument.word())
+                                        .suggests(SuggestionProviders.serverOnly(FAKE_ITEM_SUGGESTIONS))
                                         .executes(ctx -> give(
                                                 ctx.getSource(),
                                                 EntityArgument.getPlayers(ctx, "targets"),
-                                                StringArgumentType.getString(ctx, "id"),
+                                                StringArgument.getString(ctx, "id"),
                                                 1,
                                                 null
                                         ))
-                                        .then(Commands.argument("amount", IntegerArgumentType.integer(1, 1_000_000))
+                                        .then(Commands.argument("amount", IntegerArgument.integer(1, 1_000_000))
                                                 .executes(ctx -> give(
                                                         ctx.getSource(),
                                                         EntityArgument.getPlayers(ctx, "targets"),
-                                                        StringArgumentType.getString(ctx, "id"),
-                                                        IntegerArgumentType.getInteger(ctx, "amount"),
+                                                        StringArgument.getString(ctx, "id"),
+                                                        IntegerArgument.getInteger(ctx, "amount"),
                                                         null
                                                 ))
-                                                .then(Commands.argument("charm_level", IntegerArgumentType.integer(0))
-                                                        .suggests(CHARM_LEVEL_SUGGESTIONS)
+                                                .then(Commands.argument("charm_level", IntegerArgument.integer(0))
+                                                        .suggests(SuggestionProviders.serverOnly(CHARM_LEVEL_SUGGESTIONS))
                                                         .executes(ctx -> give(
                                                                 ctx.getSource(),
                                                                 EntityArgument.getPlayers(ctx, "targets"),
-                                                                StringArgumentType.getString(ctx, "id"),
-                                                                IntegerArgumentType.getInteger(ctx, "amount"),
-                                                                IntegerArgumentType.getInteger(ctx, "charm_level")
+                                                                StringArgument.getString(ctx, "id"),
+                                                                IntegerArgument.getInteger(ctx, "amount"),
+                                                                IntegerArgument.getInteger(ctx, "charm_level")
                                                         ))
                                                 )
                                         )

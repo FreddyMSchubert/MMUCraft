@@ -1,15 +1,15 @@
 package uk.co.httpsmmuminecraftsociety.mainmod.mixin;
 
-import com.mojang.brigadier.ParseResults;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.CommandResultCallback;
 import net.minecraft.commands.Commands;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import uk.co.httpsmmuminecraftsociety.mainmod.commands.CommandExecutionLogger;
+import uk.co.httpsmmuminecraftsociety.mainmod.PlayerCommandWhitelist;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -20,29 +20,37 @@ public final class CommandExecutionMixin {
             ThreadLocal.withInitial(ArrayDeque::new);
 
     @ModifyVariable(method = "performCommand", at = @At("HEAD"), argsOnly = true, ordinal = 0)
-    private ParseResults<CommandSourceStack> mainmod$attachCommandOutcome(
-            ParseResults<CommandSourceStack> parseResults,
-            ParseResults<CommandSourceStack> originalParseResults,
+    private static CommandSourceStack mainmod$attachCommandOutcome(
+            CommandSourceStack source,
+            CommandSourceStack originalSource,
+            net.minecraft.commands.ParseBox.Result parseResults,
             String command
     ) {
         CommandResultCallback outcome = CommandExecutionLogger.record(
-                parseResults.getContext().getSource(),
+                source,
                 command
         );
         mainmod$commandOutcomes.get().push(outcome);
-        return Commands.mapSource(parseResults, source ->
-                source.withCallback(outcome, CommandResultCallback::chain)
-        );
+        return source.withCallback(outcome, CommandResultCallback::chain);
     }
 
     @Inject(method = "performCommand", at = @At("RETURN"))
-    private void mainmod$finishCommandOutcome(
-            ParseResults<CommandSourceStack> parseResults,
+    private static void mainmod$finishCommandOutcome(
+            CommandSourceStack source,
+            net.minecraft.commands.ParseBox.Result parseResults,
             String command,
             CallbackInfo callback
     ) {
         Deque<CommandResultCallback> outcomes = mainmod$commandOutcomes.get();
         CommandExecutionLogger.finish(outcomes.pop());
         if (outcomes.isEmpty()) mainmod$commandOutcomes.remove();
+    }
+
+    @Inject(method = "performPrefixedCommand", at = @At("HEAD"), cancellable = true)
+    private void mainmod$rejectDisallowedPlayerCommand(CommandSourceStack source, String command, CallbackInfo callback) {
+        if (!PlayerCommandWhitelist.mayExecute(source, command)) {
+            source.sendFailure(net.minecraft.network.chat.Component.literal("That command is not available."));
+            callback.cancel();
+        }
     }
 }

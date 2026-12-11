@@ -7,15 +7,15 @@ MMUCraft has four main parts. `services/web` is the Next.js website. `services/a
 
 Surprising Saturday uses a second Minecraft container with the Killshift mod. It starts 15 minutes before a scheduled event or when committee members turn it on for testing. Players can enter when the event starts. See [the implementation guide](docs/surprising-saturday-implementation.md) for the route, score, image, and log paths.
 
-The server targets Minecraft Java `26.3`. See the [migration report](docs/minecraft-26.3-migration.md) for dependency versions, fixes, verification results, and the staging checklist.
+The main server, waiting room, and proxy target Minecraft Java `26.4`. Surprising Saturday remains on `26.3` until it is used again. The [26.3 migration report](docs/minecraft-26.3-migration.md) is a record of the previous upgrade.
 
 ## Emotes
 
-The main and Surprising Saturday servers install Emotecraft `3.5.0-a.build.169` and Player Animation Library `1.2.7` for Minecraft `26.3`. To play emotes and see other players' emotes, install [Emotecraft](https://modrinth.com/plugin/emotecraft/version/3.5.0-a.build.169) and its required [Player Animation Library](https://modrinth.com/mod/player-animation-library/version/1.2.7) on your client, using builds for Minecraft `26.3` and your mod loader. Press `B` in game to open the emote wheel. Players without the client mods can still join, but cannot see the emotes.
+The main server installs [Emotecraft](https://modrinth.com/plugin/emotecraft) and [Player Animation Library](https://modrinth.com/mod/player-animation-library) for Minecraft `26.4`. Install matching `26.4` builds on your client to play emotes and see other players' emotes. Press `B` in game to open the emote wheel. Players without the client mods can still join, but cannot see the emotes. Surprising Saturday still uses its `26.3` versions.
 
 ## Chunk Debug
 
-The main server installs [ChunkDebug](https://modrinth.com/mod/chunk-debug). Install the matching Fabric mod on your client to use its `F6` map. The server permits operators to use the map.
+The main server installs [ChunkDebug](https://modrinth.com/mod/chunk-debug) when a `26.4` build is available. Install the matching Fabric mod on your client to use its `F6` map. The server permits operators to use the map.
 
 ## Development
 
@@ -52,9 +52,9 @@ Use `make db-generate`, `make db-check`, and `make db-studio` for database work.
 
 Simple Voice Chat provides proximity audio up to 48 blocks and whisper audio up to 24 blocks. Players can also create groups for distance-independent chat. Players without the client mod can still join, but cannot send or receive voice audio.
 
-The setup installs Simple Voice Chat Fabric for Minecraft `26.3` on the main and event servers, the Paper plugin `2.6.24` for the waiting room, and the Velocity plugin `2.6.18`. Velocity publishes UDP port `24454` and forwards voice packets to the private backend. The containers have separate network addresses, so they can use the same internal port. See the [official proxy setup](https://modrepo.de/minecraft/voicechat/wiki/proxy_setup).
+The setup installs Simple Voice Chat Fabric for Minecraft `26.4` on the main server and keeps the `26.3` build on the event server. Velocity uses the `26.4` compatible Voice Chat plugin `2.6.26` and publishes UDP port `24454` to forward voice packets to the private backend. The waiting room's Paper Voice Chat plugin is temporarily omitted until it has a `26.4` build, so voice chat is unavailable there. See the [official proxy setup](https://modrepo.de/minecraft/voicechat/wiki/proxy_setup).
 
-Install [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) for Minecraft `26.3` and your client mod loader. Join the server, press `V`, and complete the microphone setup. Use push-to-talk or voice activation. Leave your group to use proximity chat.
+Install [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) for Minecraft `26.4` and your client mod loader. Join the server, press `V`, and complete the microphone setup. Use push-to-talk or voice activation. Leave your group to use proximity chat.
 
 Run `make` to build the images and start the updated local setup. Allow inbound UDP `24454` in the host firewall and hosting panel. For a home server, forward this UDP port through the router. TCP port `25565` alone does not carry voice audio.
 

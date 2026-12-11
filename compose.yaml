@@ -125,7 +125,7 @@ services:
         environment:
             EULA: 'TRUE'
             TYPE: PAPER
-            VERSION: '26.3'
+            VERSION: '26.4'
             COPY_CONFIG_DEST: /data
             SKIP_SERVER_PROPERTIES: 'true'
             SYNC_SKIP_NEWER_IN_DESTINATION: 'false'
@@ -164,17 +164,17 @@ services:
             TZ: Europe/London
             EULA: 'TRUE'
             TYPE: FABRIC
-            VERSION: '26.3'
-            FABRIC_LOADER_VERSION: '0.19.5'
+            VERSION: '26.4'
+            FABRIC_LOADER_VERSION: '0.20.1'
             # qraftyfied includes Bamboo, Japanese, Jungle, End, Halloween,
             # Underground, Mushroom, and Mountain Villages, plus its world structures.
             # Mangrove and Dappled Villages are separate. Oil rigs and industrial
             # structures are intentionally absent.
-            # itzg selects compatible 26.3 Fabric builds; optional mods wait for a matching version.
+            # itzg selects compatible 26.4 Fabric builds; optional mods wait for a matching version.
             MODRINTH_PROJECTS: |-
                 fabric-api
                 chunky?
-                chunk-debug
+                chunk-debug?
                 lithium?
                 ferrite-core?
                 scalablelux?:alpha
@@ -192,7 +192,6 @@ services:
                 universal-bone-meal?
                 appleskin?
                 armor-poser?:beta
-                fabricproxy-lite
                 simple-voice-chat:beta
                 emotecraft:alpha
                 player-animation-library:beta
@@ -206,10 +205,10 @@ services:
                 datapack:structory?
                 datapack:structory-towers?
                 datapack:nullscape
-                true-ending
+                true-ending?
                 datapack:geophilic?
             MODRINTH_DOWNLOAD_DEPENDENCIES: required
-            VANILLATWEAKS_SHARECODE: 9BVPEY,tMF7Zf
+            VANILLATWEAKS_SHARECODE: ZTIcQJ,QqDwia
             MEMORY: 2G
             INIT_MEMORY: 1G
             STOP_DURATION: '110'

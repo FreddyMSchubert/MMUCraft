@@ -157,7 +157,7 @@ public class MainMod implements ModInitializer {
         ThunderRitual.init();
 
         ServerLifecycleEvents.SERVER_STARTED.register(this::registerGamerules);
-        ServerLifecycleEvents.SERVER_STARTED.register(PlayerCommandWhitelist::apply);
+        PlayerCommandWhitelist.init();
         ServerTickEvents.END_LEVEL_TICK.register(CharmsManager::onPlayerTick);
         ServerTickEvents.END_LEVEL_TICK.register(PotionOfDisplacementCharm::tickPools);
         ServerTickEvents.END_LEVEL_TICK.register(ParticleEmission::tick);

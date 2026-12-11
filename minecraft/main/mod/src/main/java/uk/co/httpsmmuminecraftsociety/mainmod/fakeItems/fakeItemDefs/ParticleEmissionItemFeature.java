@@ -4,8 +4,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import net.minecraft.commands.ParseContext;
 import net.minecraft.commands.arguments.ParticleArgument;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
@@ -13,6 +13,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
@@ -28,10 +29,11 @@ public record ParticleEmissionItemFeature(List<Emission> particles, Map<String, 
 
     public record Emission(String particle, Vec3 from, Vec3 to, int minTicks, int maxTicks,
                            String color, float scale, String arguments) {
-        public ParticleOptions options(HolderLookup.Provider registries) {
+        public ParticleOptions options(ServerLevel level) {
             if (arguments != null) {
                 try {
-                    return ParticleArgument.readParticle(new StringReader(particle + arguments), registries);
+                    return ParticleArgument.INSTANCE.parse(new StringReader(particle + arguments),
+                            ParseContext.of(level.getServer().createCommandSourceStack(level)));
                 } catch (CommandSyntaxException ignored) {
                     return null;
                 }

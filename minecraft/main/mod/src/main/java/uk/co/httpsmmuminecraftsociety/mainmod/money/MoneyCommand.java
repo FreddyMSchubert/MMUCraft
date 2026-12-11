@@ -1,15 +1,15 @@
 package uk.co.httpsmmuminecraftsociety.mainmod.money;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 
 public final class MoneyCommand {
     private MoneyCommand() {}
@@ -21,7 +21,7 @@ public final class MoneyCommand {
     private static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
                 Commands.literal("dabloons")
-                        .requires(src -> src.permissions().hasPermission(Permissions.COMMANDS_ADMIN))
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                         .then(Commands.literal("get")
                                 .then(Commands.argument("target", EntityArgument.player())
                                         .executes(ctx -> get(
@@ -42,11 +42,11 @@ public final class MoneyCommand {
     ) {
         return Commands.literal(name)
                 .then(Commands.argument("target", EntityArgument.player())
-                        .then(Commands.argument("amount", IntegerArgumentType.integer(0))
+                        .then(Commands.argument("amount", IntegerArgument.integer(0))
                                 .executes(ctx -> operation.run(
                                         ctx.getSource(),
                                         EntityArgument.getPlayer(ctx, "target"),
-                                        IntegerArgumentType.getInteger(ctx, "amount")
+                                        IntegerArgument.getInteger(ctx, "amount")
                                 ))
                         )
                 );

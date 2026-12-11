@@ -1,10 +1,11 @@
 package uk.co.httpsmmuminecraftsociety.mainmod.grpc;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
+import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtOps;
@@ -14,7 +15,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import uk.co.httpsmmuminecraftsociety.mainmod.MainMod;
@@ -41,15 +41,14 @@ public final class AdventRewardFiles {
     public static void init() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registries, environment) -> dispatcher.register(
                 Commands.literal("adventitem")
-                        .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_ADMIN)
-                                && source.getPlayer() != null)
+                        .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_ADMINS))
                         .then(Commands.literal("copy")
                                 .executes(context -> copy(context.getSource().getPlayerOrException())))
                         .then(Commands.literal("preview")
-                                .then(Commands.argument("day", IntegerArgumentType.integer(1, 24))
+                                .then(Commands.argument("day", IntegerArgument.integer(1, 24))
                                         .executes(context -> GameplayAdventOperations.previewFile(
                                                 context.getSource().getPlayerOrException(),
-                                                IntegerArgumentType.getInteger(context, "day")))))
+                                                IntegerArgument.getInteger(context, "day")))))
         ));
     }
 

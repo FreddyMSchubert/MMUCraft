@@ -66,12 +66,12 @@ public final class AnimalCrossingFishingTiming {
     }
 
     public static int lureLevel(int lureSpeed) {
-        if (lureSpeed <= 3) return Mth.clamp(lureSpeed, 0, 3);
-        return Mth.clamp(Math.round(lureSpeed / 100.0F), 0, 3);
+        if (lureSpeed <= 3) return Math.clamp(lureSpeed, 0, 3);
+        return Math.clamp(Math.round(lureSpeed / 100.0F), 0, 3);
     }
 
     public static double lureBookShortcutChance(int lureLevel) {
-        return switch (Mth.clamp(lureLevel, 0, 3)) {
+        return switch (Math.clamp(lureLevel, 0, 3)) {
             case 0 -> 0.25D;
             case 1 -> 0.125D;
             case 2 -> 0.05D;

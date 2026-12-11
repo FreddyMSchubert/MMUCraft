@@ -63,7 +63,7 @@ public final class ParticleEmission {
             schedule.lastSeen = tick;
             if (tick < schedule.nextTick) continue;
             schedule.nextTick = tick + delay(level, spec);
-            ParticleOptions options = spec.options(level.registryAccess());
+            ParticleOptions options = spec.options(level);
             if (options == null) continue; // An unknown type or invalid particle arguments cannot be spawned.
             Vec3 modelPoint = new Vec3(
                     between(level, spec.from().x, spec.to().x),

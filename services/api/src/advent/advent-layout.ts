@@ -5,9 +5,9 @@ export const ADVENT_YEAR = 2026;
 export const ADVENT_WIDTH = 16;
 export const ADVENT_DAYS = 24;
 export const TEXTURE_ROOT =
-	'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.3/assets/minecraft/textures/block/';
+	'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/block/';
 export const CHEST_TEXTURE_URL =
-	'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.3/assets/minecraft/textures/entity/chest/christmas.png';
+	'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4/assets/minecraft/textures/entity/chest/christmas.png';
 export const SNAPSHOT_TEXTURE_ROOT =
 	'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.4-snapshot-5/assets/minecraft/textures/block/';
 

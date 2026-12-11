@@ -1,13 +1,12 @@
 FROM itzg/minecraft-server:java25 AS prepared
-ENV EULA=TRUE TYPE=PAPER VERSION=26.3 PAPER_CUSTOM_JAR=/data/paper-26.3-140.jar
-ADD --checksum=sha256:98aabc113a80b9b5e183475e839a17cf99c39c915a1f46b8f35a5e89fd5de0f1 https://fill-data.papermc.io/v1/objects/98aabc113a80b9b5e183475e839a17cf99c39c915a1f46b8f35a5e89fd5de0f1/paper-26.3-140.jar /data/paper-26.3-140.jar
+ENV EULA=TRUE TYPE=PAPER VERSION=26.4 PAPER_CUSTOM_JAR=/data/paper-26.4-63.jar
+ADD --checksum=sha256:8c4a46914d0954318ea31a0bc6c09d376197c97ea368d88bd3d776ca76ef9de4 https://fill-data.papermc.io/v1/objects/8c4a46914d0954318ea31a0bc6c09d376197c97ea368d88bd3d776ca76ef9de4/paper-26.4-63.jar /data/paper-26.4-63.jar
 RUN SETUP_ONLY=true /start \
     && mkdir -p /image/prepared \
     && cp -a /data/. /image/prepared/
 
 FROM itzg/minecraft-server:java25
-ENV EULA=TRUE TYPE=PAPER VERSION=26.3
-ENV PLUGINS=https://cdn.modrinth.com/data/9eGKb6K1/versions/EJth3OAr/voicechat-bukkit-2.6.24.jar
+ENV EULA=TRUE TYPE=PAPER VERSION=26.4
 COPY --from=prepared /image/prepared /image/prepared
 COPY minecraft/waiting-room/plugin/build/libs/mmucraft-waiting-room-1.0.0.jar /plugins/waiting-room.jar
 COPY minecraft/waiting-room/server.properties /config/server.properties

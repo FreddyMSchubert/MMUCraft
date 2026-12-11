@@ -112,13 +112,13 @@ services:
         environment:
             EULA: 'TRUE'
             TYPE: FABRIC
-            VERSION: '26.3'
+            VERSION: '26.4'
             FABRIC_LOADER_VERSION: '0.20.1'
             MODRINTH_PROJECTS: |-
                 fabric-api
-                spark:e3hsPc1o
+                spark
                 chunky?
-                chunk-debug
+                chunk-debug?
                 lithium?
                 ferrite-core?
                 scalablelux?:alpha
@@ -136,12 +136,11 @@ services:
                 universal-bone-meal?
                 appleskin?
                 armor-poser?:beta
-                fabricproxy-lite
                 simple-voice-chat:beta
                 emotecraft:alpha
                 player-animation-library:beta
                 wits
-                ledger
+                ledger?
                 fabric-language-kotlin
                 datapack:blazeandcaves-advancements-pack
                 datapack:dungeons-and-taverns?
@@ -152,10 +151,10 @@ services:
                 datapack:structory?
                 datapack:structory-towers?
                 datapack:nullscape
-                true-ending
+                true-ending?
                 datapack:geophilic?
             MODRINTH_DOWNLOAD_DEPENDENCIES: required
-            VANILLATWEAKS_SHARECODE: 9BVPEY,vU2ltp
+            VANILLATWEAKS_SHARECODE: ZTIcQJ,QqDwia
             STOP_DURATION: '110'
             USE_MEOWICE_FLAGS: 'true'
             ENABLE_ROLLING_LOGS: 'false'
@@ -203,7 +202,7 @@ services:
         environment:
             EULA: 'TRUE'
             TYPE: PAPER
-            VERSION: '26.3'
+            VERSION: '26.4'
             COPY_CONFIG_DEST: /data
             SKIP_SERVER_PROPERTIES: 'true'
             SYNC_SKIP_NEWER_IN_DESTINATION: 'false'

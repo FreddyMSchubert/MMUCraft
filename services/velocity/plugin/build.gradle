@@ -11,8 +11,8 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.velocitypowered:velocity-api:4.2.0'
-    annotationProcessor 'com.velocitypowered:velocity-api:4.2.0'
+    compileOnly 'com.velocitypowered:velocity-api:4.3.2-SNAPSHOT'
+    annotationProcessor 'com.velocitypowered:velocity-api:4.3.2-SNAPSHOT'
     implementation 'com.google.code.gson:gson:2.13.2'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

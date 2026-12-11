@@ -80,10 +80,12 @@ final class InventoryViewMenu extends AbstractContainerMenu {
 
     private void addInventorySlots(Inventory inventory) {
         for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
-            addSlot(new Slot(inventory, slot, 8 + slot % COLUMNS * 18, 18 + slot / COLUMNS * 18));
+            addSlot(new Slot(inventory, slot, 8 + slot % COLUMNS * 18, 18 + slot / COLUMNS * 18,
+                    slot < 9 ? Slot.Section.HOTBAR : Slot.Section.INVENTORY));
         }
         for (int menuSlot = 0; menuSlot < EQUIPMENT_SLOTS.length; menuSlot++) {
-            addSlot(new Slot(inventory, EQUIPMENT_SLOTS[menuSlot], 8 + menuSlot * 18, 18 + 4 * 18));
+            addSlot(new Slot(inventory, EQUIPMENT_SLOTS[menuSlot], 8 + menuSlot * 18, 18 + 4 * 18,
+                    Slot.Section.EQUIPMENT));
         }
     }
 
@@ -98,7 +100,7 @@ final class InventoryViewMenu extends AbstractContainerMenu {
         for (int row = 0; row < rows; row++) {
             for (int column = 0; column < COLUMNS; column++) {
                 int slot = column + row * COLUMNS;
-                addSlot(new Slot(container, slot, 8 + column * 18, 18 + row * 18));
+                addSlot(new Slot(container, slot, 8 + column * 18, 18 + row * 18, Slot.Section.CONTAINER));
             }
         }
     }
@@ -156,7 +158,7 @@ final class InventoryViewMenu extends AbstractContainerMenu {
 
     private static final class LockedSlot extends Slot {
         private LockedSlot(Container container, int slot, int x, int y) {
-            super(container, slot, x, y);
+            super(container, slot, x, y, Slot.Section.CONTAINER);
         }
 
         @Override

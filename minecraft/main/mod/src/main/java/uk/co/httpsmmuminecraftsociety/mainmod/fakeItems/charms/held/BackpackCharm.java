@@ -198,7 +198,7 @@ public class BackpackCharm implements Charm, UseCallbackCharm {
 
     private static class BackpackSlot extends Slot {
         BackpackSlot(BackpackContainer container, int slot, int x, int y) {
-            super(container, slot, x, y);
+            super(container, slot, x, y, Slot.Section.CONTAINER);
         }
 
         @Override

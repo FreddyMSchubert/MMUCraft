@@ -172,10 +172,12 @@ public final class ExplosiveFireCheck {
         TestMenu(SimpleContainer contents, Inventory inventory) {
             super(null, 1);
             for (int slot = 0; slot < contents.getContainerSize(); slot++) {
-                addSlot(new Slot(contents, slot, 0, 0));
+                addSlot(new Slot(contents, slot, 0, 0, Slot.Section.CONTAINER));
             }
             if (inventory != null) {
-                for (int slot = 0; slot < 36; slot++) addSlot(new Slot(inventory, slot, 0, 0));
+                for (int slot = 0; slot < 36; slot++)
+                    addSlot(new Slot(inventory, slot, 0, 0,
+                            slot < 9 ? Slot.Section.HOTBAR : Slot.Section.INVENTORY));
             }
         }
 

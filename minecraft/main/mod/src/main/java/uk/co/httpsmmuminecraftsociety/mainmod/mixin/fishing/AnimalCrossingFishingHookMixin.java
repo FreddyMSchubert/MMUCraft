@@ -191,13 +191,11 @@ public abstract class AnimalCrossingFishingHookMixin implements FishingRodCast {
             method = "tick",
             at = @At(
                     value = "INVOKE",
-                    target = "Lnet/minecraft/world/phys/Vec3;add(DDD)Lnet/minecraft/world/phys/Vec3;",
+                    target = "Lnet/minecraft/world/entity/projectile/FishingHook;addDeltaMovement(DDD)V",
                     ordinal = 0
             )
     )
-    private Vec3 mainmod$preventTickingBiteDip(Vec3 velocity, double x, double y, double z) {
-        return velocity;
-    }
+    private void mainmod$preventTickingBiteDip(FishingHook hook, double x, double y, double z) {}
 
     @Inject(method = "<init>(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/Level;II)V", at = @At("RETURN"))
     private void mainmod$applyCastModifier(Player player, Level level, int luck, int lureSpeed, CallbackInfo ci) {
@@ -356,7 +354,7 @@ public abstract class AnimalCrossingFishingHookMixin implements FishingRodCast {
         this.mainmod$orbitDegrees += this.mainmod$orbitDrift;
         if ((this.mainmod$animationTicks & 15) == 0 && hook.getRandom().nextFloat() < 0.35F) {
             this.mainmod$orbitDrift += (hook.getRandom().nextBoolean() ? 1.0D : -1.0D) * 0.035D;
-            this.mainmod$orbitDrift = Mth.clamp((float) this.mainmod$orbitDrift, -0.42F, 0.42F);
+            this.mainmod$orbitDrift = Math.clamp((float) this.mainmod$orbitDrift, -0.42F, 0.42F);
         }
 
         if (this.mainmod$phase == AnimalCrossingFishingPhase.ARRIVING) {

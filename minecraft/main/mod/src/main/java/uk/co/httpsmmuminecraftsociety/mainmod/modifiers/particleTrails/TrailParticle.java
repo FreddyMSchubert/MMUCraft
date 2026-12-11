@@ -78,7 +78,7 @@ public enum TrailParticle {
     SWEEP_ATTACK(Items.IRON_SWORD, "Sweeping arc", ParticleTypes.SWEEP_ATTACK),
     ITEM_SLIME(Items.SLIME_BALL, "Slime", ParticleTypes.ITEM_SLIME),
     ITEM_COBWEB(Items.COBWEB, "Cobweb", ParticleTypes.ITEM_COBWEB),
-    ITEM_SNOWBALL(Items.SNOWBALL, "Snowball", ParticleTypes.ITEM_SNOWBALL),
+    ITEM_SNOWBALL(Items.SNOWBALL, "Snowball", new ItemParticleOption(ParticleTypes.ITEM, Items.SNOWBALL)),
     SNOWFLAKE(Items.SNOW_BLOCK, "Snowflakes", ParticleTypes.SNOWFLAKE),
     SPLASH(Items.PRISMARINE_SHARD, "Water splash", ParticleTypes.SPLASH),
     BUBBLE_POP(Items.PRISMARINE_CRYSTALS, "Bubble pop", ParticleTypes.BUBBLE_POP),
@@ -123,7 +123,7 @@ public enum TrailParticle {
     public final ParticleOptions options;
 
     TrailParticle(Item ingredient, DyeColor dye) {
-        this(ingredient, title(dye.getName()) + " dust", new DustParticleOptions(boostColor(dye.getTextureDiffuseColor()), 0.9f));
+        this(ingredient, title(dye.getName()) + " dust", new DustParticleOptions(boostColor(net.minecraft.util.CommonColors.TEXTURE_TINT_COLORS.pick(dye)), 0.9f));
     }
 
     TrailParticle(Item ingredient, String label, ParticleOptions options) {

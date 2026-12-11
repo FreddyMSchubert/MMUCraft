@@ -187,8 +187,6 @@ services:
                 tt20?
                 immersive-optimization?
                 clumps?
-                lazyai?
-                lmd?
                 universal-bone-meal?
                 appleskin?
                 armor-poser?:beta
@@ -260,8 +258,6 @@ services:
                 krypton?
                 structure-layout-optimizer?
                 clumps?
-                lazyai?
-                lmd?
                 fabric-language-kotlin
                 simple-voice-chat:beta
             MODRINTH_DOWNLOAD_DEPENDENCIES: required

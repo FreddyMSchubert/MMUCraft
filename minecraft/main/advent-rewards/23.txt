@@ -1,4 +1,4 @@
-# Pym disks
-@fake shrinking-disc 1
-@fake growing-disc 1
+# Alice Baulbes
+@fake shrinking-bauble 1
+@fake growing-bauble 1
 {item:{id:"minecraft:book",count:1}}

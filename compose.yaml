@@ -204,7 +204,6 @@ services:
                 datapack:qraftys-dappled-villages?
                 datapack:structory?
                 datapack:structory-towers?
-                datapack:nullscape
                 true-ending?
                 datapack:geophilic?
             MODRINTH_DOWNLOAD_DEPENDENCIES: required

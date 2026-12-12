@@ -22,6 +22,7 @@ import org.jspecify.annotations.Nullable;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.FakeItems;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.consumable.InvisiCarrotCharm;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.consumable.PotionOfDisplacementCharm;
+import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.consumable.PotionOfFrostseekingCharm;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.consumable.PotionOfInsomniaCharm;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.consumable.PotionOfResonanceCharm;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.consumable.PotionOfReturningCharm;
@@ -64,6 +65,7 @@ public class CharmsManager
             Map.entry(25, new PotionOfReturningCharm()),
             Map.entry(26, new UmbrellaCharm()),
             Map.entry(27, new PotionOfDisplacementCharm()),
+            Map.entry(PotionOfFrostseekingCharm.CHARM_ID, new PotionOfFrostseekingCharm()),
             Map.entry(28, new SculkPhialCharm()),
             Map.entry(29, new PotionOfInsomniaCharm()),
             Map.entry(30, new WalletCharm()),

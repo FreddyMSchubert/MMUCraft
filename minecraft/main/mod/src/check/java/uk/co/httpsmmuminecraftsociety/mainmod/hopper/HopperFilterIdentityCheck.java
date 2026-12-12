@@ -111,7 +111,7 @@ public final class HopperFilterIdentityCheck {
         var bottles = new HopperFilterGroups.Group("bottles", "Bottled Items",
                 groupItems(Path.of(args[0], "bottles.json")), Set.of(), Set.of(), Set.of(), Set.of());
         assert allPotions.items().containsAll(Set.of("mainmod:charm-potion-displacement",
-                "mainmod:charm-potion-insomnia", "mainmod:charm-potion-resonance",
+                "mainmod:charm-potion-frostseeking", "mainmod:charm-potion-insomnia", "mainmod:charm-potion-resonance",
                 "mainmod:charm-potion-returning"));
         for (var bottle : List.of(Items.POTION, Items.SPLASH_POTION, Items.LINGERING_POTION)) {
             ItemStack healing = PotionContents.createItemStack(bottle, Potions.HEALING);

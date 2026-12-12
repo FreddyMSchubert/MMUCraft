@@ -407,7 +407,7 @@ public class PotionOfDisplacementCharm implements Charm, ConsumableCallbacksChar
         SEARCHES.remove(playerId);
     }
 
-    private static boolean isDimensionEnabled(ServerLevel level) {
+    static boolean isDimensionEnabled(ServerLevel level) {
         return level.dimension().equals(Level.NETHER) ? FeatureToggles.isEnabled(FeatureToggles.NETHER)
                 : !level.dimension().equals(Level.END) || FeatureToggles.isEnabled(FeatureToggles.VOID);
     }

@@ -19,7 +19,7 @@ tips:
 
 # Teleportation Potions
 
-There are 3 teleportation potions available on the server, all of which are **supremely useful** for getting around quickly.
+The server's teleportation potions help you get around quickly.
 
 :::note
 Endermen now drop significantly more ender pearls when killed, making many of these recipes quite cheap actually!
@@ -90,6 +90,20 @@ Here's how to teleport to a player that is currently holding the same item you a
 :::recipe-items
 [Compass](https://minecraft.wiki/w/Compass) (TC) · [Amethyst Shard](https://minecraft.wiki/w/Amethyst_Shard) (CL, CR) · [Water Bottle](https://minecraft.wiki/w/Water_Bottle) (C) · [Ender Pearl](https://minecraft.wiki/w/Ender_Pearl) (BC) → Potion of Resonance ×4
 :::
+
+:::drop-item charm-potion-frostseeking
+### Potion of Frostseeking
+
+:::drop-indicator
+
+This potion takes you to the surface above an Ice Cave within 15,000 blocks of Overworld spawn. Each trip takes you to a different area from your last Frostseeking trip.
+
+The server prepares safe landing spots in advance. If a spot is still being prepared, you keep your potion and can try again shortly.
+
+:::recipe-items
+[Compass](https://minecraft.wiki/w/Compass) (TC) · [Blue Ice](https://minecraft.wiki/w/Blue_Ice) (CL, CR) · [Water Bottle](https://minecraft.wiki/w/Water_Bottle) (C) · [Ender Pearl](https://minecraft.wiki/w/Ender_Pearl) (BC) → Potion of Frostseeking ×4
+:::
+:::end-drop
 
 ## Teleporting with Mobs
 

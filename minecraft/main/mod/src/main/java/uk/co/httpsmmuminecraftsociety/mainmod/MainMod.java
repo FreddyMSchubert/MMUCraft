@@ -56,6 +56,7 @@ import uk.co.httpsmmuminecraftsociety.mainmod.fishing.AnimalCrossingFishShadowDi
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.LegacyFakeItemMigration;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.CharmsManager;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.consumable.PotionOfDisplacementCharm;
+import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.consumable.PotionOfFrostseekingCharm;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.consumable.PotionOfInsomniaCharm;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.glider.GliderFlight;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.CosmeticsManager;
@@ -160,6 +161,7 @@ public class MainMod implements ModInitializer {
         PlayerCommandWhitelist.init();
         ServerTickEvents.END_LEVEL_TICK.register(CharmsManager::onPlayerTick);
         ServerTickEvents.END_LEVEL_TICK.register(PotionOfDisplacementCharm::tickPools);
+        ServerTickEvents.END_LEVEL_TICK.register(PotionOfFrostseekingCharm::tickPool);
         ServerTickEvents.END_LEVEL_TICK.register(ParticleEmission::tick);
         ServerTickEvents.END_LEVEL_TICK.register(Sleds::tick);
         ServerTickEvents.END_SERVER_TICK.register(SnowballMachineGun::tick);
@@ -265,6 +267,7 @@ public class MainMod implements ModInitializer {
             PlayerDisguises.stopping();
             RedstoneRemoteCharm.clear();
             PotionOfDisplacementCharm.clearSearches();
+            PotionOfFrostseekingCharm.clearPool();
             MetricsServer.stop();
             GrpcBridge.stop();
         });

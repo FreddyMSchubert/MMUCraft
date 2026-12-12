@@ -9,6 +9,6 @@
 		"ground": true,
 		"wall": false,
 		"ceiling": false,
-		"lightLevel": 7
+		"lightLevel": 0
 	}
 }

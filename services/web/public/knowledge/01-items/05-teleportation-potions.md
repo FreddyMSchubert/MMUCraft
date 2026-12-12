@@ -96,9 +96,11 @@ Here's how to teleport to a player that is currently holding the same item you a
 
 :::drop-indicator
 
-This potion takes you to the surface above an Ice Cave within 15,000 blocks of Overworld spawn. Each trip takes you to a different area from your last Frostseeking trip.
+Looking for an ice cave? Most of the world was generated already, so finding one may be a pain. To alleviate this, you can instead use a Potion of Frostseeking!
 
-The server prepares safe landing spots in advance. If a spot is still being prepared, you keep your potion and can try again shortly.
+A Potion of Frostseeking will teleport you somewhere above an Ice Cave when drunk. Remember to bring a potion of returning to get back!
+
+![Potion of Frostseeking Crafting Recipe](/assets/knowledge/items/tp-potions/frostseeking.png)
 
 :::recipe-items
 [Compass](https://minecraft.wiki/w/Compass) (TC) · [Blue Ice](https://minecraft.wiki/w/Blue_Ice) (CL, CR) · [Water Bottle](https://minecraft.wiki/w/Water_Bottle) (C) · [Ender Pearl](https://minecraft.wiki/w/Ender_Pearl) (BC) → Potion of Frostseeking ×4

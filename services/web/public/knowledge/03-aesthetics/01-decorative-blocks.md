@@ -17,7 +17,7 @@ tips:
 Ever thought there aren't enough decorations in game? Why not give these a try! Just craft them and place them down like blocks - you can even right click to rotate them.
 
 
-:::drop-item deco-christmas-tree
+:::drop-item cosmetic-christmas-tree
 ## Christmas Tree
 
 :::drop-indicator

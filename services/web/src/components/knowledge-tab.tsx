@@ -89,6 +89,7 @@ export function KnowledgeTab({
 	const activePageUnlocked = activePage?.unlocked === true;
 	const activePagePath = !showingSearch && activePageUnlocked ? activePage.path : null;
 	const contentVersion = data?.contentVersion ?? 0;
+	const knowledgeDate = data?.knowledgeDate ?? '';
 	const searchResults = searchResponse.query === searchQuery ? searchResponse.results : [];
 	const searchError = searchResponse.query === searchQuery ? searchResponse.error : '';
 	const searching = Boolean(searchQuery && searchResponse.query !== searchQuery);
@@ -164,7 +165,7 @@ export function KnowledgeTab({
 		return () => {
 			cancelled = true;
 		};
-	}, [searchQuery, showingSearch]);
+	}, [searchQuery, showingSearch, knowledgeDate]);
 
 	const markRead = useCallback(async () => {
 		if (!activePage?.unlocked || activePage.unlockedByDefault || markingRead) return;
@@ -278,6 +279,7 @@ export function KnowledgeTab({
 	const renderedHtml = useMemo(() => {
 		const visibleMarkdown = filterDropGuards(
 			pageMarkdown,
+			knowledgeDate,
 			new Set(data?.enabledDropIds ?? []),
 			data?.drops ?? [],
 			activePage?.gameplayToggle ?? null,
@@ -291,6 +293,7 @@ export function KnowledgeTab({
 		data?.enabledDropIds,
 		data?.drops,
 		data?.itemDrops,
+		knowledgeDate,
 		pageMarkdown,
 	]);
 

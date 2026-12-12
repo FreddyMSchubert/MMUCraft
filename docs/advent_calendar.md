@@ -20,7 +20,7 @@ Advent Calendar Plan
 - 18 ✅ - Silent Night Music Disc, Luck of the sea 4 fishing rod, one of all the higher chance foods, 5 magic dust
 - 19 ✅ - Book of Wisdom, 2 Streak Increase
 - 20 ✅ - Mulled Wine, some grapes, fish and chips, 50 dabloons, shop buying day
-- 21 ❌ - Mistletoe, a buncha sweet berries, different cookies, 10 Streak Increase
+- 21 ✅ - Mistletoe, a buncha sweet berries, different cookies, 10 Streak Increase
 - 22 ✅ - buncha fashion / magic / knowledge books, bookshelves, books, book miniblocks
-- 23 ❌ - Alice Baubles (Pym Disks) (Like Alice in Wonderland) recipe knowledge, 2 Streak Increase
+- 23 ✅ - Alice Baubles (Pym Disks) (Like Alice in Wonderland) recipe knowledge, 2 Streak Increase
 - 24 ✅ - Bundle of Cookies & Milk

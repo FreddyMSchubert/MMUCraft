@@ -105,18 +105,36 @@ export function stripMetadataBlock(markdown: string) {
 	return markdown.replace(/^====\r?\n[\s\S]*?\r?\n====\s*/, '');
 }
 
-/** Keep only Markdown inside enabled drop blocks. Guards must occupy whole lines. */
+/** Filter scheduled sections and drop blocks before rendering Markdown. */
 export function filterDropGuards(
 	markdown: string,
+	knowledgeDate: string,
 	enabledDrops: ReadonlySet<string>,
 	drops: DropInfo[] = [],
 	pageDrop: string | null = null,
 	itemDrops: Readonly<Partial<Record<string, string | null>>> = {},
 ) {
 	const stack: { enabled: boolean; id: string }[] = [];
+	const dates: boolean[] = [];
 	return markdown
 		.split(/\r?\n/)
 		.flatMap((line) => {
+			const startDate = /^:::date(?:[ \t]+(.*))?$/.exec(line);
+			if (startDate) {
+				const [, value = ''] = startDate;
+				const date = value.trim();
+				const timestamp = Date.parse(`${date}T00:00:00Z`);
+				dates.push(
+					Number.isFinite(timestamp) &&
+						new Date(timestamp).toISOString().slice(0, 10) === date &&
+						date <= knowledgeDate,
+				);
+				return [];
+			}
+			if (/^:::end-date[ \t]*$/.test(line)) {
+				dates.pop();
+				return [];
+			}
 			const itemStart = /^:::drop-item[ \t]+([a-z0-9._-]+)[ \t]*$/.exec(line);
 			if (itemStart) {
 				const id = itemDrops[itemStart[1]];
@@ -135,7 +153,7 @@ export function filterDropGuards(
 				stack.pop();
 				return [];
 			}
-			if (!stack.every((guard) => guard.enabled)) return [];
+			if (!dates.every(Boolean) || !stack.every((guard) => guard.enabled)) return [];
 			if (/^:::drop-indicator[ \t]*$/.test(line)) {
 				const id = stack.at(-1)?.id ?? pageDrop;
 				const drop = drops.find((candidate) => candidate.id === id);

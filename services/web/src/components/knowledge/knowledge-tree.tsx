@@ -23,6 +23,7 @@ export interface KnowledgePage {
 
 export interface KnowledgeResponse {
 	contentVersion: number;
+	knowledgeDate: string;
 	enabledDropIds: string[];
 	drops: DropInfo[];
 	itemDrops: Record<string, string | null>;

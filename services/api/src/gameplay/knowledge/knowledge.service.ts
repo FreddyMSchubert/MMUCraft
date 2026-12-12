@@ -1,4 +1,5 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
+import { currentDailyPeriodKey } from '../dailies/daily-task-rules';
 import { loadDrops } from '../drop-catalog';
 import type { SearchResult } from 'minisearch';
 import { randomInt } from 'node:crypto';
@@ -93,6 +94,7 @@ export class KnowledgeService {
 
 		return {
 			contentVersion: document.mtimeMs,
+			knowledgeDate: currentDailyPeriodKey(),
 			itemDrops: document.itemDrops,
 			drops: loadDrops().map(({ id, name, emoji, colors }) => ({ id, name, emoji, colors })),
 			enabledDropIds: [...this.featureToggles.enabledKeys()],
@@ -113,7 +115,8 @@ export class KnowledgeService {
 
 		const document = this.documents.loadDocument();
 		const enabledDrops = this.featureToggles.enabledKeys();
-		const indexKey = `${document.mtimeMs}:${[...enabledDrops].sort().join(',')}`;
+		const knowledgeDate = currentDailyPeriodKey();
+		const indexKey = `${document.mtimeMs}:${knowledgeDate}:${[...enabledDrops].sort().join(',')}`;
 		if (indexKey !== this.searchIndexKey) {
 			this.searchIndexKey = indexKey;
 			this.searchIndexVersion += 1;
@@ -121,7 +124,7 @@ export class KnowledgeService {
 		const searchPages = document.searchPages.map((page) => ({
 			...page,
 			content: toSearchContent(
-				filterDropGuards(page.markdown, enabledDrops, document.itemDrops),
+				filterDropGuards(page.markdown, knowledgeDate, enabledDrops, document.itemDrops),
 			),
 		}));
 		const matches = this.searchIndex.searchResults(this.searchIndexVersion, searchPages, query);

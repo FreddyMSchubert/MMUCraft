@@ -1,13 +1,31 @@
-/** Keep only Markdown inside enabled drop blocks. Guards must occupy whole lines. */
+/** Filter scheduled sections and drop blocks before indexing Markdown. */
 export function filterDropGuards(
 	markdown: string,
+	knowledgeDate: string,
 	enabledDrops: ReadonlySet<string>,
 	itemDrops: Readonly<Partial<Record<string, string | null>>> = {},
 ) {
 	const stack: boolean[] = [];
+	const dates: boolean[] = [];
 	return markdown
 		.split(/\r?\n/)
 		.filter((line) => {
+			const startDate = /^:::date(?:[ \t]+(.*))?$/.exec(line);
+			if (startDate) {
+				const [, value = ''] = startDate;
+				const date = value.trim();
+				const timestamp = Date.parse(`${date}T00:00:00Z`);
+				dates.push(
+					Number.isFinite(timestamp) &&
+						new Date(timestamp).toISOString().slice(0, 10) === date &&
+						date <= knowledgeDate,
+				);
+				return false;
+			}
+			if (/^:::end-date[ \t]*$/.test(line)) {
+				dates.pop();
+				return false;
+			}
 			const itemStart = /^:::drop-item[ \t]+([a-z0-9._-]+)[ \t]*$/.exec(line);
 			if (itemStart) {
 				const drop = itemDrops[itemStart[1] ?? ''];
@@ -24,7 +42,7 @@ export function filterDropGuards(
 				return false;
 			}
 			if (/^:::drop-indicator[ \t]*$/.test(line)) return false;
-			return stack.every(Boolean);
+			return dates.every(Boolean) && stack.every(Boolean);
 		})
 		.join('\n');
 }

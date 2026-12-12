@@ -1,5 +1,6 @@
 import path from 'path';
 import { existsSync } from 'node:fs';
+import { writeFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import {
 	CHARM_ARMOR_MATERIALS,
@@ -525,6 +526,49 @@ async function generateCharmEquipmentVariants(
 	const layerType = getCharmLayerType(item);
 
 	const charmAssetId = item.equippableAssetId;
+	if (item.id === 'charm-wings') {
+		// Minecraft also renders the chestplate trim on the wings layer. Supply blank
+		// masks so the trim remains visible on the chestplate and the wings stay clear.
+		const trimDirectory = path.join(
+			outputDir,
+			'assets',
+			'minecraft',
+			'textures',
+			'trims',
+			'entity',
+			'wings',
+		);
+		await ensureDirectory(trimDirectory);
+		const transparentMask = await sharp(new Uint8Array(64 * 32 * 4), {
+			raw: { width: 64, height: 32, channels: 4 },
+		})
+			.png()
+			.toBuffer();
+		const patterns = [
+			'bolt',
+			'coast',
+			'dune',
+			'eye',
+			'flow',
+			'host',
+			'raiser',
+			'rib',
+			'sentry',
+			'shaper',
+			'silence',
+			'snout',
+			'spire',
+			'tide',
+			'vex',
+			'ward',
+			'wayfinder',
+			'wild',
+		];
+		for (const pattern of patterns) {
+			await writeFile(path.join(trimDirectory, `${pattern}.png`), transparentMask);
+			context.generatedFiles += 1;
+		}
+	}
 
 	await writeJson(
 		equipmentJsonPath(outputDir, namespace, charmAssetId),

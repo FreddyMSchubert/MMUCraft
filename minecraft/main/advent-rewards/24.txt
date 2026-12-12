@@ -1,4 +1,1 @@
-# Cookies and milk
-{item:{id:"minecraft:bundle",count:1}}
-{item:{id:"minecraft:cookie",count:24}}
-{item:{id:"minecraft:milk_bucket",count:2}}
+{item:{components:{"minecraft:bundle_contents":[{components:{"minecraft:custom_name":"MERRY CHRISTMAS! (eve)"},id:"minecraft:paper"},{components:{"minecraft:max_stack_size":32},id:"minecraft:milk_bucket"},{count:12,id:"minecraft:cookie"},{id:"minecraft:sweet_berries"}]},count:1,id:"minecraft:white_bundle"}}

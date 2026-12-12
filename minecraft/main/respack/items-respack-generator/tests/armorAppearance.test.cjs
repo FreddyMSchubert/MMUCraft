@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
+const sharp = require('sharp');
 const { discoverItems } = require('../dist/discovery/discoverItems');
 const { generateResourcePack } = require('../dist/generation/resourcePackGenerator');
 const generatorDir = path.dirname(require.resolve('../package.json'));
@@ -37,12 +38,26 @@ test('equipment variants use authored minified textures mirrored beside base tex
 	let summary = await generateResourcePack(items, options);
 	assert.equal(summary.skippedItems, 0);
 	await fs.access(path.join(outputDir, 'assets/mmu_pack/equipment', `${normalAsset}.json`));
-	const wings = JSON.parse(
-		await fs.readFile(path.join(outputDir, 'assets/mmu_pack/equipment/wings__diamond.json')),
-	);
-	assert.deepEqual(wings.layers.wings, [
-		{ texture: 'minecraft:elytra', use_player_texture: true },
-	]);
+	const equipment = path.join(outputDir, 'assets/mmu_pack/equipment');
+	const wingsLayer = [{ texture: 'minecraft:elytra', use_player_texture: true }];
+	for (const asset of ['wings__charm', 'wings__diamond']) {
+		const wings = JSON.parse(await fs.readFile(path.join(equipment, `${asset}.json`)));
+		assert.deepEqual(wings.layers.wings, wingsLayer);
+	}
+	const trimDirectory = path.join(outputDir, 'assets/minecraft/textures/trims/entity/wings');
+	const trimFiles = await fs.readdir(trimDirectory);
+	assert.equal(trimFiles.length, 18);
+	assert.ok(trimFiles.includes('silence.png'));
+	for (const file of trimFiles) {
+		const mask = await sharp(path.join(trimDirectory, file))
+			.extractChannel('alpha')
+			.raw()
+			.toBuffer();
+		assert.ok(
+			mask.every((alpha) => alpha === 0),
+			`${file} must be fully transparent`,
+		);
+	}
 	for (const layer of ['humanoid', 'humanoid_leggings']) {
 		await fs.access(
 			path.join(
@@ -77,7 +92,10 @@ test('equipment variants use authored minified textures mirrored beside base tex
 	}
 	summary = await generateResourcePack(items, options);
 	assert.equal(summary.skippedItems, 0);
-	const equipment = path.join(outputDir, 'assets/mmu_pack/equipment');
+	const minifiedWings = JSON.parse(
+		await fs.readFile(path.join(equipment, 'wings__diamond__minified.json')),
+	);
+	assert.deepEqual(minifiedWings.layers.wings, wingsLayer);
 	for (const material of materials) {
 		const bare = JSON.parse(
 			await fs.readFile(path.join(equipment, `armor_minified__${material}.json`)),

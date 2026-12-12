@@ -86,6 +86,7 @@
 		"particleTrails.CrossbowParticles",
 		"SnowballMachineGunMixin",
 		"SledBoatDropMixin",
+		"SledBoatInventoryMixin",
 		"SledBoatRemoveMixin",
 		"SledBoatStepMixin",
 		"particleTrails.FireworkParticles",

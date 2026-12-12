@@ -90,8 +90,15 @@
 						"fish_uncaught"
 					]
 				},
-				"dust": { "type": "integer", "minimum": 1, "maximum": 8 },
-				"description": { "type": "string", "minLength": 1 }
+				"dust": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 8
+				},
+				"description": {
+					"type": "string",
+					"minLength": 1
+				}
 			},
 			"required": ["id", "dust", "description"]
 		},
@@ -117,26 +124,26 @@
 	"required": ["title", "id", "modelType", "rarity", "maxStackSize", "tooltips"],
 	"allOf": [
 		{
-			"if": { "required": ["magicEffect"] },
-			"then": { "required": ["consumable"] }
-		},
-		{
-			"if": { "required": ["particleEmission"] },
+			"if": {
+				"required": ["magicEffect"]
+			},
 			"then": {
-				"anyOf": [{ "required": ["decoBlock"] }, { "required": ["equippableCosmetic"] }]
+				"required": ["consumable"]
 			}
 		},
 		{
 			"if": {
-				"required": ["equippableCosmetic"]
+				"required": ["particleEmission"]
 			},
 			"then": {
-				"properties": {
-					"id": {
-						"type": "string",
-						"pattern": "^cosmetic-"
+				"anyOf": [
+					{
+						"required": ["decoBlock"]
+					},
+					{
+						"required": ["equippableCosmetic"]
 					}
-				}
+				]
 			}
 		},
 		{
@@ -148,19 +155,6 @@
 					"id": {
 						"type": "string",
 						"pattern": "^fish-"
-					}
-				}
-			}
-		},
-		{
-			"if": {
-				"required": ["charm"]
-			},
-			"then": {
-				"properties": {
-					"id": {
-						"type": "string",
-						"pattern": "^(?:charm|cosmetic)-"
 					}
 				}
 			}

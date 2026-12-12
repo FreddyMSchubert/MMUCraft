@@ -1,3 +1,1 @@
-# Book of wisdom
-@fake charm-book-of-wisdom 1
-{item:{id:"minecraft:bookshelf",count:8}}
+{item:{components:{"minecraft:custom_data":{mainmod_present_contents_v1:[{item:{components:{"minecraft:custom_data":{charm_abilities:[{charmId:64,level:1}]},"minecraft:custom_model_data":{strings:["charm-book-of-wisdom"]},"minecraft:custom_name":{italic:0b,text:"Book of Wisdom"},"minecraft:lore":[{italic:0b,text:"Right-click for a fresh dose of wisdom from Mr. Wisdom."},{color:"white",italic:0b,text:"Ability: Read a random pearl of wisdom."}],"minecraft:max_stack_size":1},count:1,id:"minecraft:heart_of_the_sea"}}]},"minecraft:custom_model_data":{strings:["present-yellow"]},"minecraft:custom_name":{italic:0b,text:"Yellow Present"},"minecraft:lore":[{italic:0b,text:"Right-click after placing to open."},{color:"gray",italic:0b,text:"Placeable"}],"minecraft:max_stack_size":1,"minecraft:rarity":"common"},count:1,id:"minecraft:repeating_command_block"}}

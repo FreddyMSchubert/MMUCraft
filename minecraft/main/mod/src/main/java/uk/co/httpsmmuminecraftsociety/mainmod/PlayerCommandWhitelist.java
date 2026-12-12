@@ -3,7 +3,6 @@ package uk.co.httpsmmuminecraftsociety.mainmod;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.tree.CommandNode;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
 import uk.co.httpsmmuminecraftsociety.mainmod.mixin.CommandNodeAccessor;
@@ -19,10 +18,6 @@ public final class PlayerCommandWhitelist {
 
     public static void init() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> apply(dispatcher));
-        ServerLifecycleEvents.SERVER_STARTED.register(server -> apply(server.getCommands().getDispatcher()));
-        ServerLifecycleEvents.END_DATA_PACK_RELOAD.register((server, resources, success) -> {
-            if (success) apply(server.getCommands().getDispatcher());
-        });
     }
 
     private static void apply(CommandDispatcher<CommandSourceStack> dispatcher) {

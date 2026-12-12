@@ -18,16 +18,18 @@ tips:
 
 It's christmas! Or was.
 
+:::date 2026-12-04
 ## Snowball Machine Gun
 
 The most fun feature to come out of christmas - a machine gun!
 Launching snowballs at crazy speeds, this may not be the best weapon, but it is definitely the most fun.
 
-![Snowball Machine Gun Crafting Recipe](/assets/knowledge/aesthetics/christmas/crafting-wrapping-paper.png)
+![Snowball Machine Gun Crafting Recipe](/assets/knowledge/aesthetics/christmas/gun-recipe.png)
 
 :::recipe-items
 [Crossbow](https://minecraft.wiki/w/Crossbow) · [Snow Block](https://minecraft.wiki/w/Snow_Block) · [Redstone Dust](https://minecraft.wiki/w/Redstone_Dust) → Snowball Machine Gun
 :::
+:::end-date
 
 
 ## Advent Calendar
@@ -54,6 +56,7 @@ Once you have the wrapping paper, combine it with any items in the crafting tabl
 Wrapping Paper · Any items → Present with those items inside
 :::
 
+:::date 2026-12-23
 ## Size Baubles
 
 These baubles will grow/shrink whatever you throw them at.
@@ -68,8 +71,21 @@ These baubles will grow/shrink whatever you throw them at.
 
 ### Shrinking Bauble
 
-![Grow Bauble Crafting Recipe](/assets/knowledge/aesthetics/christmas/grow-recipe.png)
+![Shrink Bauble Crafting Recipe](/assets/knowledge/aesthetics/christmas/shrink-recipe.png)
 
 :::recipe-items
 [Dragon's Breath](https://minecraft.wiki/w/Dragon's_Breath) · [Diamond](https://minecraft.wiki/w/Diamond) · [Redstone Dust](https://minecraft.wiki/w/Redstone_Dust) · [Glass](https://minecraft.wiki/w/Glass) → Shrinking Bauble
 :::
+:::end-date
+
+:::date 2026-12-14
+## Sled
+
+Sleds are great for decoration and can already by ridden around. They gain speed when they go down snowy hills!
+
+![Sled Crafting Recipe](/assets/knowledge/aesthetics/christmas/sled-recipe.png)
+
+:::recipe-items
+[Leather](https://minecraft.wiki/w/Leather) (TL, TR) · [Spruce Planks](https://minecraft.wiki/w/Planks#Spruce) (CL, C, CR) · [Iron Ingot](https://minecraft.wiki/w/Iron_Ingot) (BL, BR) → Sled
+:::
+:::end-date

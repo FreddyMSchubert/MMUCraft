@@ -3,8 +3,13 @@ package uk.co.httpsmmuminecraftsociety.mainmod;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.tree.CommandNode;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.permission.v1.PermissionContext;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.LevelBasedPermissionSet;
+import net.minecraft.server.permissions.PermissionLevel;
+import net.minecraft.server.permissions.PermissionProviderCheck;
 import uk.co.httpsmmuminecraftsociety.mainmod.mixin.CommandNodeAccessor;
 
 import java.util.List;
@@ -24,10 +29,19 @@ public final class PlayerCommandWhitelist {
         makeTellIndependent(dispatcher);
 
         for (CommandNode<CommandSourceStack> command : dispatcher.getRoot().getChildren()) {
+            if (ALLOWED_COMMANDS.contains(command.getName())) continue;
+
             Predicate<CommandSourceStack> originalRequirement = command.getRequirement();
-            boolean allowed = ALLOWED_COMMANDS.contains(command.getName());
             ((CommandNodeAccessor<CommandSourceStack>) command).mainmod$setRequirement(
-                    source -> originalRequirement.test(source) && (allowed || isOperator(source))
+                    PermissionPredicates.custom(context -> {
+                        CommandSourceStack source = context.get(PermissionContext.COMMAND_SOURCE_STACK);
+                        if (source != null) return originalRequirement.test(source) && isOperator(source);
+
+                        PermissionLevel level = context.permissionLevel();
+                        return level.isEqualOrHigherThan(PermissionLevel.MODERATORS)
+                                && (!(originalRequirement instanceof PermissionProviderCheck<?> check)
+                                || check.test().check(LevelBasedPermissionSet.forLevel(level)));
+                    }, false)
             );
         }
     }

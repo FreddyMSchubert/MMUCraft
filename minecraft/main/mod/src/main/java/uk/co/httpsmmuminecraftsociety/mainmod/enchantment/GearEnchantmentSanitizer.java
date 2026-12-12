@@ -23,7 +23,15 @@ import java.util.Set;
 public final class GearEnchantmentSanitizer {
     private GearEnchantmentSanitizer() {}
 
+    public static boolean sanitizeLoot(ItemStack stack) {
+        return sanitize(stack, true);
+    }
+
     public static boolean sanitize(ItemStack stack) {
+        return sanitize(stack, false);
+    }
+
+    private static boolean sanitize(ItemStack stack, boolean capLevels) {
         if (stack.isEmpty()) return false;
         if (stack.is(Items.ENCHANTED_BOOK)) {
             boolean changed = false;
@@ -58,7 +66,7 @@ public final class GearEnchantmentSanitizer {
                     || limit <= 0) {
                 corrected.removeIf(existing -> existing.equals(enchantment));
                 changed = true;
-            } else if (entry.getIntValue() > limit) {
+            } else if (capLevels && entry.getIntValue() > limit) {
                 corrected.set(enchantment, limit);
                 changed = true;
             }

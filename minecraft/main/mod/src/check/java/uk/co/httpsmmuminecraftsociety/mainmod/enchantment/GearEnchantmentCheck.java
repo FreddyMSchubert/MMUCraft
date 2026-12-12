@@ -3,6 +3,7 @@ package uk.co.httpsmmuminecraftsociety.mainmod.enchantment;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderOwner;
+import net.minecraft.core.MappedRegistry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -10,7 +11,10 @@ import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.Bootstrap;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagLoader;
 import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
@@ -21,10 +25,20 @@ import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.CharmorManager;
 import uk.co.httpsmmuminecraftsociety.mainmod.modifiers.anvilRework.recipes.ApplyEnchBook;
 import uk.co.httpsmmuminecraftsociety.mainmod.modifiers.anvilRework.recipes.RenameItem;
 
+import java.util.List;
+import java.util.Map;
+
 public final class GearEnchantmentCheck {
     public static void main(String[] args) {
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();
+        var fishingRod = BuiltInRegistries.ITEM.wrapAsHolder(Items.FISHING_ROD);
+        var bowItem = BuiltInRegistries.ITEM.wrapAsHolder(Items.BOW);
+        ((MappedRegistry<Item>) BuiltInRegistries.ITEM).prepareTagReload(new TagLoader.LoadResult<>(
+                Registries.ITEM, Map.of(
+                ItemTags.FISHING_ENCHANTABLE, List.of(fishingRod),
+                ItemTags.BOW_ENCHANTABLE, List.of(bowItem),
+                ItemTags.DURABILITY_ENCHANTABLE, List.of(bowItem, fishingRod)))).apply();
         var registries = VanillaRegistries.createWorldLookup();
         BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.build(registries).forEach(components -> components.apply());
         var enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
@@ -38,6 +52,28 @@ public final class GearEnchantmentCheck {
         assert GearEnchantmentSanitizer.sanitize(boots);
         assert boots.getEnchantments().getLevel(sharpness) == 0;
         assert !GearEnchantmentSanitizer.sanitize(boots);
+
+        var luckOfTheSea = enchantments.getOrThrow(Enchantments.LUCK_OF_THE_SEA);
+        ItemEnchantments.Mutable rodEnchantments = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
+        rodEnchantments.set(luckOfTheSea, 4);
+        ItemStack inventoryRod = new ItemStack(Items.FISHING_ROD);
+        inventoryRod.set(DataComponents.ENCHANTMENTS, rodEnchantments.toImmutable());
+        ItemStack lootRod = inventoryRod.copy();
+        assert !GearEnchantmentSanitizer.sanitize(inventoryRod);
+        assert inventoryRod.getEnchantments().getLevel(luckOfTheSea) == 4;
+        assert GearEnchantmentSanitizer.sanitizeLoot(lootRod);
+        assert lootRod.getEnchantments().getLevel(luckOfTheSea) == 3;
+
+        var infinity = enchantments.getOrThrow(Enchantments.INFINITY);
+        var mending = enchantments.getOrThrow(Enchantments.MENDING);
+        ItemEnchantments.Mutable bowEnchantments = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
+        bowEnchantments.set(infinity, 1);
+        bowEnchantments.set(mending, 1);
+        ItemStack bow = new ItemStack(Items.BOW);
+        bow.set(DataComponents.ENCHANTMENTS, bowEnchantments.toImmutable());
+        assert !GearEnchantmentSanitizer.sanitize(bow);
+        assert bow.getEnchantments().getLevel(infinity) == 1;
+        assert bow.getEnchantments().getLevel(mending) == 1;
 
         assert GearEnchantmentSanitizer.maxAllowedLevel(featherFalling, false) == 3;
         assert GearEnchantmentSanitizer.maxAllowedLevel(featherFalling, true) == 68;

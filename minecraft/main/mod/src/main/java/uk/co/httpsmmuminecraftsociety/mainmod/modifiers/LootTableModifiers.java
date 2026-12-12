@@ -282,7 +282,7 @@ public class LootTableModifiers {
                 itemStacks.add(stack);
             }
         }
-        itemStacks.removeIf(stack -> GearEnchantmentSanitizer.sanitize(stack)
+        itemStacks.removeIf(stack -> GearEnchantmentSanitizer.sanitizeLoot(stack)
                 && stack.is(Items.ENCHANTED_BOOK)
                 && stack.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY).isEmpty()
                 && stack.getEnchantments().isEmpty());

@@ -1,12 +1,12 @@
 {
-	"title": "Mistletoe",
+	"title": "Wreath",
 	"id": "deco-mistletoe",
 	"modelType": "basic-3d",
 	"rarity": "common",
 	"maxStackSize": 64,
 	"tooltips": [],
 	"decoBlock": {
-		"ground": true,
+		"ground": false,
 		"wall": true,
 		"ceiling": false,
 		"lightLevel": 0

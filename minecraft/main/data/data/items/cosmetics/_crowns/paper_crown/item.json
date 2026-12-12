@@ -1,0 +1,20 @@
+{
+	"title": "Paper Crown",
+	"id": "cosmetic-paper-crown",
+	"modelType": "cosmetic",
+	"rarity": "common",
+	"maxStackSize": 1,
+	"tooltips": ["Careful not to rip it"],
+	"shopPurchasable": {
+		"membersOnly": false,
+		"priceDabloons": 50,
+		"description": "",
+		"unlockWeight": 80,
+		"unlockMessage": "Unlocked cosmetic: Paper Crown.",
+		"tags": ["christmas", "advent", "festive", "winter"]
+	},
+	"equippableCosmetic": {},
+	"dyeable": {
+		"tintColor": "#f57c1d"
+	}
+}

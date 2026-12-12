@@ -1,5 +1,5 @@
 {
-	"title": "The Shop Completion Duck",
+	"title": "The Quackpitalistic Duck",
 	"id": "duck-mythical-cosmetic",
 	"modelType": "basic-3d",
 	"rarity": "rare",
@@ -9,6 +9,6 @@
 		"ground": true,
 		"wall": false,
 		"ceiling": false,
-		"lightLevel": 7
+		"lightLevel": 0
 	}
 }

@@ -64,10 +64,13 @@ public final class ModMasteryAdvancementProvider extends FabricAdvancementProvid
         if (definition == null) throw new IllegalStateException("Unknown mastery parent: " + path);
         Advancement.Builder builder = new Advancement.Builder();
         if (definition.parent != null) builder.parent(save(definition.parent, consumer));
+        Optional<ClientAsset.ResourceTexture> background = switch (path) {
+            case "root" -> Optional.of(new ClientAsset.ResourceTexture(Identifier.parse("minecraft:block/amethyst_block")));
+            case "big_boss/become" -> Optional.of(new ClientAsset.ResourceTexture(Identifier.parse("minecraft:block/purple_concrete")));
+            default -> Optional.empty();
+        };
         builder.display(new DisplayInfo(icon(definition.icon), Component.literal(definition.title),
-                Component.literal(definition.description),
-                path.equals("root") || path.equals("big_boss/become")
-                        ? Optional.of(new ClientAsset.ResourceTexture(Identifier.parse("minecraft:block/purple_concrete"))) : Optional.empty(),
+                Component.literal(definition.description), background,
                 AdvancementType.valueOf(definition.frame.toUpperCase(java.util.Locale.ROOT)),
                 !path.equals("root"), !path.equals("root"), hidden(path)));
         builder.addCriterion("done", CriteriaTriggers.IMPOSSIBLE.createCriterion(new ImpossibleTrigger.TriggerInstance()));

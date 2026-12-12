@@ -1,3 +1,1 @@
-# Sleigh
-@fake sled 1
-{item:{id:"minecraft:snow_block",count:16}}
+{item:{components:{"minecraft:custom_data":{mainmod_present_contents_v1:[{item:{components:{"minecraft:custom_model_data":{strings:["sled"]},"minecraft:custom_name":{italic:0b,text:"Sleigh"},"minecraft:lore":[{italic:0b,text:"Sleigh, Queen!"}],"minecraft:max_stack_size":1},count:1,id:"minecraft:heart_of_the_sea"}}]},"minecraft:custom_model_data":{strings:["present-light-gray"]},"minecraft:custom_name":{italic:0b,text:"Light Gray Present"},"minecraft:lore":[{italic:0b,text:"Right-click after placing to open."},{color:"gray",italic:0b,text:"Placeable"}],"minecraft:max_stack_size":1,"minecraft:rarity":"common"},count:1,id:"minecraft:repeating_command_block"}}

@@ -13,7 +13,7 @@ Advent Calendar Plan
 - 11 ✅ - just a book hinting at the secret prizes you can get each day - 2 Streak Increase
 - 12 ✅ - Advent Banhammer
 - 13 ✅ - Magic Day: Magic dust, buncha lapis & some enchanted books from dnt maybe - 3 Streak Increase
-- 14 ❌ - Sleigh
+- 14 ✅ - Sleigh
 - 15 ✅ - full xp phial, some random xp bottles, 2 Streak Increase
 - 16 ✅ - 10 budding amethyst & a buncha amethyst in general
 - 17 ✅ - 3 shulker spawn eggs, 2 Steak Increase
@@ -21,6 +21,6 @@ Advent Calendar Plan
 - 19 ✅ - Book of Wisdom, 2 Streak Increase
 - 20 ✅ - Mulled Wine, some grapes, fish and chips, 50 dabloons, shop buying day
 - 21 ❌ - Mistletoe, a buncha sweet berries, different cookies, 10 Streak Increase
-- 22 ❌ - buncha fashion / magic / knowledge books, bookshelves, books, book miniblocks
+- 22 ✅ - buncha fashion / magic / knowledge books, bookshelves, books, book miniblocks
 - 23 ❌ - Alice Baubles (Pym Disks) (Like Alice in Wonderland) recipe knowledge, 2 Streak Increase
 - 24 ✅ - Bundle of Cookies & Milk

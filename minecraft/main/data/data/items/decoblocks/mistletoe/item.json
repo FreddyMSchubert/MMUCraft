@@ -1,0 +1,14 @@
+{
+	"title": "Mistletoe",
+	"id": "deco-mistletoe",
+	"modelType": "basic-3d",
+	"rarity": "common",
+	"maxStackSize": 64,
+	"tooltips": [],
+	"decoBlock": {
+		"ground": true,
+		"wall": true,
+		"ceiling": false,
+		"lightLevel": 0
+	}
+}

@@ -200,7 +200,6 @@ public class MainMod implements ModInitializer {
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) -> GearEnchantmentSanitizer.sanitizePlayer(newPlayer));
         ServerLivingEntityEvents.AFTER_DEATH.register(PlayerDisguises::died);
         ServerLivingEntityEvents.AFTER_DEATH.register(MasteryAdvancements::onDeath);
-        ServerLivingEntityEvents.ALLOW_DAMAGE.register(Sleds::onDamage);
         ItemEvents.USE.register(CharmsManager::onItemUse);
         ItemEvents.USE.register(MasteryAdvancements::onItemUse);
         ItemEvents.USE.register(Sleds::onUse);
@@ -220,7 +219,6 @@ public class MainMod implements ModInitializer {
         AttackEntityCallback.EVENT.register(CharmsManager::onAttackEntity);
         AttackEntityCallback.EVENT.register(PlayerDisguises::attack);
         AttackEntityCallback.EVENT.register(MasteryAdvancements::onAttackEntity);
-        AttackEntityCallback.EVENT.register(Sleds::onAttackEntity);
         ServerPlayerEvents.COPY_FROM.register(SoulboundEnchantment::onCopyFrom);
         LootTableEvents.MODIFY_DROPS.register(LootTableModifiers::onModifyDrops);
         DefaultItemComponentEvents.MODIFY.register(FoodModifier::onDefaultItemComponentsModify);

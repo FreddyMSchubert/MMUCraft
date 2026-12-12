@@ -9,7 +9,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import uk.co.httpsmmuminecraftsociety.mainmod.commands.CommandExecutionLogger;
-import uk.co.httpsmmuminecraftsociety.mainmod.PlayerCommandWhitelist;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -44,13 +43,5 @@ public final class CommandExecutionMixin {
         Deque<CommandResultCallback> outcomes = mainmod$commandOutcomes.get();
         CommandExecutionLogger.finish(outcomes.pop());
         if (outcomes.isEmpty()) mainmod$commandOutcomes.remove();
-    }
-
-    @Inject(method = "performPrefixedCommand", at = @At("HEAD"), cancellable = true)
-    private void mainmod$rejectDisallowedPlayerCommand(CommandSourceStack source, String command, CallbackInfo callback) {
-        if (!PlayerCommandWhitelist.mayExecute(source, command)) {
-            source.sendFailure(net.minecraft.network.chat.Component.literal("That command is not available."));
-            callback.cancel();
-        }
     }
 }

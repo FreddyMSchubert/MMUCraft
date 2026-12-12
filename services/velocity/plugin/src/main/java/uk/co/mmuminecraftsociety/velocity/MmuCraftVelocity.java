@@ -14,6 +14,7 @@ import com.velocitypowered.api.event.player.ServerConnectedEvent;
 import com.velocitypowered.api.event.player.ServerPreConnectEvent;
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
 import com.velocitypowered.api.event.proxy.ProxyPingEvent;
+import com.velocitypowered.api.network.ProtocolVersion;
 import com.velocitypowered.api.plugin.Plugin;
 import com.velocitypowered.api.proxy.Player;
 import com.velocitypowered.api.proxy.player.ResourcePackInfo;
@@ -132,6 +133,10 @@ public final class MmuCraftVelocity {
         Component update = deploymentMessage();
         if (update != null) {
             event.setResult(ResultedEvent.ComponentResult.denied(update));
+            return null;
+        }
+        if (event.getPlayer().getProtocolVersion() != ProtocolVersion.MINECRAFT_26_4) {
+            event.setResult(ResultedEvent.ComponentResult.denied(Messages.wrongClientVersion()));
             return null;
         }
         if (!configured) {

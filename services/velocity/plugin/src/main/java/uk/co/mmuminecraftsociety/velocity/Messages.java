@@ -108,6 +108,12 @@ final class Messages {
                 .append(reason);
     }
 
+    static Component wrongClientVersion() {
+        return heading("Minecraft update required", RED)
+                .append(Component.text("This server now runs Minecraft Java Edition 26.4.\n", TEXT))
+                .append(Component.text("Select 26.4 in your launcher, update any client mods you use, then reconnect.", TEXT));
+    }
+
     static Component waitingRoomUnavailable() {
         return heading("Waiting room unavailable", RED)
                 .append(Component.text("We could not connect you to the waiting room.\n", TEXT))

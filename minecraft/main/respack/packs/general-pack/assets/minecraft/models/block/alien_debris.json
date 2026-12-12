@@ -1,7 +1,6 @@
 {
-	"parent": "minecraft:block/cube_top",
+	"parent": "minecraft:block/cube_all",
 	"textures": {
-		"top": "minecraft:block/alien_debris",
-		"side": "minecraft:block/alien_debris"
+		"all": "minecraft:block/alien_debris"
 	}
 }

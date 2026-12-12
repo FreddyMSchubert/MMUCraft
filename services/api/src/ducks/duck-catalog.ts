@@ -39,8 +39,8 @@ export const DUCKS = [
 	{
 		id: 6,
 		itemId: 'duck-mythical-cosmetic',
-		condition: 'Unlock every cosmetic and charm in the shop.',
-		announcementReason: 'unlocking the entire shop',
+		condition: 'Unlock every cosmetic and charm available from the current drops.',
+		announcementReason: 'unlocking every currently available cosmetic and charm',
 		manual: false,
 	},
 	{

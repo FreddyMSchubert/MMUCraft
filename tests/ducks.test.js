@@ -9,6 +9,7 @@ process.env.DATABASE_MIGRATIONS_PATH = path.resolve(__dirname, '../services/api/
 const {
 	DatabaseService,
 	duckCommitteeKills,
+	shopUnlocks,
 	users,
 } = require('../services/api/dist/database/database.service');
 const {
@@ -20,6 +21,7 @@ const { GameplayGrpcService } = require('../services/api/dist/gameplay/gameplay-
 const {
 	ShopItemCatalogService,
 } = require('../services/api/dist/gameplay/shop/shop-item-catalog.service');
+const { ShopUnlocksService } = require('../services/api/dist/gameplay/shop/shop-unlocks.service');
 const { DUCKS } = require('../services/api/dist/ducks/duck-catalog');
 
 test('duck titles come from item definitions', () => {
@@ -68,6 +70,7 @@ test('Hellish toggle blocks duck access and awards before the drop', async () =>
 		{
 			enabledKeys: () => new Set(netherOpen ? ['nether'] : []),
 		},
+		null,
 		null,
 	);
 	assert.equal(service.isOpen(), false);
@@ -123,6 +126,7 @@ test('duck awards, delivery, revocation and final completion stay consistent', a
 		{ itemAsset: () => null, itemTitle: (id) => id },
 		{ enabledKeys: () => new Set(netherOpen ? ['nether'] : []) },
 		{ hasFullCompendium: () => false },
+		{ hasUnlockedAllAvailableCollectibles: () => false },
 	);
 	try {
 		assert.equal(service.isOpen(), false);
@@ -243,6 +247,7 @@ test('Fisher Duck requires every catalog fish and backfills on player sync', asy
 		{ itemAsset: () => null, itemTitle: (id) => id },
 		toggles,
 		fishing,
+		{ hasUnlockedAllAvailableCollectibles: () => false },
 	);
 	const catchFish = (fishId) =>
 		new Promise((resolve, reject) => {
@@ -279,6 +284,134 @@ test('Fisher Duck requires every catalog fish and backfills on player sync', asy
 			sync.newAwards.map((award) => award.duck_id),
 			[12],
 		);
+	} finally {
+		database.onModuleDestroy();
+	}
+});
+
+test('Shop Completion Duck awards on the last available unlock and backfills on sync', async () => {
+	const database = new DatabaseService();
+	const uuid = 'b'.repeat(32);
+	const backfillUuid = 'c'.repeat(32);
+	for (const [email, minecraftUuid] of [
+		['shop@example.test', uuid],
+		['shop-backfill@example.test', backfillUuid],
+	]) {
+		database.connection
+			.insert(users)
+			.values({
+				email,
+				minecraft_uuid: minecraftUuid,
+				minecraft_username: email.split('@')[0],
+				whitelisted_at_unix_ms: 0,
+				rules_accepted_at_unix_ms: 0,
+				created_at_unix_ms: 0,
+			})
+			.run();
+	}
+	const identities = new MinecraftIdentityService(database);
+	const [player, backfillPlayer] = database.connection.select().from(users).all();
+	let voidOpen = false;
+	const toggles = {
+		enabledKeys: () => new Set(voidOpen ? ['nether', 'void'] : ['nether']),
+		latestEnabledDropId: () => 'nether',
+	};
+	const items = [
+		{
+			id: 'charm-now',
+			type: 'charm',
+			gameplayToggle: 'nether',
+			unlockWeight: 1,
+			title: 'Charm',
+			rarity: 'rare',
+		},
+		{
+			id: 'cosmetic-now',
+			type: 'cosmetic',
+			gameplayToggle: 'nether',
+			unlockWeight: 1,
+			title: 'Cosmetic',
+			rarity: 'rare',
+		},
+		{
+			id: 'cosmetic-later',
+			type: 'cosmetic',
+			gameplayToggle: 'void',
+			unlockWeight: 1,
+			title: 'Later',
+			rarity: 'rare',
+		},
+	];
+	const unlocks = new ShopUnlocksService(
+		database,
+		identities,
+		{ load: () => ({ items }) },
+		{ hasRemainingForUser: () => false },
+		toggles,
+	);
+	const pushes = [];
+	const ducks = new DucksService(
+		database,
+		identities,
+		{ gameplay: async (method, request) => pushes.push({ method, request }) },
+		{ publish: async () => true },
+		{ itemAsset: () => null, itemTitle: (id) => id },
+		toggles,
+		{ hasFullCompendium: () => false },
+		unlocks,
+	);
+	const grpc = {
+		resolveUnlockType: (type) => type,
+		shopUnlocks: unlocks,
+		ducks,
+	};
+	const unlock = (type) =>
+		new Promise((resolve, reject) => {
+			GameplayGrpcService.prototype.unlockNextKnowledge.call(
+				grpc,
+				{
+					request: {
+						minecraft_uuid: uuid,
+						minecraft_username: player.minecraft_username,
+						unlock_type: type,
+					},
+				},
+				(error, response) => (error ? reject(error) : resolve(response)),
+			);
+		});
+	try {
+		assert.equal(unlocks.hasUnlockedAllAvailableCollectibles(player.id), false);
+		await unlock('charm');
+		assert.equal(ducks.getForUser(player.id).ducks[5].unlocked, false);
+		await unlock('cosmetic');
+		assert.equal(ducks.getForUser(player.id).ducks[5].unlocked, true);
+		await new Promise((resolve) => setImmediate(resolve));
+		assert.equal(pushes.filter(({ method }) => method === 'ApplyDuckUpdate').length, 1);
+
+		for (const [itemId, unlockType] of [
+			['charm-now', 'charm'],
+			['cosmetic-now', 'cosmetic'],
+		]) {
+			database.connection
+				.insert(shopUnlocks)
+				.values({
+					user_id: backfillPlayer.id,
+					item_id: itemId,
+					unlock_type: unlockType,
+					unlocked_at_unix_ms: 0,
+					source: 'test',
+				})
+				.run();
+		}
+		assert.deepEqual(
+			ducks
+				.onPlayerSync(backfillUuid, backfillPlayer.minecraft_username, 0, false, false)
+				.newAwards.map((award) => award.duck_id),
+			[6],
+		);
+		voidOpen = true;
+		assert.equal(unlocks.hasUnlockedAllAvailableCollectibles(player.id), false);
+		assert.equal(ducks.getForUser(player.id).ducks[5].unlocked, true);
 	} finally {
 		database.onModuleDestroy();
 	}
@@ -350,6 +483,7 @@ test('only Sunday committee kills count, including advancement backfill across S
 		},
 		{ enabledKeys: () => new Set(['nether']) },
 		{ hasFullCompendium: () => false },
+		{ hasUnlockedAllAvailableCollectibles: () => false },
 	);
 	try {
 		const login = service.onPlayerSync(players[0].uuid, players[0].name, 0, true, false, [

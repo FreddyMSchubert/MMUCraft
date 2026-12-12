@@ -17,6 +17,7 @@ import { normalizeStatsJson } from '../players/player-statistics';
 import { DiscordService } from '../discord/discord.service';
 import { FishingService } from '../fishing/fishing.service';
 import { ShopItemCatalogService } from '../gameplay/shop/shop-item-catalog.service';
+import { ShopUnlocksService } from '../gameplay/shop/shop-unlocks.service';
 import { MinecraftGrpcClientService } from '../grpc/minecraft-grpc-client.service';
 import { FeatureTogglesService } from '../toggles/feature-toggles.service';
 import { DUCKS, duckById, duckRank } from './duck-catalog';
@@ -48,6 +49,7 @@ export class DucksService {
 		private readonly shopItems: ShopItemCatalogService,
 		private readonly featureToggles: FeatureTogglesService,
 		private readonly fishing: FishingService,
+		private readonly shopUnlocks: ShopUnlocksService,
 	) {}
 
 	isOpen() {
@@ -214,6 +216,7 @@ export class DucksService {
 			...(isLogin ? [1, ...(user.is_member === 1 ? [2] : [])] : []),
 			...(playTimeTicks >= 168 * 60 * 60 * 20 ? [7] : []),
 			...(this.fishing.hasFullCompendium(user.id) ? [12] : []),
+			...(this.shopUnlocks.hasUnlockedAllAvailableCollectibles(user.id) ? [6] : []),
 		];
 		const fresh = [
 			...this.grant(user, earned),
@@ -228,6 +231,13 @@ export class DucksService {
 			newAwards: fresh,
 			pending: this.pending(user.id),
 		};
+	}
+
+	awardShopCompletion(minecraftUuid: string, minecraftUsername: string) {
+		if (!this.isOpen()) return;
+		const user = this.identities.resolveAndRefresh(minecraftUuid, minecraftUsername);
+		if (!user || !this.shopUnlocks.hasUnlockedAllAvailableCollectibles(user.id)) return;
+		void this.notify(user, this.grant(user, [6]));
 	}
 
 	async recordEvent(

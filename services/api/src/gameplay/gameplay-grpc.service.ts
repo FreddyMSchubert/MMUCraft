@@ -367,6 +367,9 @@ export class GameplayGrpcService implements OnModuleInit {
 			minecraftUuid,
 			minecraftUsername,
 		);
+		if (result.unlocked && (unlockType === 'charm' || unlockType === 'cosmetic')) {
+			this.ducks.awardShopCompletion(minecraftUuid, minecraftUsername);
+		}
 
 		callback(null, {
 			...result,

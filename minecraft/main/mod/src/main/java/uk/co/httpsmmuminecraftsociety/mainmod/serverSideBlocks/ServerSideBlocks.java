@@ -29,8 +29,7 @@ public final class ServerSideBlocks {
 
     public static ItemStack createDrop(BlockState state) {
         ItemStack stack = new ItemStack(state.getBlock());
-        applyItemComponents(stack, state.getBlock());
-        return stack;
+        return applyItemComponents(stack);
     }
 
     public static float getDestroyProgress(BlockState state) {
@@ -41,10 +40,10 @@ public final class ServerSideBlocks {
         return INSTANT_DESTROY_PROGRESS;
     }
 
-    private static void applyItemComponents(ItemStack stack, Block block) {
-        Definition definition = SERVER_SIDE_BLOCKS.get(block);
+    public static ItemStack applyItemComponents(ItemStack stack) {
+        Definition definition = SERVER_SIDE_BLOCKS.get(Block.byItem(stack.getItem()));
         if (definition == null) {
-            return;
+            return stack;
         }
 
         stack.set(DataComponents.ITEM_NAME, Component.literal(definition.itemName()));
@@ -52,6 +51,7 @@ public final class ServerSideBlocks {
         if (definition.fireproof()) {
             stack.set(DataComponents.DAMAGE_RESISTANT, Blocks.NETHERITE_BLOCK.asItem().components().get(DataComponents.DAMAGE_RESISTANT));
         }
+        return stack;
     }
 
     private record Definition(String itemName, Rarity rarity, boolean fireproof) {}

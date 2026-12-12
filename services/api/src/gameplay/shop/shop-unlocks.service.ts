@@ -147,6 +147,14 @@ export class ShopUnlocksService {
 		};
 	}
 
+	hasUnlockedAllAvailableCollectibles(userId: number): boolean {
+		const charms = this.unlockableItems('charm');
+		const cosmetics = this.unlockableItems('cosmetic');
+		if (!charms.length || !cosmetics.length) return false;
+		const unlockedIds = this.unlockedItemIdsForUser(userId);
+		return [...charms, ...cosmetics].every((item) => unlockedIds.has(item.id));
+	}
+
 	unlockedItemIdsForUser(userId: number, type?: ShopItemType): Set<string> {
 		const rows = this.database.connection
 			.select({ itemId: shopUnlocks.item_id })

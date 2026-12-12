@@ -17,6 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.CustomModelData;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -35,6 +36,7 @@ import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.fakeItemDefs.EquippableC
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.fakeItemDefs.FakeItem;
 import uk.co.httpsmmuminecraftsociety.mainmod.grpc.FeatureToggle;
 import uk.co.httpsmmuminecraftsociety.mainmod.grpc.FeatureTogglesSnapshot;
+import uk.co.httpsmmuminecraftsociety.mainmod.serverSideBlocks.ServerSideBlocks;
 import uk.co.httpsmmuminecraftsociety.mainmod.toggles.FeatureToggles;
 
 import java.util.List;
@@ -46,6 +48,8 @@ public final class SmithingArmorCheck {
         Bootstrap.bootStrap();
         BuiltInRegistries.DATA_COMPONENT_INITIALIZERS.build(VanillaRegistries.createWorldLookup())
                 .forEach(components -> components.apply());
+        ItemStack block = ServerSideBlocks.applyItemComponents(new ItemStack(Blocks.TEST_INSTANCE_BLOCK));
+        assert block.get(DataComponents.ITEM_NAME).getString().equals("Enderite Block");
         FeatureToggles.apply(FeatureTogglesSnapshot.newBuilder()
                 .addToggles(FeatureToggle.newBuilder().setKey(FeatureToggles.SOARING).setEnabled(true))
                 .build());

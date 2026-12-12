@@ -16,7 +16,7 @@ Advent Calendar Plan
 - 14 ❌ - Sleigh
 - 15 ✅ - full xp phial, some random xp bottles, 2 Streak Increase
 - 16 ✅ - 10 budding amethyst & a buncha amethyst in general
-- 17 ❌ - 3 shulker spawn eggs, 2 Steak Increase
+- 17 ✅ - 3 shulker spawn eggs, 2 Steak Increase
 - 18 ❌ - Silent Night Music Disc, Luck of the sea 4 fishing rod, one of all the higher chance foods, 5 magic dust
 - 19 ❌ - Book of Wisdom, 2 Streak Increase
 - 20 ❌ - Mulled Wine, some grapes, fish and chips, 50 dabloons, shop buying day

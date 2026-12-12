@@ -14,6 +14,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 import uk.co.httpsmmuminecraftsociety.mainmod.dataget.stackDefs.StackDef;
 import uk.co.httpsmmuminecraftsociety.mainmod.dataget.stackDefs.StackDefs;
+import uk.co.httpsmmuminecraftsociety.mainmod.serverSideBlocks.ServerSideBlocks;
 import uk.co.httpsmmuminecraftsociety.mainmod.toggles.FeatureToggles;
 import uk.co.httpsmmuminecraftsociety.mainmod.utils.RecipeUtil;
 
@@ -145,7 +146,7 @@ public final class FakeShapedCraftingRecipe extends CustomRecipe {
     public ItemStack assemble(CraftingInput input) {
         ItemStack stack = result.stack().createStack();
         stack.setCount(result.count());
-        return stack;
+        return ServerSideBlocks.applyItemComponents(stack);
     }
 
     @Override

@@ -16,6 +16,103 @@ tips:
 
 Ever thought there aren't enough decorations in game? Why not give these a try! Just craft them and place them down like blocks - you can even right click to rotate them.
 
+
+:::drop-item deco-christmas-tree
+## Christmas Tree
+
+:::drop-indicator
+
+![Christmas Tree](/assets/knowledge/items/decorative-blocks/christmas-tree-recipe.png)
+:::recipe-items
+[Spruce Leaves](https://minecraft.wiki/w/Spruce_Leaves) (TC, CL, CR) · [Spruce Sapling](https://minecraft.wiki/w/Sapling) (C) · [Decorated_Pot](https://minecraft.wiki/w/Decorated_Pot) (BC) → Christmas Tree
+:::
+:::end-drop
+
+
+:::drop-item deco-snowman
+## Snowman
+
+:::drop-indicator
+
+![Snowman](/assets/knowledge/items/decorative-blocks/snowman-recipe.png)
+:::recipe-items
+Tophat (TC) · [Stick](https://minecraft.wiki/w/Stick) (CL, CR) · [Carrot](https://minecraft.wiki/w/Carrot) (C) · [Snow Block](https://minecraft.wiki/w/Snow_Block) (BC) → Snowman
+:::
+:::end-drop
+
+
+:::drop-item deco-stocking
+## Stocking
+
+:::drop-indicator
+
+![Stocking](/assets/knowledge/items/decorative-blocks/stocking-recipe.png)
+:::recipe-items
+[Leather Boots](https://minecraft.wiki/w/Leather_Boots) · [Cookie](https://minecraft.wiki/w/Cookie) → Stocking
+:::
+:::end-drop
+
+
+:::drop-item deco-computer
+## Computer
+
+:::drop-indicator
+
+![Computer](/assets/knowledge/items/decorative-blocks/computer-recipe.png)
+:::recipe-items
+[Copper Ingot](https://minecraft.wiki/w/Copper_Ingot) (TL, TR) · [Copper Bulb](https://minecraft.wiki/w/Copper_Bulb) (TC) · [Gold Block](https://minecraft.wiki/w/Gold_Block) (CL, CR) · [Redstone Dust](https://minecraft.wiki/w/Redstone_Dust) (C) · [Stripped Birch Log](https://minecraft.wiki/w/Stripped_Log) (BL, BC, BR) → Computer
+:::
+:::end-drop
+
+
+:::drop-item cosmetic-frying-pan
+## Frying Pan
+
+:::drop-indicator
+
+![Frying Pan](/assets/knowledge/items/decorative-blocks/frying-pan-recipe.png)
+:::recipe-items
+[Iron Ingot](https://minecraft.wiki/w/Iron_Ingot) (TC, TR, C, CR) · [Stick](https://minecraft.wiki/w/Stick) (BL) → Frying Pan
+:::
+:::end-drop
+
+
+:::drop-item cosmetic-microwave
+## Microwave
+
+:::drop-indicator
+
+![Microwave](/assets/knowledge/items/decorative-blocks/microwave-recipe.png)
+:::recipe-items
+[Iron Ingot](https://minecraft.wiki/w/Iron_Ingot) (TL, TC, TR) · [Echo Shard](https://minecraft.wiki/w/Echo_Shard) (CR, CL) · [Bowl](https://minecraft.wiki/w/Bowl) (C) · [Redstone Dust](https://minecraft.wiki/w/Redstone_Dust) (BC) · [Copper Ingot](https://minecraft.wiki/w/Copper_Ingot) (BL, BR) → Microwave
+:::
+:::end-drop
+
+
+:::drop-item deco-vinyl-player
+## Vinyl Player
+
+:::drop-indicator
+
+![Vinyl Player](/assets/knowledge/items/decorative-blocks/vinyl-player-recipe.png)
+:::recipe-items
+[Glass](https://minecraft.wiki/w/Glass) (TL, TC, TR, CL, CR) · [Music Disc](https://minecraft.wiki/w/Music_Disc) (C) · [Stripped Log](https://minecraft.wiki/w/Stripped_Log) (BL, BC, BR) → Vinyl Player
+:::
+:::end-drop
+
+
+:::drop-item deco-metro-map
+## Metro Map
+
+:::drop-indicator
+
+![Metro Map](/assets/knowledge/items/decorative-blocks/metro-map-recipe.png)
+:::recipe-items
+[Minecart](https://minecraft.wiki/w/Minecart) · [Painting](https://minecraft.wiki/w/Painting) → Metro Map
+:::
+:::end-drop
+
+
 :::drop-item deco-scarecrow
 ## Scarecrow
 

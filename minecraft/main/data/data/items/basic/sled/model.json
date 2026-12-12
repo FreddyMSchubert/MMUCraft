@@ -302,11 +302,6 @@
 			"translation": [0, -18.25, 0],
 			"scale": [1.6, 1.6, 1.6]
 		},
-		"fixed": {
-			"rotation": [-90, 0, 0],
-			"translation": [0, 0, -3],
-			"scale": [2, 2, 2]
-		},
 		"on_shelf": {
 			"rotation": [90, 0, 0],
 			"scale": [0.9, 0.9, 0.9]

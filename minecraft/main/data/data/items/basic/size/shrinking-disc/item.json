@@ -1,6 +1,6 @@
 {
 	"title": "Shrinking Bauble",
-	"id": "shrinking-bauble",
+	"id": "shrinking-disc",
 	"modelType": "basic-3d",
 	"rarity": "uncommon",
 	"maxStackSize": 64,
@@ -8,7 +8,7 @@
 	"craftable": {
 		"recipes": [
 			{
-				"id": "shrinking-bauble",
+				"id": "shrinking-disc",
 				"type": "mainmod:fake_crafting_shapeless",
 				"gameplayToggle": "unreleased",
 				"ingredients": [
@@ -17,7 +17,7 @@
 					"minecraft:redstone",
 					"minecraft:glass"
 				],
-				"result": { "stack": "mainmod:shrinking-bauble", "count": 4 }
+				"result": { "stack": "mainmod:shrinking-disc", "count": 4 }
 			}
 		]
 	}

@@ -1,5 +1,5 @@
 {
-	"title": "Thick Socks Charm",
+	"title": "Boot Cover Charm",
 	"id": "charm-thick-socks",
 	"modelType": "charm",
 	"rarity": "uncommon",
@@ -10,7 +10,7 @@
 		"priceDabloons": 50,
 		"description": "Lets boots walk over powder snow like leather boots.",
 		"unlockWeight": 125,
-		"unlockMessage": "Unlocked charm: Thick Socks Charm. Walk over powder snow.",
+		"unlockMessage": "Unlocked charm: Boot Cover Charm. Walk over powder snow.",
 		"gameplayToggle": "cold"
 	},
 	"charm": {

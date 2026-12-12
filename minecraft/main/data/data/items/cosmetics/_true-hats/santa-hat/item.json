@@ -6,7 +6,7 @@
 	"maxStackSize": 1,
 	"tooltips": [""],
 	"shopPurchasable": {
-		"gameplayToggle": "christmas",
+		"gameplayToggle": "cold",
 		"membersOnly": false,
 		"priceDabloons": 100,
 		"description": "",

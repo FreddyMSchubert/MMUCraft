@@ -5,6 +5,7 @@
 .minecraftHome {
 	position: relative;
 	display: grid;
+	grid-template-rows: 1fr auto;
 	place-items: start center;
 	min-height: 100vh;
 	min-height: 100svh;
@@ -258,32 +259,55 @@
 	}
 }
 
-.minecraftVersion,
-.minecraftLegal {
-	position: fixed;
+.minecraftFooter {
+	position: relative;
 	z-index: 1;
-	bottom: 7px;
-	margin: 0;
+	display: flex;
+	align-items: flex-end;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 6px 18px;
+	width: 100%;
+	padding: 16px 9px 7px;
 	color: #fff;
 	font-size: 13px;
 	line-height: 1.2;
 	text-shadow: 2px 2px 0 #222;
+	pointer-events: none;
+}
+
+.minecraftCredits p {
+	margin: 0;
+}
+
+.minecraftFooter a {
+	color: inherit;
+	pointer-events: auto;
 }
 
 .minecraftVersion {
-	left: 9px;
 	text-decoration: none;
 }
 
-.minecraftVersion:not([href]) {
-	pointer-events: none;
+.minecraftCredits ul {
+	margin: 3px 0 0;
+	padding-inline-start: 1.4em;
+}
+
+.minecraftCredits li span {
+	white-space: nowrap;
 }
 
 .minecraftLegal {
-	right: 9px;
-	pointer-events: none;
+	margin: 0;
 	text-align: right;
-	white-space: nowrap;
+	margin-inline-start: auto;
+}
+
+@media (max-width: 600px) {
+	.minecraftLegal {
+		font-size: 9px;
+	}
 }
 
 .panoramaCredit {

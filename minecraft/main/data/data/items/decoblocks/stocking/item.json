@@ -19,11 +19,8 @@
 			{
 				"id": "decoration/stocking",
 				"type": "mainmod:fake_crafting_shapeless",
-				"gameplayToggle": "christmas",
-				"ingredients": [
-					"minecraft:leather_boots",
-					"minecraft:cookie"
-				],
+				"gameplayToggle": "cold",
+				"ingredients": ["minecraft:leather_boots", "minecraft:cookie"],
 				"result": {
 					"stack": "mainmod:deco-stocking",
 					"count": 1

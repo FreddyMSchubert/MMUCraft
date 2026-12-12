@@ -341,14 +341,6 @@
 		right: 8px;
 		font-size: 9px;
 	}
-	.minecraftVersion,
-	.minecraftLegal {
-		font-size: 9px;
-	}
-	.minecraftLegal {
-		max-width: 55vw;
-		white-space: normal;
-	}
 	.launchCountdown {
 		grid-template-columns: repeat(2, 1fr);
 	}

@@ -16,7 +16,7 @@
 			{
 				"id": "decoration/snowman",
 				"type": "mainmod:fake_crafting_shaped",
-				"gameplayToggle": "christmas",
+				"gameplayToggle": "cold",
 				"pattern": [" H ", "TCT", " S "],
 				"key": {
 					"S": "minecraft:snow_block",

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { LaunchCountdown, useLaunchLive } from '@/components/launch/launch-countdown';
 import { MinecraftTitle } from '@/components/landing/minecraft-title';
@@ -12,10 +12,9 @@ const WHATSAPP_URL = 'https://chat.whatsapp.com/KgWzk2WBbIYLVkSrfVuwcz';
 interface MinecraftHomeProps {
 	panorama: { id: string; label: string };
 	splash: string;
-	imageVersion: string;
-	imageReleaseUrl: string;
 	discordUrl: string;
 	instagramUrl: string;
+	children: ReactNode;
 }
 
 export function MinecraftHome(props: MinecraftHomeProps) {
@@ -99,18 +98,7 @@ export function MinecraftHome(props: MinecraftHomeProps) {
 				</nav>
 			</section>
 
-			<a
-				className="minecraftVersion"
-				href={props.imageReleaseUrl || undefined}
-				target={props.imageReleaseUrl ? '_blank' : undefined}
-				rel={props.imageReleaseUrl ? 'noreferrer' : undefined}
-			>
-				{props.imageVersion}
-			</a>
-			<p className="minecraftLegal">
-				Not an official Minecraft product. Not approved by or associated with Mojang or
-				Microsoft.
-			</p>
+			{props.children}
 			<p className="panoramaCredit" aria-hidden="true">
 				Panorama: {props.panorama.label}
 			</p>

@@ -38,22 +38,40 @@ export default function HomePage() {
 						) : (
 							version
 						)}
-						, made by Newline
+						, made by
 					</p>
 					<ul>
 						<li>
 							Frederick Schubert{' '}
 							<span>
-								[<a href="https://frederickschubert.com/">Website</a>
-								{']'}
-							</span>{' '}
-							<span>
-								[<a href="https://github.com/FreddyMSchubert">GitHub</a>
+								[
+								<a
+									href="https://frederickschubert.com/"
+									target="_blank"
+									rel="noopener"
+								>
+									Website
+								</a>
 								{']'}
 							</span>{' '}
 							<span>
 								[
-								<a href="https://www.linkedin.com/in/frederick-m-schubert/">
+								<a
+									href="https://github.com/FreddyMSchubert"
+									target="_blank"
+									rel="noopener"
+								>
+									GitHub
+								</a>
+								{']'}
+							</span>{' '}
+							<span>
+								[
+								<a
+									href="https://www.linkedin.com/in/frederick-m-schubert/"
+									target="_blank"
+									rel="noopener"
+								>
 									LinkedIn
 								</a>
 								{']'}
@@ -62,7 +80,14 @@ export default function HomePage() {
 						<li>
 							Edgar Puppin{' '}
 							<span>
-								[<a href="https://www.linkedin.com/in/edgar-puppin/">LinkedIn</a>
+								[
+								<a
+									href="https://www.linkedin.com/in/edgar-puppin/"
+									target="_blank"
+									rel="noopener"
+								>
+									LinkedIn
+								</a>
 								{']'}
 							</span>
 						</li>

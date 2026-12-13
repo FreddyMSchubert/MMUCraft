@@ -39,5 +39,6 @@
 	"kill_minecraft_wither.daily.json": 1,
 	"kill_minecraft_endermite.daily.json": 1,
 	"kill_minecraft_shulker.daily.json": 1,
-	"kill_minecraft_ender_dragon.daily.json": 3
+	"kill_minecraft_ender_dragon.daily.json": 3,
+	"kill_minecraft_frostbite.daily.json": 2
 }

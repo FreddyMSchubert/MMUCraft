@@ -1,0 +1,11 @@
+{
+	"type": "receive_effect",
+	"effect": "minecraft:freezing",
+	"baseCost": 5,
+	"rewardPerIteration": 2,
+	"minimum": 1,
+	"maximum": 1,
+	"emoji": "🧊",
+	"name": "Get the Freezing Effect",
+	"description": "Get the Freezing effect. Find a frostbite or brew a potion."
+}

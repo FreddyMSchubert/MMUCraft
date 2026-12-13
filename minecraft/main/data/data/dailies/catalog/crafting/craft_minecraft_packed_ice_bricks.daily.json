@@ -1,0 +1,11 @@
+{
+	"type": "craft_item",
+	"item": "minecraft:packed_ice_bricks",
+	"baseCost": 2,
+	"rewardPerIteration": 0.5,
+	"minimum": 4,
+	"maximum": 12,
+	"emoji": "🧊",
+	"name": "Craft Packed Ice Bricks",
+	"description": "Craft {count} packed ice bricks."
+}

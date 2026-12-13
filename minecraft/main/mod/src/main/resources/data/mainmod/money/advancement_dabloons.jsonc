@@ -1251,6 +1251,7 @@
 	"minecraft:adventure/very_very_frightening": 35, // Very Very Frightening: strike a villager with lightning via storm/Channeling setup; weather, trident, and villager positioning.
 	"minecraft:adventure/voluntary_exile": 5, // I've got a bad feeling about this: kill a raid captain; can happen during outpost combat, so only a small reward.
 	"minecraft:adventure/walk_on_powder_snow_with_leather_boots": 12, // Light as a Rabbit: find Powder Snow and wear leather boots over it; intentional biome/item interaction.
+	"minecraft:adventure/what_goes_around_comes_around": 20, // What Goes Around Comes Around: defeat a Frostbite with an Ice Ball; deliberate combat timing in a cold biome.
 	"minecraft:adventure/who_needs_rockets": 15, // Who Needs Rockets?: obtain a Wind Charge and launch yourself 8 blocks upward; small deliberate Trial Chambers item use.
 	"minecraft:adventure/whos_the_pillager_now": 7, // Who's the Pillager Now?: kill a Pillager with a crossbow; targeted role-reversal combat, mildly deliberate.
 	"minecraft:end/dragon_breath": 3, // You Need a Mint: reach the End fight, bring bottles, and collect breath from the dragon attack; intuitive combat-side objective.

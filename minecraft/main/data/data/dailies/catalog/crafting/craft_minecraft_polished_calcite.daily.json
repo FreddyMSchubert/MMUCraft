@@ -1,0 +1,11 @@
+{
+	"type": "craft_item",
+	"item": "minecraft:polished_calcite",
+	"baseCost": 2,
+	"rewardPerIteration": 0.5,
+	"minimum": 4,
+	"maximum": 12,
+	"emoji": "⬜",
+	"name": "Polish Calcite",
+	"description": "Craft {count} polished calcite blocks."
+}

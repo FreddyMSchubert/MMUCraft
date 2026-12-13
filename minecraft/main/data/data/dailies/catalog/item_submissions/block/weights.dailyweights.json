@@ -49,5 +49,7 @@
 	"submit_minecraft_shroomlight.daily.json": 12,
 	"submit_minecraft_pointed_dripstone.daily.json": 12,
 	"submit_minecraft_sea_lantern.daily.json": 5,
-	"submit_minecraft_mycelium.daily.json": 4
+	"submit_minecraft_mycelium.daily.json": 4,
+	"submit_minecraft_ice_crystal.daily.json": 8,
+	"submit_minecraft_brittle_ice.daily.json": 2
 }

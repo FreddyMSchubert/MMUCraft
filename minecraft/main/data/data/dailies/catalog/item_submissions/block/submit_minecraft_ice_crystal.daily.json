@@ -1,0 +1,11 @@
+{
+	"type": "submit_item",
+	"item": "minecraft:ice_crystal",
+	"baseCost": 4,
+	"rewardPerIteration": 2,
+	"minimum": 1,
+	"maximum": 3,
+	"emoji": "💎",
+	"name": "Submit Ice Crystals",
+	"description": "Submit {count} ice crystals from an Ice Cave."
+}

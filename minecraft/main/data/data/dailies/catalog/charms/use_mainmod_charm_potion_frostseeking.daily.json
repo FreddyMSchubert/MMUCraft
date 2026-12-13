@@ -1,0 +1,12 @@
+{
+	"type": "use_charm",
+	"charm": "mainmod:charm-potion-frostseeking",
+	"drop": "cold",
+	"baseCost": 10,
+	"rewardPerIteration": 0,
+	"minimum": 1,
+	"maximum": 1,
+	"emoji": "🧊",
+	"name": "Use a Potion of Frostseeking",
+	"description": "Use a Potion of Frostseeking to reach the surface above an Ice Cave."
+}

@@ -1,0 +1,11 @@
+{
+	"type": "kill_entity",
+	"entity": "minecraft:frostbite",
+	"baseCost": 5,
+	"rewardPerIteration": 2,
+	"minimum": 1,
+	"maximum": 4,
+	"emoji": "🥶",
+	"name": "Hunt Frostbites",
+	"description": "Defeat {count} frostbites in the cold."
+}

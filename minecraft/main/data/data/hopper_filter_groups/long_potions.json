@@ -2,6 +2,7 @@
 	"name": "Long Potions",
 	"potions": [
 		"minecraft:long_fire_resistance",
+		"minecraft:long_freezing",
 		"minecraft:long_invisibility",
 		"minecraft:long_leaping",
 		"minecraft:long_night_vision",

@@ -1,6 +1,7 @@
 package uk.co.httpsmmuminecraftsociety.mainmod.dailies;
 
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.consumable.PotionOfDisplacementCharm;
+import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.consumable.PotionOfFrostseekingCharm;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.consumable.PotionOfInsomniaCharm;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.consumable.PotionOfResonanceCharm;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.consumable.PotionOfReturningCharm;
@@ -12,7 +13,8 @@ public enum DailyCharm {
     DISPLACEMENT(PotionOfDisplacementCharm.class, "a Potion of Displacement"),
     RETURNING(PotionOfReturningCharm.class, "a Potion of Returning"),
     RESONANCE(PotionOfResonanceCharm.class, "a Potion of Resonance"),
-    INSOMNIA(PotionOfInsomniaCharm.class, "a Potion of Insomnia");
+    INSOMNIA(PotionOfInsomniaCharm.class, "a Potion of Insomnia"),
+    FROSTSEEKING(PotionOfFrostseekingCharm.class, "a Potion of Frostseeking");
 
     private final Class<? extends Charm> charmClass;
     private final String displayName;

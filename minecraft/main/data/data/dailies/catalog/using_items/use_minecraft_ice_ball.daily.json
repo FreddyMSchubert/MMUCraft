@@ -1,0 +1,11 @@
+{
+	"type": "use_item",
+	"item": "minecraft:ice_ball",
+	"baseCost": 3,
+	"rewardPerIteration": 0.5,
+	"minimum": 3,
+	"maximum": 8,
+	"emoji": "❄️",
+	"name": "Throw Ice Balls",
+	"description": "Throw {count} ice balls."
+}

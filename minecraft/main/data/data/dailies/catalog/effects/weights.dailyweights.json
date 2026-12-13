@@ -18,5 +18,6 @@
 	"effect_minecraft_oozing.daily.json": 2,
 	"effect_minecraft_weaving.daily.json": 2,
 	"effect_minecraft_conduit_power.daily.json": 2,
-	"effect_minecraft_night_vision.daily.json": 2
+	"effect_minecraft_night_vision.daily.json": 2,
+	"effect_minecraft_freezing.daily.json": 2
 }

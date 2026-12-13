@@ -1,0 +1,11 @@
+{
+	"type": "break_block",
+	"block": "minecraft:icicle",
+	"baseCost": 3,
+	"rewardPerIteration": 0.5,
+	"minimum": 3,
+	"maximum": 8,
+	"emoji": "❄️",
+	"name": "Break Icicles",
+	"description": "Break {count} icicles."
+}

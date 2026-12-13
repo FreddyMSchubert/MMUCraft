@@ -1,0 +1,4 @@
+{
+	"name": "Freezing Potions",
+	"potions": ["minecraft:freezing", "minecraft:long_freezing"]
+}

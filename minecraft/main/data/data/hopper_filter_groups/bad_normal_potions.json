@@ -1,8 +1,10 @@
 {
 	"name": "Harmful Drinkable Potions",
 	"potions": [
+		"minecraft:freezing",
 		"minecraft:harming",
 		"minecraft:infested",
+		"minecraft:long_freezing",
 		"minecraft:long_poison",
 		"minecraft:long_slowness",
 		"minecraft:long_weakness",

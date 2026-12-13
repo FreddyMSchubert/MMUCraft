@@ -1,4 +1,17 @@
 {
 	"name": "Ice",
-	"items": ["minecraft:blue_ice", "minecraft:ice", "minecraft:packed_ice"]
+	"items": [
+		"minecraft:blue_ice",
+		"minecraft:brittle_ice",
+		"minecraft:chiseled_packed_ice",
+		"minecraft:ice",
+		"minecraft:ice_ball",
+		"minecraft:ice_crystal",
+		"minecraft:icicle",
+		"minecraft:packed_ice",
+		"minecraft:packed_ice_brick_slab",
+		"minecraft:packed_ice_brick_stairs",
+		"minecraft:packed_ice_brick_wall",
+		"minecraft:packed_ice_bricks"
+	]
 }

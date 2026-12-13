@@ -4,6 +4,10 @@
 		"minecraft:powder_snow_bucket",
 		"minecraft:snow",
 		"minecraft:snow_block",
+		"minecraft:snow_brick_slab",
+		"minecraft:snow_brick_stairs",
+		"minecraft:snow_brick_wall",
+		"minecraft:snow_bricks",
 		"minecraft:snowball"
 	]
 }

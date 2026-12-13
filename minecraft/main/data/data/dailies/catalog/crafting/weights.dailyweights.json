@@ -20,5 +20,8 @@
 	"craft_minecraft_campfire.daily.json": 3,
 	"craft_minecraft_scaffolding.daily.json": 3,
 	"craft_minecraft_firework_star.daily.json": 3,
-	"craft_minecraft_recovery_compass.daily.json": 4
+	"craft_minecraft_recovery_compass.daily.json": 4,
+	"craft_minecraft_packed_ice_bricks.daily.json": 3,
+	"craft_minecraft_snow_bricks.daily.json": 3,
+	"craft_minecraft_polished_calcite.daily.json": 3
 }

@@ -1,0 +1,11 @@
+{
+	"type": "submit_item",
+	"item": "minecraft:ice_ball",
+	"baseCost": 3,
+	"rewardPerIteration": 1,
+	"minimum": 2,
+	"maximum": 5,
+	"emoji": "❄️",
+	"name": "Submit Ice Balls",
+	"description": "Submit {count} ice balls dropped by frostbites."
+}

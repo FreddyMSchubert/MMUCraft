@@ -1,0 +1,11 @@
+{
+	"type": "break_block",
+	"block": "minecraft:ice_crystal",
+	"baseCost": 5,
+	"rewardPerIteration": 1,
+	"minimum": 1,
+	"maximum": 4,
+	"emoji": "💎",
+	"name": "Break Ice Crystals",
+	"description": "Break {count} ice crystals in an Ice Cave."
+}

@@ -1,0 +1,11 @@
+{
+	"type": "craft_item",
+	"item": "minecraft:snow_bricks",
+	"baseCost": 2,
+	"rewardPerIteration": 0.5,
+	"minimum": 4,
+	"maximum": 12,
+	"emoji": "⛄",
+	"name": "Craft Snow Bricks",
+	"description": "Craft {count} snow bricks."
+}

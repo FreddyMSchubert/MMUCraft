@@ -1,0 +1,11 @@
+{
+	"type": "submit_item",
+	"item": "minecraft:music_disc_flurry",
+	"baseCost": 18,
+	"rewardPerIteration": 0,
+	"minimum": 1,
+	"maximum": 1,
+	"emoji": "🎵",
+	"name": "Submit the Flurry Disc",
+	"description": "Submit the Flurry music disc from an igloo basement."
+}

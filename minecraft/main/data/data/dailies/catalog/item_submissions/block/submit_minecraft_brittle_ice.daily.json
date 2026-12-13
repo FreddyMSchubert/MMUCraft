@@ -1,0 +1,11 @@
+{
+	"type": "submit_item",
+	"item": "minecraft:brittle_ice",
+	"baseCost": 8,
+	"rewardPerIteration": 2,
+	"minimum": 1,
+	"maximum": 2,
+	"emoji": "🧊",
+	"name": "Submit Brittle Ice",
+	"description": "Submit {count} brittle ice blocks. Bring Silk Touch."
+}

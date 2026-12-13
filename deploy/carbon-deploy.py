@@ -24,7 +24,7 @@ TOKEN = os.environ.get("GITHUB_TOKEN")
 def choose(rows, now):
     from cats.forecast import PointEstimate, WindowedForecast
 
-    deadline = datetime.combine(now.astimezone(UK).date() + timedelta(days=1), time(7), UK).astimezone(UTC)
+    deadline = datetime.combine(now.astimezone(UK).date() + timedelta(days=1), time(4), UK).astimezone(UTC)
     hourly = []
     previous_end = None
     for row in rows:
@@ -162,10 +162,10 @@ def claim(artifact_id, target):
 def self_test():
     now = datetime(2026, 3, 28, 12, 30, tzinfo=UTC)
     rows = [{"start": (now + timedelta(hours=i)).isoformat(),
-             "end": (now + timedelta(hours=i + 1)).isoformat(), "value": 50 if i == 17 else 300}
+             "end": (now + timedelta(hours=i + 1)).isoformat(), "value": 50 if i == 13 else 300}
             for i in range(48)]
     start, deadline, current, best = choose(rows, now)
-    assert deadline == datetime(2026, 3, 29, 6, tzinfo=UTC)
+    assert deadline == datetime(2026, 3, 29, 3, tzinfo=UTC)
     assert now <= start <= deadline - timedelta(minutes=30) and best < current
     print("CATS planner and UK daylight-saving deadline passed")
 

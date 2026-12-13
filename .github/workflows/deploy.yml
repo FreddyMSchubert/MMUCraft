@@ -40,7 +40,7 @@ on:
                 default: false
                 type: boolean
             carbon_aware:
-                description: Let CATS choose a deploy time before 07:00 UK time tomorrow
+                description: Let CATS choose a deploy time before 04:00 UK time tomorrow
                 required: true
                 default: false
                 type: boolean

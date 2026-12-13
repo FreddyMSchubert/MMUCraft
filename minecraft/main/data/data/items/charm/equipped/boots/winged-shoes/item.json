@@ -8,7 +8,7 @@
 	"shopPurchasable": {
 		"membersOnly": false,
 		"priceDabloons": 225,
-		"description": "Lets you jump in mid-air. Extra jumps do not activate while wearing an elytra or glider.",
+		"description": "Lets you jump in mid-air. With an elytra or upgraded Wings Charm, tap jump in mid-air for an extra jump or hold it to glide. Extra jumps are disabled while wearing a Glider Charm.",
 		"unlockWeight": 10,
 		"unlockMessage": "Unlocked charm: Winged Shoes Charm.",
 		"gameplayToggle": "soaring"

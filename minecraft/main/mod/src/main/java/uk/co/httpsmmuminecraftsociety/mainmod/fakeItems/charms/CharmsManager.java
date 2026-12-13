@@ -61,7 +61,7 @@ public class CharmsManager
             Map.entry(19, new SpiderPajamasCharm()),
             Map.entry(20, new CaveSpiderPajamasCharm()),
             Map.entry(21, new GoopHandCharm()),
-            Map.entry(22, new WingedShoesCharm()),
+            Map.entry(WingedShoesCharm.CHARM_ID, new WingedShoesCharm()),
             Map.entry(25, new PotionOfReturningCharm()),
             Map.entry(26, new UmbrellaCharm()),
             Map.entry(27, new PotionOfDisplacementCharm()),

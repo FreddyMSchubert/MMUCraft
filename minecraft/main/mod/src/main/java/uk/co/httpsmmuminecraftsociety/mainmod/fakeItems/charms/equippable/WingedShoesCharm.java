@@ -1,7 +1,7 @@
 package uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.equippable;
 
-import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -9,15 +9,18 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
+import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.CharmsManager;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.def.Charm;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.def.EquippedTickCallbackCharm;
 import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.def.TickCallbackCharm;
+import uk.co.httpsmmuminecraftsociety.mainmod.fakeItems.charms.glider.GliderCharm;
 
 import java.util.Map;
 import java.util.WeakHashMap;
 
 public final class WingedShoesCharm implements Charm, EquippedTickCallbackCharm, TickCallbackCharm
 {
+    public static final int CHARM_ID = 22;
     public static final double EXTRA_JUMP_VELOCITY = LivingEntity.BASE_JUMP_POWER;
     private static final double HORIZONTAL_BOOST = 0.15D;
     private static final double SPRINT_HORIZONTAL_BOOST = 0.28D;
@@ -28,6 +31,7 @@ public final class WingedShoesCharm implements Charm, EquippedTickCallbackCharm,
     public static final int JUMP_BUFFER_TICKS = 5;
 
     public static final int MIN_AIR_TICKS_BEFORE_EXTRA_JUMP = 3;
+    private static final int GLIDE_HOLD_TICKS = 4;
 
     private static final Map<ServerPlayer, JumpState> jumpStates = new WeakHashMap<>();
 
@@ -36,6 +40,13 @@ public final class WingedShoesCharm implements Charm, EquippedTickCallbackCharm,
         boolean releasedSinceJump;
         int jumpBuffer;
         int airTicks;
+        int tapBuffer;
+        long glidePressTick = -1;
+
+        void clearTapHold() {
+            tapBuffer = 0;
+            glidePressTick = -1;
+        }
     }
 
     private static int getExtraJumpsForLevel(int level) {
@@ -54,6 +65,7 @@ public final class WingedShoesCharm implements Charm, EquippedTickCallbackCharm,
             state.releasedSinceJump = false;
             state.jumpBuffer = 0;
             state.airTicks = 0;
+            state.clearTapHold();
         }
     }
 
@@ -61,12 +73,55 @@ public final class WingedShoesCharm implements Charm, EquippedTickCallbackCharm,
     public void onTick(ServerPlayer player, ServerLevel level) {
         if (player.onGround() || player.isInWater() || player.onClimbable()) {
             resetJumps(player);
+            return;
+        }
+        JumpState state = jumpStates.get(player);
+        if (state != null && (state.glidePressTick >= 0 || state.tapBuffer > 0)
+                && (!canUseTapHold(player) || tapHoldLevel(player) == 0)) {
+            state.clearTapHold();
         }
     }
 
-    @Override
-    public void equippedTick(ItemStack stack, ServerPlayer player, ServerLevel level, int charmLevel)
-    {
+    public static boolean usesTapHold(ServerPlayer player) {
+        return tapHoldLevel(player) > 0;
+    }
+
+    private static int tapHoldLevel(ServerPlayer player) {
+        if (!hasFlightGear(player)) return 0;
+        return CharmsManager.getCharmInstances(player.getItemBySlot(EquipmentSlot.FEET)).stream()
+                .filter(charm -> charm.charmId() == CHARM_ID && !charm.isBroken())
+                .mapToInt(CharmsManager.CharmInstance::level)
+                .findFirst().orElse(0);
+    }
+
+    private static boolean hasFlightGear(ServerPlayer player) {
+        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
+        return LivingEntity.canGlideUsing(chest, EquipmentSlot.CHEST)
+                && (GliderCharm.isRealElytra(chest) || WingsCharm.hasElytra(chest));
+    }
+
+    private static boolean canUseTapHold(ServerPlayer player) {
+        return !player.onGround() && !player.isInLiquid() && !player.onClimbable()
+                && !player.isPassenger() && !player.getAbilities().flying && !player.isFallFlying();
+    }
+
+    public static void onJumpInput(ServerPlayer player, boolean pressed) {
+        int charmLevel = tapHoldLevel(player);
+        if (charmLevel == 0 || !canUseTapHold(player)) return;
+
+        JumpState state = getJumpState(player, charmLevel);
+        long tick = player.level().getGameTime();
+        if (pressed) {
+            state.glidePressTick = tick;
+        } else {
+            if (state.glidePressTick >= 0 && tick - state.glidePressTick < GLIDE_HOLD_TICKS) {
+                state.tapBuffer = JUMP_BUFFER_TICKS;
+            }
+            state.glidePressTick = -1;
+        }
+    }
+
+    private static JumpState getJumpState(ServerPlayer player, int charmLevel) {
         JumpState state = jumpStates.get(player);
         if (state == null) {
             state = new JumpState();
@@ -74,21 +129,42 @@ public final class WingedShoesCharm implements Charm, EquippedTickCallbackCharm,
             if (hasActiveJump(player)) state.usedJumps = getExtraJumpsForLevel(charmLevel);
             jumpStates.put(player, state);
         }
+        return state;
+    }
+
+    @Override
+    public void equippedTick(ItemStack stack, ServerPlayer player, ServerLevel level, int charmLevel)
+    {
+        JumpState state = getJumpState(player, charmLevel);
         if (player.onGround() || player.isInWater() || player.onClimbable()) return;
 
         state.airTicks++;
-        if (player.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA)) {
+        boolean jumpHeld = player.getLastClientInput().jump();
+        boolean jumpRequested;
+        if (hasFlightGear(player)) {
+            state.releasedSinceJump = false;
+            state.jumpBuffer = 0;
+            if (!canUseTapHold(player)) return;
+            if (jumpHeld && state.glidePressTick >= 0
+                    && level.getGameTime() - state.glidePressTick >= GLIDE_HOLD_TICKS
+                    && player.tryToStartFallFlying()) {
+                state.clearTapHold();
+                return;
+            }
+            jumpRequested = state.tapBuffer > 0;
+            if (jumpRequested) state.tapBuffer--;
+        } else if (player.getItemBySlot(EquipmentSlot.CHEST).is(Items.ELYTRA)) {
             state.releasedSinceJump = false;
             state.jumpBuffer = 0;
             return;
+        } else {
+            if (!jumpHeld) state.releasedSinceJump = true;
+            if (jumpHeld && state.releasedSinceJump) state.jumpBuffer = JUMP_BUFFER_TICKS;
+            else if (state.jumpBuffer > 0) state.jumpBuffer--;
+            jumpRequested = state.jumpBuffer > 0;
         }
 
-        boolean jumpHeld = player.getLastClientInput().jump();
-        if (!jumpHeld) state.releasedSinceJump = true;
-        if (jumpHeld && state.releasedSinceJump) state.jumpBuffer = JUMP_BUFFER_TICKS;
-        else if (state.jumpBuffer > 0) state.jumpBuffer--;
-
-        if (state.jumpBuffer > 0 && state.usedJumps < getExtraJumpsForLevel(charmLevel) && state.airTicks >= MIN_AIR_TICKS_BEFORE_EXTRA_JUMP) {
+        if (jumpRequested && state.usedJumps < getExtraJumpsForLevel(charmLevel) && state.airTicks >= MIN_AIR_TICKS_BEFORE_EXTRA_JUMP) {
             if (!hasActiveJump(player) && !player.addTag(AIRBORNE_TAG)) return;
             Vec3 v = player.getDeltaMovement();
             double newY = Math.max(v.y, EXTRA_JUMP_VELOCITY);
@@ -116,6 +192,7 @@ public final class WingedShoesCharm implements Charm, EquippedTickCallbackCharm,
             state.usedJumps++;
             state.releasedSinceJump = false;
             state.jumpBuffer = 0;
+            state.tapBuffer = 0;
             state.airTicks = 0;
         }
     }

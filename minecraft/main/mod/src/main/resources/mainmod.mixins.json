@@ -32,6 +32,8 @@
 		"RecoverArmorContentsOnBreak",
 		"SoulboundItemBreakAdvancement",
 		"WingedShoesFlightMixin",
+		"WingedShoesFlightPacketMixin",
+		"EntitySharedFlagsAccessor",
 		"WingedShoesMaceSmashMixin",
 		"BunnyPajamasJumpMixin",
 		"ReskinnedHelmetTick",

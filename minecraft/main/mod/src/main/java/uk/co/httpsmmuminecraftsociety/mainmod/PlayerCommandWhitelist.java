@@ -17,7 +17,7 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 public final class PlayerCommandWhitelist {
-    private static final Set<String> ALLOWED_COMMANDS = Set.of("announcements", "tell", "tip", "website");
+    private static final Set<String> ALLOWED_COMMANDS = Set.of("announcements", "tell", "tip", "trigger", "website");
 
     private PlayerCommandWhitelist() {}
 

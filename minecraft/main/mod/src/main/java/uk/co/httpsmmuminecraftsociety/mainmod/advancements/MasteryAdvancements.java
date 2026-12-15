@@ -24,6 +24,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
+import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.server.ServerScoreboard;
 import net.minecraft.world.scores.Objective;
@@ -89,10 +90,15 @@ public final class MasteryAdvancements {
         if (allDone(player, "social/join_", 2, 6)) grant(player, "social/unreasonable_hours");
         scanInventory(player);
         checkEquippedArmor(player);
-        for (int slot = 0; slot < player.getEnderChestInventory().getContainerSize(); slot++) {
-            if (FakeItems.isSpecificFakeItem(player.getEnderChestInventory().getItem(slot), "charm-endless-backpack")) {
+        checkEnderChest(player);
+    }
+
+    public static void checkEnderChest(ServerPlayer player) {
+        var enderChest = player.getEnderChestInventory();
+        for (int slot = 0; slot < enderChest.getContainerSize(); slot++) {
+            if (FakeItems.isSpecificFakeItem(enderChest.getItem(slot), "charm-endless-backpack")) {
                 grant(player, "backpacks/enderception");
-                break;
+                return;
             }
         }
     }
@@ -103,8 +109,10 @@ public final class MasteryAdvancements {
                     && FakeItems.isSpecificFakeItem(player.getItemBySlot(EquipmentSlot.HEAD), "cosmetic-cowboy-hat")) {
                 grant(player, "cosmetics/but_wheres_the_caveman");
             }
-            if (player.getVehicle() instanceof AbstractMinecart minecart
-                    && minecart.getDeltaMovement().horizontalDistance() * 20 >= 19.9) {
+        }
+        if (player.getVehicle() instanceof AbstractMinecart minecart) {
+            int speedCap = player.level().getGameRules().get(GameRules.MAX_MINECART_SPEED);
+            if (minecart.getDeltaMovement().horizontalDistance() * 20 >= speedCap - 0.1) {
                 grant(player, "utility/full_speed_minecart");
             }
         }

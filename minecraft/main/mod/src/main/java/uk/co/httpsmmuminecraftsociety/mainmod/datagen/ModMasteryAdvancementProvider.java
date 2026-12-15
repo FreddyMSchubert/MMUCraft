@@ -248,8 +248,8 @@ public final class ModMasteryAdvancementProvider extends FabricAdvancementProvid
         add("charms/apply_boost", "Armoured and Charmed", "Apply Charm Boost to a piece of armour.", "minecraft:diamond_chestplate", "charms/get_1", "goal");
         add("charms/upgrade_once", "Potential Unlocked", "Upgrade a charm once.", "minecraft:anvil", "charms/get_1", "task");
         add("charms/upgrade_max", "Maximum Charm", "Upgrade a charm with at least three levels to its maximum level.", "fake:charm-heart", "charms/upgrade_3", "challenge");
-        add("charms/upgrade_all_max", "Perfectly Charming", "Upgrade every charm to its maximum level.", "minecraft:beacon", "charms/upgrade_max", "challenge");
-        add("charms/get_all", "Every Charm", "Hold every charm at once.", "fake:charm-heart", "charms/get_20", "challenge");
+        add("charms/upgrade_all_max", "Perfectly Charming", "Carry every equippable charm at its maximum level at once. Keep them separate from armour.", "minecraft:beacon", "charms/upgrade_max", "challenge");
+        add("charms/get_all", "Every Charm", "Carry every equippable charm at once. Keep them separate from armour.", "fake:charm-heart", "charms/get_20", "challenge");
         add("utility/wallet", "Cash Container", "Get a wallet.", "fake:charm-wallet", "root", "task");
         add("utility/soulbound", "Till Death Doesn't Part Us", "Apply Soulbound to an item. It will no longer leave you, even after death.", "minecraft:recovery_compass", "root", "goal");
         add("utility/soulbound_break", "Till Death Do Us Part", "Break an item enchanted with Soulbound.", "minecraft:diamond_pickaxe:glint", "utility/soulbound", "goal");
@@ -271,7 +271,7 @@ public final class ModMasteryAdvancementProvider extends FabricAdvancementProvid
         add("utility/no_slime_bars", "Nothing to Report", "Use a slime detector while no bars appear.", "minecraft:barrier", "utility/slime_detector", "goal");
         add("utility/duplicate_book", "Copy Paste", "Duplicate an enchanted book by placing it on a librarian's lectern.", "minecraft:enchanted_book", "root", "goal");
         add("utility/sniffer_slayer", "The Sniffer Slayer", "Name a sword “the sniffer slayer” in an anvil.", "minecraft:iron_sword", "root", "challenge");
-        add("utility/full_speed_minecart", "Twenty Metres Per Second", "Travel at full speed in a minecart.", "minecraft:minecart", "root", "challenge");
+        add("utility/full_speed_minecart", "Full Speed Ahead", "Ride a minecart at the server's configured top speed.", "minecraft:minecart", "root", "challenge");
         add("utility/max_reach_beacon", "Long-Distance Service", "Create a beacon with 200 blocks of reach.", "minecraft:beacon", "root", "challenge");
         add("utility/decoblock", "Interior Designer", "Place a deco block.", "minecraft:flower_pot", "root", "task");
         add("utility/particle_trail", "Leave a Mark", "Apply a particle trail to a tool.", "minecraft:firework_star", "root", "goal");
@@ -312,7 +312,7 @@ public final class ModMasteryAdvancementProvider extends FabricAdvancementProvid
         add("magic/book", "More Where That Came From", "Find an unlock book while its matching magic food effect is active.", "fake:charm-knowledge-book", "magic/eat", "goal");
         add("magic/fish", "The Fish You Wished For", "Catch a fish of a magic-boosted rarity, or a new species with the uncaught-fish effect.", "fake:food-fish-and-chips", "magic/eat", "goal");
         add("magic/sunday_marshmallows", "Pointless Magic", "Eat magic roasted marshmallows on a Sunday (British time), when their bonus already applies.", "fake:food-marshmallows-roasted:glint", "magic/eat", "goal");
-        chain("charms/get", new int[]{1, 3, 5, 10, 15, 20}, "Charm Collector", "Hold %s distinct charms at once.", "fake:charm-heart", "root");
+        chain("charms/get", new int[]{1, 3, 5, 10, 15, 20}, "Charm Collector", "Carry %s different equippable charms at once. Keep them separate from armour.", "fake:charm-heart", "root");
         chain("charms/upgrade", new int[]{3, 5, 10, 15, 20}, "Charm Tinkerer", "Upgrade charms %s times.", "fake:charm-heart", "charms/upgrade_once");
         int[] cosmeticMilestones = {1, 5, 10, 20, 30, 40, 50, 75, 100};
         String[] cosmeticMilestoneIcons = {"cosmetic-clown-nose", "cosmetic-beret", "cosmetic-sun-hat",

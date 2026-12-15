@@ -60,6 +60,7 @@
 		"DabloonItemPickupMixin",
 		"DabloonItemSpawnMixin",
 		"DabloonContainerClickMixin",
+		"EnderChestAdvancementMixin",
 		"DabloonRightClickMixin",
 		"DabloonHopperTransferMixin",
 		"DabloonBundleUseMixin",

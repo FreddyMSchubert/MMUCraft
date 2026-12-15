@@ -160,7 +160,7 @@ public final class ModMasteryAdvancementProvider extends FabricAdvancementProvid
             previousBossHour = path;
         }
         add("root", "Welcome! Your journey starts now.", "Master every corner of MMUCraft.", "fake:deco-mmu-dirt", null, "task");
-        add("charms/cover_me_in_trinkets", "Cover me in Trinkets", "Wear five charms on each piece of armour.", "minecraft:netherite_chestplate:glint", "charms/apply_boost", "challenge");
+        add("charms/cover_me_in_trinkets", "Cover me in Trinkets", "Wear at least five charms each on your chestplate, leggings, and boots.", "minecraft:netherite_chestplate:glint", "charms/apply_boost", "challenge");
         add("utility/peer_review", "Peer Review", "Have three players use slime detectors in the same chunk.", "minecraft:slime_ball", "utility/slime_detector", "goal");
         add("backpacks/enderception", "Enderception", "Store an Endless Backpack in an Ender Chest.", "fake:charm-endless-backpack", "backpacks/endless", "goal");
         add("utility/pocket_watching", "Pocket Watching", "Apply Soulbound to a wallet.", "fake:charm-wallet:glint", "utility/soulbound", "goal");

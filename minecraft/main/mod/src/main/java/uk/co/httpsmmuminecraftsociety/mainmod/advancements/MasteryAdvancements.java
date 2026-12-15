@@ -385,7 +385,9 @@ public final class MasteryAdvancements {
         for (EquipmentSlot slot : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST,
                 EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             ItemStack armor = player.getItemBySlot(slot);
-            fiveCharmsEach &= CharmorManager.getStoredArmorCharms(armor).size() >= 5;
+            if (slot != EquipmentSlot.HEAD) {
+                fiveCharmsEach &= CharmorManager.getStoredArmorCharms(armor).size() >= 5;
+            }
             allMinified &= !armor.isEmpty() && CharmorManager.canMinifyArmor(armor)
                     && CharmorManager.armorMinified(armor);
         }

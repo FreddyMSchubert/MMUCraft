@@ -1381,7 +1381,7 @@
 	"mainmod:mastery/cosmetics/you_are_a_vibe_bro": 5, // Read a joke near a playing jukebox.
 	"mainmod:mastery/cosmetics/but_wheres_the_caveman": 5, // Wear the Cowboy Hat while frozen.
 	"mainmod:mastery/charms/get_all": 35, // Hold every upgradeable equippable charm: substantial collection.
-	"mainmod:mastery/charms/cover_me_in_trinkets": 50, // Fill five charm slots on all four armour pieces.
+	"mainmod:mastery/charms/cover_me_in_trinkets": 50, // Fill five charm slots each on a chestplate, leggings, and boots.
 	"mainmod:mastery/charms/get_5": 5, // Hold five different charms.
 	"mainmod:mastery/charms/upgrade_5": 5, // Upgrade charms five times.
 	"mainmod:mastery/charms/upgrade_max": 25, // Max one charm: meaningful material and Dabloon investment.
